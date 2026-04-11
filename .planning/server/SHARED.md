@@ -25,8 +25,8 @@ export const auth = betterAuth({
   }),
   emailAndPassword: { enabled: true },
   session: {
-    expiresIn: 60 * 60 * 24 * 7,  // 7 days
-    updateAge: 60 * 60 * 24,       // Refresh session if older than 1 day
+    expiresIn: 60 * 60 * 24 * 7, // 7 days
+    updateAge: 60 * 60 * 24, // Refresh session if older than 1 day
   },
 })
 ```
@@ -47,6 +47,7 @@ const { user } = session
 ### Route Guards
 
 Middleware or loader-level checks for role:
+
 - TL trying any `/learn/*` route → redirect to `/dashboard`
 - Intern trying any `/dashboard/*` route → redirect to `/learn`
 - Unauthenticated user trying any protected route → redirect to `/auth/signin`
@@ -83,7 +84,7 @@ export async function searchDocumentChunks(
   queryEmbedding: number[],
   departmentId: string,
   topK = 8,
-  minSimilarity = 0.80,
+  minSimilarity = 0.8,
 ): Promise<{ text: string; similarity: number }[]> {
   const results = await db
     .select({
@@ -95,7 +96,7 @@ export async function searchDocumentChunks(
     .orderBy(sql`${documentChunks.embedding} <=> ${JSON.stringify(queryEmbedding)}::vector`)
     .limit(topK)
 
-  return results.filter(r => r.similarity >= minSimilarity)
+  return results.filter((r) => r.similarity >= minSimilarity)
 }
 ```
 
@@ -125,7 +126,11 @@ export async function searchSkillChunks(
 Merge and re-rank both skill_chunks (top 3) and document_chunks (top 3), keep top 5 after re-ranking by similarity:
 
 ```ts
-export async function searchForLesson(queryEmbedding: number[], skillId: string, departmentId: string) {
+export async function searchForLesson(
+  queryEmbedding: number[],
+  skillId: string,
+  departmentId: string,
+) {
   const [skillResults, docResults] = await Promise.all([
     searchSkillChunks(queryEmbedding, skillId, 3),
     searchDocumentChunks(queryEmbedding, departmentId, 3, 0.75),
@@ -151,11 +156,11 @@ export async function embedQuery(text: string, departmentId: string): Promise<nu
 
 Scores computed **server-side only**. Never on the client. Never trust scores sent from the client.
 
-| Completion type | Points |
-|---|---|
-| Quiz passed | `percentage` (80% = 80 pts) |
-| Code / Written / Demo approved | 100 pts flat |
-| Self-mark | 50 pts flat |
+| Completion type                | Points                      |
+| ------------------------------ | --------------------------- |
+| Quiz passed                    | `percentage` (80% = 80 pts) |
+| Code / Written / Demo approved | 100 pts flat                |
+| Self-mark                      | 50 pts flat                 |
 
 All score writes happen **in the same DB transaction** as the progress update:
 
@@ -200,9 +205,9 @@ export async function createNotification({
 
 // Bulk — for announcements and cohort-wide events
 export async function createNotificationsBulk(
-  entries: { userId: string; message: string; link?: string }[]
+  entries: { userId: string; message: string; link?: string }[],
 ) {
-  await db.insert(notifications).values(entries.map(e => ({ id: nanoid(), ...e })))
+  await db.insert(notifications).values(entries.map((e) => ({ id: nanoid(), ...e })))
 }
 ```
 
@@ -219,8 +224,7 @@ Every Inngest job writes `step` and `progress` (0–100) to DB at each step. Cli
 useQuery({
   queryKey: ['curriculum-job', internId, cohortId],
   queryFn: () => getCurriculumJobStatusFn({ data: { internId, cohortId } }),
-  refetchInterval: (query) =>
-    query.state.data?.status === 'processing' ? 4000 : false,
+  refetchInterval: (query) => (query.state.data?.status === 'processing' ? 4000 : false),
 })
 ```
 
@@ -240,11 +244,11 @@ export const redis = new Redis({
 })
 ```
 
-| Key pattern | Purpose | TTL |
-|---|---|---|
-| `tutor:rate:{internId}:{localDate}` | Daily tutor message count | 24h |
-| `dashboard:tl:{departmentId}` | TL dashboard response cache | 60s |
-| `scores:{cohortId}` | Cohort leaderboard cache | 30s |
+| Key pattern                         | Purpose                     | TTL |
+| ----------------------------------- | --------------------------- | --- |
+| `tutor:rate:{internId}:{localDate}` | Daily tutor message count   | 24h |
+| `dashboard:tl:{departmentId}`       | TL dashboard response cache | 60s |
+| `scores:{cohortId}`                 | Cohort leaderboard cache    | 30s |
 
 ### Tutor Rate Limiting
 
@@ -254,7 +258,7 @@ export async function checkTutorRateLimit(internId: string, timezone: string): P
   const localDate = new Intl.DateTimeFormat('en-CA', { timeZone: timezone }).format(new Date())
   const key = `tutor:rate:${internId}:${localDate}`
   const count = await redis.incr(key)
-  if (count === 1) await redis.expire(key, 86400)  // set TTL on first message of the day
+  if (count === 1) await redis.expire(key, 86400) // set TTL on first message of the day
   return count <= 50
 }
 ```
@@ -272,7 +276,12 @@ export function getDocumentStore() {
 }
 
 // Upload
-export async function uploadDocument(departmentId: string, fileHash: string, fileName: string, buffer: Buffer) {
+export async function uploadDocument(
+  departmentId: string,
+  fileHash: string,
+  fileName: string,
+  buffer: Buffer,
+) {
   const store = getDocumentStore()
   const key = `departments/${departmentId}/${fileHash}/${fileName}`
   await store.set(key, buffer, { contentType: 'text/plain' })
@@ -299,17 +308,17 @@ Storage path format: `departments/{departmentId}/{fileHash}/{fileName}`. Hash in
 
 ## Security Checklist
 
-| Concern | Implementation |
-|---|---|
-| API keys | AES-256-GCM encrypted in `department_provider_keys` — raw key never returned or logged |
-| All AI calls | Inside server functions only — never from the browser |
-| RAG scoping | Every vector search filters by `departmentId` — interns cannot retrieve another department's chunks |
-| Invite tokens | Random 32-byte hex (`crypto.randomBytes(32).toString('hex')`) — not guessable |
-| Input validation | Zod on all server function inputs before any DB operation |
-| External links | GitHub/GitLab URL prefix check before storing (`task_submissions`) |
-| Model strings | Validated against server-side allowlist before storing in `departments` |
-| Score calculation | Server-side only — never trust values from client |
-| Role enforcement | `user.role` checked in every TL-only and intern-only server function |
+| Concern           | Implementation                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| API keys          | AES-256-GCM encrypted in `department_provider_keys` — raw key never returned or logged              |
+| All AI calls      | Inside server functions only — never from the browser                                               |
+| RAG scoping       | Every vector search filters by `departmentId` — interns cannot retrieve another department's chunks |
+| Invite tokens     | Random 32-byte hex (`crypto.randomBytes(32).toString('hex')`) — not guessable                       |
+| Input validation  | Zod on all server function inputs before any DB operation                                           |
+| External links    | GitHub/GitLab URL prefix check before storing (`task_submissions`)                                  |
+| Model strings     | Validated against server-side allowlist before storing in `departments`                             |
+| Score calculation | Server-side only — never trust values from client                                                   |
+| Role enforcement  | `user.role` checked in every TL-only and intern-only server function                                |
 
 ---
 
@@ -318,14 +327,17 @@ Storage path format: `departments/{departmentId}/{fileHash}/{fileName}`. Hash in
 Both `submitQuizFn` and `approveSubmissionFn` check whether all **core** skills in a week are complete after their respective updates. If yes, trigger `week/generate-summary`.
 
 ```ts
-async function checkWeekCompletion(internId: string, weekNumber: number, departmentId: string, cohortId: string) {
+async function checkWeekCompletion(
+  internId: string,
+  weekNumber: number,
+  departmentId: string,
+  cohortId: string,
+) {
   const curriculum = await db.query.curriculums.findFirst({
     where: and(eq(curriculums.internId, internId), eq(curriculums.cohortId, cohortId)),
   })
-  const week = curriculum!.outline.weeks.find(w => w.weekNumber === weekNumber)
-  const coreSkillIds = week!.skills
-    .filter(s => s.priority === 'core')
-    .map(s => s.skillId)
+  const week = curriculum!.outline.weeks.find((w) => w.weekNumber === weekNumber)
+  const coreSkillIds = week!.skills.filter((s) => s.priority === 'core').map((s) => s.skillId)
 
   const progressRows = await db.query.internSkillProgress.findMany({
     where: and(
@@ -334,12 +346,13 @@ async function checkWeekCompletion(internId: string, weekNumber: number, departm
     ),
   })
 
-  const allComplete = progressRows.every(r =>
-    ['completed', 'overridden'].includes(r.status)
-  )
+  const allComplete = progressRows.every((r) => ['completed', 'overridden'].includes(r.status))
 
   if (allComplete) {
-    await inngest.send({ name: 'week/generate-summary', data: { internId, weekNumber, departmentId, cohortId } })
+    await inngest.send({
+      name: 'week/generate-summary',
+      data: { internId, weekNumber, departmentId, cohortId },
+    })
   }
 }
 ```

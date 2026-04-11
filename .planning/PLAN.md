@@ -1,4 +1,5 @@
 # Onboardly — Complete Project Plan
+
 > AI-powered intern onboarding platform.
 > Set up once. Onboard forever.
 
@@ -6,24 +7,24 @@
 
 ## Tech Stack
 
-| Layer | Tool | Why |
-|---|---|---|
-| Framework | TanStack Start | Vite-based, deployment-agnostic, native TanStack Query integration |
-| Routing | TanStack Router | File-based, type-safe, built into Start |
-| Server State | TanStack Query | First-class with Start, handles polling, caching, invalidation |
-| AI SDK | @google/generative-ai + @anthropic-ai/sdk | Per-provider SDKs — server-side model router resolves the correct SDK per call based on the department's model selection |
-| AI Streaming | TanStack AI + adapter | Streaming tutor chat over SSE |
-| Auth | better-auth | Session management, password hashing, Start middleware integration |
-| ORM | Drizzle ORM | Type-safe, Neon HTTP driver compatible, migrations included |
-| Database | Neon Postgres | Serverless, HTTP connections, DB branching per environment |
-| Vector Search | pgvector (HNSW) | Embeddings in Postgres — no separate vector DB |
-| Background Jobs | Inngest | Step-level retries, local dev UI, first-class TanStack Start support |
-| Caching + Rate Limiting | Upstash Redis | Fast key-value, TTL support, rate limiting |
-| File Storage | Netlify Blobs | Document storage — free tier generous |
-| Deployment | Netlify | Static CDN for marketing, SSR via Functions, Inngest compatible |
-| UI | Tailwind CSS + shadcn/ui | Utility-first, consistent components |
-| Animations | GSAP | Transitions, celebration moments |
-| Validation | Zod | Runtime validation on all AI responses and server function inputs |
+| Layer                   | Tool                                      | Why                                                                                                                      |
+| ----------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Framework               | TanStack Start                            | Vite-based, deployment-agnostic, native TanStack Query integration                                                       |
+| Routing                 | TanStack Router                           | File-based, type-safe, built into Start                                                                                  |
+| Server State            | TanStack Query                            | First-class with Start, handles polling, caching, invalidation                                                           |
+| AI SDK                  | @google/generative-ai + @anthropic-ai/sdk | Per-provider SDKs — server-side model router resolves the correct SDK per call based on the department's model selection |
+| AI Streaming            | TanStack AI + adapter                     | Streaming tutor chat over SSE                                                                                            |
+| Auth                    | better-auth                               | Session management, password hashing, Start middleware integration                                                       |
+| ORM                     | Drizzle ORM                               | Type-safe, Neon HTTP driver compatible, migrations included                                                              |
+| Database                | Neon Postgres                             | Serverless, HTTP connections, DB branching per environment                                                               |
+| Vector Search           | pgvector (HNSW)                           | Embeddings in Postgres — no separate vector DB                                                                           |
+| Background Jobs         | Inngest                                   | Step-level retries, local dev UI, first-class TanStack Start support                                                     |
+| Caching + Rate Limiting | Upstash Redis                             | Fast key-value, TTL support, rate limiting                                                                               |
+| File Storage            | Netlify Blobs                             | Document storage — free tier generous                                                                                    |
+| Deployment              | Netlify                                   | Static CDN for marketing, SSR via Functions, Inngest compatible                                                          |
+| UI                      | Tailwind CSS + shadcn/ui                  | Utility-first, consistent components                                                                                     |
+| Animations              | GSAP                                      | Transitions, celebration moments                                                                                         |
+| Validation              | Zod                                       | Runtime validation on all AI responses and server function inputs                                                        |
 
 ---
 
@@ -46,6 +47,7 @@ ENCRYPTION_SECRET=         # 32-byte random key (256-bit) for AES-256-GCM encryp
 ## Database Schema
 
 ### `users`
+
 ```
 id              text  PK
 email           text  UNIQUE NOT NULL
@@ -56,6 +58,7 @@ createdAt       timestamp
 ```
 
 ### `sessions` (better-auth managed)
+
 ```
 id              text  PK
 userId          text  FK → users.id
@@ -65,6 +68,7 @@ createdAt       timestamp
 ```
 
 ### `departments`
+
 ```
 id                  text  PK
 name                text  NOT NULL
@@ -93,6 +97,7 @@ UNIQUE (departmentId, provider)
 ```
 
 **API key encryption details:**
+
 - Algorithm: AES-256-GCM with a 96-bit random IV generated per encryption operation
 - Storage format: `base64(iv + ciphertext + authTag)` — all three concatenated, then base64 encoded as a single string
 - Decryption key: `ENCRYPTION_SECRET` env var (32-byte random, not a human password)
@@ -103,6 +108,7 @@ UNIQUE (departmentId, provider)
 ---
 
 ### `cohorts`
+
 ```
 id              text  PK
 departmentId    text  FK → departments.id
@@ -113,6 +119,7 @@ createdAt       timestamp
 ```
 
 ### `department_members`
+
 ```
 id              text  PK
 userId          text  FK → users.id
@@ -123,6 +130,7 @@ joinedAt        timestamp
 ```
 
 ### `invite_tokens`
+
 ```
 id              text  PK
 token           text  UNIQUE NOT NULL    -- random 32-byte hex
@@ -137,6 +145,7 @@ createdAt       timestamp
 ```
 
 ### `documents`
+
 ```
 id              text  PK
 departmentId    text  FK → departments.id
@@ -155,6 +164,7 @@ createdAt       timestamp
 ```
 
 ### `document_chunks`
+
 ```
 id              text  PK
 documentId      text  FK → documents.id
@@ -170,6 +180,7 @@ INDEX btree on departmentId
 ```
 
 ### `skill_categories`
+
 ```
 id              text  PK
 departmentId    text  FK → departments.id
@@ -180,6 +191,7 @@ createdAt       timestamp
 ```
 
 ### `skills`
+
 ```
 id              text  PK
 categoryId      text  FK → skill_categories.id
@@ -195,6 +207,7 @@ updatedAt       timestamp
 ```
 
 ### `skill_chunks`
+
 ```
 id              text  PK
 skillId         text  FK → skills.id
@@ -220,6 +233,7 @@ updatedAt       timestamp
 ```
 
 Fields JSONB structure — array of field objects:
+
 ```
 [
   {
@@ -259,15 +273,16 @@ Fields JSONB structure — array of field objects:
 
 **Supported field types:**
 
-| Type | What it renders | When to use |
-|---|---|---|
-| `text` | Single-line text input | Short free-text answers |
-| `textarea` | Multi-line text area | Long explanations, goals, background |
-| `radio` | Radio button group (pick one) | Mutually exclusive options |
-| `checkbox` | Checkbox group | Multiple selections allowed |
-| `select` | Dropdown | Many options, only one answer |
+| Type       | What it renders               | When to use                          |
+| ---------- | ----------------------------- | ------------------------------------ |
+| `text`     | Single-line text input        | Short free-text answers              |
+| `textarea` | Multi-line text area          | Long explanations, goals, background |
+| `radio`    | Radio button group (pick one) | Mutually exclusive options           |
+| `checkbox` | Checkbox group                | Multiple selections allowed          |
+| `select`   | Dropdown                      | Many options, only one answer        |
 
 **Example schema a TL might create:**
+
 ```json
 [
   {
@@ -367,6 +382,7 @@ UNIQUE (userId, cohortId)
 ```
 
 Answers JSONB structure — flat key-value map:
+
 ```
 {
   "field_001": "intermediate",
@@ -384,22 +400,24 @@ At curriculum generation time, the server function joins `intern_profiles.answer
 ```ts
 function buildProfilePromptBlock(
   answers: Record<string, string | string[]>,
-  fields: IntakeField[]
+  fields: IntakeField[],
 ): string {
-  return fields.map(field => {
-    const answer = answers[field.id]
-    if (!answer) return null
+  return fields
+    .map((field) => {
+      const answer = answers[field.id]
+      if (!answer) return null
 
-    const formattedAnswer = Array.isArray(answer)
-      ? answer.join(', ')
-      : answer
+      const formattedAnswer = Array.isArray(answer) ? answer.join(', ') : answer
 
-    return `${field.label}\nAnswer: ${formattedAnswer}\nContext for AI: ${field.aiHint}`
-  }).filter(Boolean).join('\n\n')
+      return `${field.label}\nAnswer: ${formattedAnswer}\nContext for AI: ${field.aiHint}`
+    })
+    .filter(Boolean)
+    .join('\n\n')
 }
 ```
 
 This produces a prompt block like:
+
 ```
 What is your experience with React?
 Answer: intermediate
@@ -423,12 +441,9 @@ Context for AI: The intern's primary goal. Reflect this in encouragement message
 Fields with `isSchedulingField: true` and a `schedulingRole` are extracted as named values before calling the AI:
 
 ```ts
-function extractSchedulingValues(
-  answers: Record<string, string>,
-  fields: IntakeField[]
-) {
+function extractSchedulingValues(answers: Record<string, string>, fields: IntakeField[]) {
   const scheduling: Record<string, number> = {}
-  for (const field of fields.filter(f => f.isSchedulingField)) {
+  for (const field of fields.filter((f) => f.isSchedulingField)) {
     if (field.schedulingRole && answers[field.id]) {
       scheduling[field.schedulingRole] = parseInt(answers[field.id])
     }
@@ -441,6 +456,7 @@ function extractSchedulingValues(
 These values drive the schedule pre-calculation (totalAvailableHours = hoursPerDay × 5 × onboardingWeeks) before any AI call is made.
 
 ### `curriculum_jobs`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -456,6 +472,7 @@ UNIQUE (internId, cohortId)
 ```
 
 ### `curriculums`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -469,6 +486,7 @@ UNIQUE (internId, cohortId)
 ```
 
 Outline JSONB structure:
+
 ```
 {
   totalAvailableHours: number,
@@ -499,6 +517,7 @@ Outline JSONB structure:
 ```
 
 ### `intern_skill_progress`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -526,6 +545,7 @@ UNIQUE (internId, skillId)
 ```
 
 ### `lessons`
+
 ```
 id              text  PK
 skillId         text  FK → skills.id
@@ -542,6 +562,7 @@ INDEX btree on (skillId, internId) WHERE archivedAt IS NULL
 ```
 
 Lesson content JSONB structure:
+
 ```
 {
   lessonTitle: string,
@@ -561,6 +582,7 @@ Lesson content JSONB structure:
 ```
 
 ### `quizzes`
+
 ```
 id              text  PK
 skillId         text  FK → skills.id
@@ -574,6 +596,7 @@ generatedAt     timestamp
 ```
 
 Quiz questions JSONB structure:
+
 ```
 {
   questions: [{
@@ -586,6 +609,7 @@ Quiz questions JSONB structure:
 ```
 
 ### `quiz_attempts`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -601,6 +625,7 @@ completedAt     timestamp
 ```
 
 ### `task_submissions`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -620,6 +645,7 @@ submittedAt     timestamp
 ```
 
 ### `intern_scores`
+
 ```
 id              text  PK
 internId        text  FK → users.id  UNIQUE
@@ -632,6 +658,7 @@ updatedAt       timestamp
 ```
 
 ### `week_summaries`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -647,6 +674,7 @@ UNIQUE (internId, weekNumber)
 ```
 
 ### `daily_check_ins`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -660,6 +688,7 @@ UNIQUE (internId, date)
 ```
 
 ### `announcements`
+
 ```
 id              text  PK
 departmentId    text  FK → departments.id
@@ -673,6 +702,7 @@ updatedAt       timestamp
 ```
 
 ### `announcement_views`
+
 ```
 id              text  PK
 announcementId  text  FK → announcements.id
@@ -683,6 +713,7 @@ UNIQUE (announcementId, userId)
 ```
 
 ### `notifications`
+
 ```
 id              text  PK
 userId          text  FK → users.id
@@ -695,6 +726,7 @@ INDEX btree on (userId, isRead)
 ```
 
 ### `skill_flags`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -708,6 +740,7 @@ createdAt       timestamp
 ```
 
 ### `tl_intern_notes`
+
 ```
 id              text  PK
 tlId            text  FK → users.id
@@ -720,6 +753,7 @@ UNIQUE (tlId, internId)
 ```
 
 ### `personal_notes`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -733,6 +767,7 @@ INDEX btree on (internId, skillId)
 ```
 
 ### `tutor_messages`
+
 ```
 id              text  PK
 internId        text  FK → users.id
@@ -764,20 +799,20 @@ The platform maintains an explicit server-side allowlist. These are the only val
 
 **Generation models** (stored in `departments.generationModel`):
 
-| Provider | Model ID | Display name | Notes |
-|---|---|---|---|
-| Google | `gemini-2.0-flash` | Gemini 2.0 Flash | **Default** — fast, low latency, good quality |
-| Google | `gemini-1.5-flash` | Gemini 1.5 Flash | Older fast model, slightly cheaper |
-| Google | `gemini-1.5-pro` | Gemini 1.5 Pro | Higher capability, slower, higher quota cost |
-| Anthropic | `claude-sonnet-4-6` | Claude Sonnet 4.6 | Top balance of speed and capability |
-| Anthropic | `claude-opus-4-6` | Claude Opus 4.6 | Highest capability, higher quota cost |
-| Anthropic | `claude-haiku-4-5` | Claude Haiku 4.5 | Fastest, lowest cost |
+| Provider  | Model ID            | Display name      | Notes                                         |
+| --------- | ------------------- | ----------------- | --------------------------------------------- |
+| Google    | `gemini-2.0-flash`  | Gemini 2.0 Flash  | **Default** — fast, low latency, good quality |
+| Google    | `gemini-1.5-flash`  | Gemini 1.5 Flash  | Older fast model, slightly cheaper            |
+| Google    | `gemini-1.5-pro`    | Gemini 1.5 Pro    | Higher capability, slower, higher quota cost  |
+| Anthropic | `claude-sonnet-4-6` | Claude Sonnet 4.6 | Top balance of speed and capability           |
+| Anthropic | `claude-opus-4-6`   | Claude Opus 4.6   | Highest capability, higher quota cost         |
+| Anthropic | `claude-haiku-4-5`  | Claude Haiku 4.5  | Fastest, lowest cost                          |
 
 **Embedding models** (stored in `departments.embeddingModel`):
 
-| Provider | Model ID | Display name | Notes |
-|---|---|---|---|
-| Google | `text-embedding-004` | Text Embedding 004 | **Default** — stable, widely supported |
+| Provider | Model ID             | Display name       | Notes                                  |
+| -------- | -------------------- | ------------------ | -------------------------------------- |
+| Google   | `text-embedding-004` | Text Embedding 004 | **Default** — stable, widely supported |
 
 > Both lists are intentionally short. Add to the allowlist as new models prove stable.
 
@@ -790,15 +825,15 @@ The platform maintains a server-side `MODEL_PROVIDER_MAP` that maps every suppor
 ```typescript
 const MODEL_PROVIDER_MAP: Record<string, 'google' | 'anthropic'> = {
   // Google generation models
-  'gemini-2.0-flash':    'google',
-  'gemini-1.5-flash':    'google',
-  'gemini-1.5-pro':      'google',
+  'gemini-2.0-flash': 'google',
+  'gemini-1.5-flash': 'google',
+  'gemini-1.5-pro': 'google',
   // Anthropic generation models
-  'claude-sonnet-4-6':   'anthropic',
-  'claude-opus-4-6':     'anthropic',
-  'claude-haiku-4-5':    'anthropic',
+  'claude-sonnet-4-6': 'anthropic',
+  'claude-opus-4-6': 'anthropic',
+  'claude-haiku-4-5': 'anthropic',
   // Embedding models
-  'text-embedding-004':  'google',
+  'text-embedding-004': 'google',
 }
 ```
 
@@ -811,11 +846,13 @@ The **required providers** for a department is the union of the providers mapped
 **Triggered by:** Inngest `curriculum/generate-outline`
 
 **Input:**
+
 - Full intern profile (all 4 intake form steps)
 - Complete skill tree with TL notes
 - Pre-calculated: totalAvailableHours, totalSkillHours, pacingRatio, hoursPerWeek
 
 **System prompt directives:**
+
 - Personalise based on experience level and stated worries
 - Never exceed hoursPerDay × 5 per week
 - Working days Monday–Friday only. Never schedule weekends.
@@ -826,35 +863,44 @@ The **required providers** for a department is the union of the providers mapped
 - Return ONLY valid JSON matching the schema
 
 **Zod output schema:**
+
 ```ts
 z.object({
   totalAvailableHours: z.number(),
   totalSkillHours: z.number(),
   pacingNote: z.string(),
-  weeks: z.array(z.object({
-    weekNumber: z.number(),
-    theme: z.string(),
-    weeklyGoal: z.string(),
-    totalHoursThisWeek: z.number(),
-    encouragement: z.string(),
-    skills: z.array(z.object({
-      skillId: z.string(),
+  weeks: z.array(
+    z.object({
+      weekNumber: z.number(),
+      theme: z.string(),
+      weeklyGoal: z.string(),
+      totalHoursThisWeek: z.number(),
+      encouragement: z.string(),
+      skills: z.array(
+        z.object({
+          skillId: z.string(),
+          skillName: z.string(),
+          priority: z.enum(['core', 'supplementary']),
+          adjustedHours: z.number(),
+          completionType: z.string(),
+          personalizedNote: z.string(),
+          dailyBreakdown: z.array(
+            z.object({
+              day: z.enum(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']),
+              task: z.string(),
+              durationMinutes: z.number().max(360),
+            }),
+          ),
+        }),
+      ),
+    }),
+  ),
+  deferredSkills: z.array(
+    z.object({
       skillName: z.string(),
-      priority: z.enum(['core', 'supplementary']),
-      adjustedHours: z.number(),
-      completionType: z.string(),
-      personalizedNote: z.string(),
-      dailyBreakdown: z.array(z.object({
-        day: z.enum(['Monday','Tuesday','Wednesday','Thursday','Friday']),
-        task: z.string(),
-        durationMinutes: z.number().max(360),
-      })),
-    })),
-  })),
-  deferredSkills: z.array(z.object({
-    skillName: z.string(),
-    reason: z.string(),
-  })),
+      reason: z.string(),
+    }),
+  ),
 })
 ```
 
@@ -865,6 +911,7 @@ z.object({
 **Triggered by:** Inngest `lesson/generate`
 
 **Input:**
+
 - Skill info + TL note
 - Intern profile
 - Top 5 RAG chunks (skill_chunks top 3 + document_chunks top 3, re-ranked)
@@ -872,6 +919,7 @@ z.object({
 - Optional regenerateNote (if this is a regeneration)
 
 **System prompt directives:**
+
 - Write at intern's experience level — never above or below
 - Source strictly from the provided documentation context
 - Never invent company-specific information
@@ -881,21 +929,28 @@ z.object({
 - Return ONLY valid JSON
 
 **Zod output schema:**
+
 ```ts
 z.object({
   lessonTitle: z.string(),
   estimatedReadingMinutes: z.number(),
-  sections: z.array(z.object({
-    heading: z.string(),
-    content: z.string(),
-    type: z.enum(['explanation','example','exercise','warning','takeaway']),
-  })).min(3),
+  sections: z
+    .array(
+      z.object({
+        heading: z.string(),
+        content: z.string(),
+        type: z.enum(['explanation', 'example', 'exercise', 'warning', 'takeaway']),
+      }),
+    )
+    .min(3),
   keyTakeaways: z.array(z.string()).min(3).max(8),
-  furtherReading: z.array(z.object({
-    title: z.string(),
-    sourceDocument: z.string(),
-    relevantSection: z.string(),
-  })),
+  furtherReading: z.array(
+    z.object({
+      title: z.string(),
+      sourceDocument: z.string(),
+      relevantSection: z.string(),
+    }),
+  ),
 })
 ```
 
@@ -906,6 +961,7 @@ z.object({
 **Triggered by:** Inngest `quiz/generate`
 
 **Input:**
+
 - Skill info
 - Intern experience level (relevant fields from profile)
 - Top 3 RAG chunks from skill_chunks for this specific skill
@@ -913,6 +969,7 @@ z.object({
 - weakAreas[] — if retry, bias questions toward these areas
 
 **System prompt directives:**
+
 - All questions must be answerable only from the provided documentation
 - Calibrate difficulty to the intern's experience level
 - Never repeat questions from previousQuestionIds
@@ -921,14 +978,19 @@ z.object({
 - Return ONLY valid JSON
 
 **Zod output schema:**
+
 ```ts
 z.object({
-  questions: z.array(z.object({
-    question: z.string(),
-    options: z.tuple([z.string(), z.string(), z.string(), z.string()]),
-    correctIndex: z.number().min(0).max(3),
-    explanation: z.string(),
-  })).length(5),
+  questions: z
+    .array(
+      z.object({
+        question: z.string(),
+        options: z.tuple([z.string(), z.string(), z.string(), z.string()]),
+        correctIndex: z.number().min(0).max(3),
+        explanation: z.string(),
+      }),
+    )
+    .length(5),
 })
 ```
 
@@ -939,12 +1001,14 @@ z.object({
 **Triggered by:** Direct server function — synchronous streaming
 
 **Input:**
+
 - Last 6 messages history (role: 'user' | 'model' — Gemini uses 'model' not 'assistant')
 - Current intern message
 - Top 3 re-ranked RAG chunks from document_chunks (department-scoped)
 - Intern profile (name, current skill, experience level)
 
 **System prompt directives:**
+
 - Answer strictly from the provided documentation context
 - If answer not in docs say exactly: "I don't have that in the provided documentation — ask your Team Lead directly."
 - Never invent company-specific processes, tools, or conventions
@@ -962,6 +1026,7 @@ z.object({
 **Triggered by:** Inngest `week/generate-summary`
 
 **Input:**
+
 - Intern profile
 - Week number and theme
 - All skill results this week: scores, time spent, submission outcomes
@@ -969,6 +1034,7 @@ z.object({
 - Schedule adherence: completed early / on time / late
 
 **System prompt directives:**
+
 - Write based on the actual data provided — never generic
 - Reference specific skills and scores by name
 - Acknowledge what went well and what took longer than expected honestly
@@ -976,6 +1042,7 @@ z.object({
 - Tone: warm, honest, forward-looking
 
 **Zod output schema:**
+
 ```ts
 z.object({
   headline: z.string(),
@@ -992,16 +1059,19 @@ z.object({
 **Triggered by:** Inngest `skill/flag-triage`
 
 **Input:**
+
 - Flag reason and intern details text
 - Skill name and description
 - Top 3 relevant chunks from document_chunks
 
 **System prompt directives:**
+
 - Assess how urgent this flag is based on the reason and detail
 - Suggest a concrete action the TL can take
 - Determine if the issue can be addressed without TL intervention
 
 **Zod output schema:**
+
 ```ts
 z.object({
   severity: z.enum(['low', 'medium', 'high']),
@@ -1020,8 +1090,10 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ---
 
 ### `document/process`
+
 **Trigger:** After file upload server function
 **Steps:**
+
 1. `extract-text` — decode file buffer to UTF-8 string, update DB progress 10%
 2. `chunk-text` — semantic chunking: 512 tokens max, 50 token overlap, split on `\n\n`, `\n# `, `\n## `, `\n### `, progress 40%
 3. `embed-chunks` — batch embed using the department's `embeddingModel` (resolved via AI Key Resolution pattern) in groups of 50, progress 75%
@@ -1031,15 +1103,19 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ---
 
 ### `skill/embed`
+
 **Trigger:** Per skill when TL saves skill tree
 **Steps:**
+
 1. `embed-skill` — embed concatenation of skill name + description + TL note, insert to skill_chunks
 
 ---
 
 ### `curriculum/generate-outline`
+
 **Trigger:** After intern submits intake form
 **Steps:**
+
 1. `fetch-data` — load intern profile + full skill tree, update job progress 10%
 2. `calculate-schedule` — compute totalAvailableHours (hoursPerDay × 5 × weeks), totalSkillHours, pacingRatio, progress 25%
 3. `call-gemini` — build system + user prompts, call Gemini JSON mode, progress 60%
@@ -1049,8 +1125,10 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ---
 
 ### `lesson/generate`
+
 **Trigger:** Intern clicks "Generate Lesson" button
 **Steps:**
+
 1. `rag-retrieval` — embed skill topic, HNSW search skill_chunks (top 3) + document_chunks (top 3), re-rank, keep top 5, progress 20%
 2. `build-context` — fetch today's check-in, recent quiz scores, completed skills count, progress 40%
 3. `call-gemini` — build prompt with all context + optional regenerateNote, Gemini JSON mode, progress 70%
@@ -1062,8 +1140,10 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ---
 
 ### `quiz/generate`
+
 **Trigger:** Intern clicks "Generate My Quiz" button
 **Steps:**
+
 1. `rag-retrieval` — HNSW search over skill_chunks for this skillId, top 3, progress 30%
 2. `call-gemini` — build prompt with intern level + previousQuestionIds + weakAreas, Gemini JSON mode, progress 75%
 3. `store-quiz` — Zod validate (length exactly 5), insert to quizzes, set quizStatus = 'ready', progress 100%
@@ -1071,8 +1151,10 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ---
 
 ### `week/generate-summary`
+
 **Trigger:** Server function detects all core skills in a week are completed/approved
 **Steps:**
+
 1. `fetch-week-data` — load all skill results, time spent per skill, mood history, schedule adherence data for this week
 2. `call-gemini` — build prompt with actual performance data, Gemini JSON mode
 3. `store-summary` — Zod validate, insert to week_summaries, create in-app notification for intern
@@ -1080,8 +1162,10 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ---
 
 ### `skill/flag-triage`
+
 **Trigger:** Intern submits a skill flag
 **Steps:**
+
 1. `rag-context` — fetch top 3 relevant chunks for the flagged skill
 2. `call-gemini` — assess severity + generate suggested action, Gemini JSON mode
 3. `store-triage` — update skill_flags with severity and suggestedAction, create TL notification
@@ -1091,6 +1175,7 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ## Routes
 
 ### Public (no auth required)
+
 ```
 /                          Marketing homepage — static, Netlify CDN
 /auth/signup               TL sign up
@@ -1100,6 +1185,7 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ```
 
 ### TL Routes (role: tl)
+
 ```
 /setup                     Setup flow shell
 /setup/department          Step 1 — Create department
@@ -1121,6 +1207,7 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ```
 
 ### Intern Routes (role: intern)
+
 ```
 /onboarding                Intake form (4 steps)
 /onboarding/pending        Curriculum generation waiting screen
@@ -1136,6 +1223,7 @@ All functions use `retries: 3`. Step-level retries — only the failed step reru
 ```
 
 ### Server Functions (createServerFn)
+
 ```
 uploadDocumentFn               Upload + hash check + trigger document/process
 saveIntakeFormSchemaFn          Save TL's dynamic form definition (fields array)
@@ -1167,6 +1255,7 @@ saveDeptAiModelsFn             Update generationModel and/or embeddingModel for 
 ```
 
 ### Polling Queries (TanStack Query refetchInterval)
+
 ```
 getDocumentStatusFn            Poll document processing — 3s while status = 'processing'
 getCurriculumJobStatusFn       Poll curriculum generation — 4s while status = 'processing'
@@ -1185,8 +1274,7 @@ getNotificationsCountFn        Poll unread count — 30s always
 Every Inngest job writes `step` (human-readable name) and `progress` (0–100) to DB at each step transition. Client uses TanStack Query `refetchInterval` to poll. When status becomes 'complete' → refetchInterval returns false (stops). When status becomes 'failed' → stops + retry button shown.
 
 ```ts
-refetchInterval: (query) =>
-  query.state.data?.status === 'processing' ? 3000 : false
+refetchInterval: (query) => (query.state.data?.status === 'processing' ? 3000 : false)
 ```
 
 ### AI Key Resolution
@@ -1209,11 +1297,11 @@ Each provider's `keyStatus` is surfaced independently on the TL's AI Configurati
 
 Scores calculated server-side only. Never on client.
 
-| Completion type | Points awarded |
-|---|---|
-| Quiz passed | percentage score (80% = 80 pts) |
-| Task / Code / Written / Demo approved | 100 pts flat |
-| Self-mark | 50 pts flat |
+| Completion type                       | Points awarded                  |
+| ------------------------------------- | ------------------------------- |
+| Quiz passed                           | percentage score (80% = 80 pts) |
+| Task / Code / Written / Demo approved | 100 pts flat                    |
+| Self-mark                             | 50 pts flat                     |
 
 All score writes happen in the same DB transaction as the progress update. `intern_scores` keeps running totals (total, quiz, task separately) to avoid expensive aggregation on TL dashboard.
 
@@ -1232,6 +1320,7 @@ Documents stored in Netlify Blobs at path: `departments/{departmentId}/{fileHash
 ### RAG Architecture
 
 **Document knowledge base search:**
+
 1. Embed query using the department's `embeddingModel` (resolved from `departments` row via AI Key Resolution pattern)
 2. HNSW cosine similarity search on `document_chunks` filtered by `departmentId`
 3. Fetch top 8 results
@@ -1239,10 +1328,12 @@ Documents stored in Netlify Blobs at path: `departments/{departmentId}/{fileHash
 5. Keep top 3 for context
 
 **Skill-specific search (quiz generation):**
+
 1. Same process on `skill_chunks` filtered by `skillId`
 2. Fetch top 3 — tighter scope, higher precision
 
 **Lesson generation (combined):**
+
 - skill_chunks top 3 + document_chunks top 3 = up to 5 after re-rank
 - Gives lessons access to both focused skill content and broader team docs
 
@@ -1258,20 +1349,20 @@ Documents stored in Netlify Blobs at path: `departments/{departmentId}/{fileHash
 
 ### Redis Usage
 
-| Key | Purpose | TTL |
-|---|---|---|
+| Key                                 | Purpose                              | TTL |
+| ----------------------------------- | ------------------------------------ | --- |
 | `tutor:rate:{internId}:{localDate}` | Daily tutor message count per intern | 24h |
-| `dashboard:tl:{departmentId}` | TL dashboard cache | 60s |
-| `scores:{cohortId}` | Cohort leaderboard cache | 30s |
+| `dashboard:tl:{departmentId}`       | TL dashboard cache                   | 60s |
+| `scores:{cohortId}`                 | Cohort leaderboard cache             | 30s |
 
 ---
 
 ## Completion Type Summary
 
-| Type | Intern submits | TL reviews | Auto-score |
-|---|---|---|---|
-| Quiz | 5 MCQ answers | None — auto-graded | Yes — percentage = points |
-| Code Submission | Written text + GitHub/GitLab URL | Clicks link, reviews externally, approves or requests changes | No — 100pts on approval |
-| Written Explanation | Written text only | Reads submission, approves or requests changes | No — 100pts on approval |
-| Working Demo | Written text + deployed URL (+ optional repo link) | Opens URL/recording, approves or requests changes | No — 100pts on approval |
-| Self-mark | Clicks "Mark as Complete" | None | Yes — 50pts flat |
+| Type                | Intern submits                                     | TL reviews                                                    | Auto-score                |
+| ------------------- | -------------------------------------------------- | ------------------------------------------------------------- | ------------------------- |
+| Quiz                | 5 MCQ answers                                      | None — auto-graded                                            | Yes — percentage = points |
+| Code Submission     | Written text + GitHub/GitLab URL                   | Clicks link, reviews externally, approves or requests changes | No — 100pts on approval   |
+| Written Explanation | Written text only                                  | Reads submission, approves or requests changes                | No — 100pts on approval   |
+| Working Demo        | Written text + deployed URL (+ optional repo link) | Opens URL/recording, approves or requests changes             | No — 100pts on approval   |
+| Self-mark           | Clicks "Mark as Complete"                          | None                                                          | Yes — 50pts flat          |

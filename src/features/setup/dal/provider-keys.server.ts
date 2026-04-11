@@ -77,7 +77,7 @@ export const getProviderKeysStatus = cacheable(
 
     const requiredProviders = Array.from(
       new Set([...MODEL_PROVIDER_MAP[generationModel], ...MODEL_PROVIDER_MAP[embeddingModel]]),
-    ) as Provider[]
+    )
 
     const providerStatuses = Object.fromEntries(
       keys.map((k) => {

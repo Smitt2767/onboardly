@@ -6,13 +6,13 @@ This folder is the complete backend reference for building Onboardly's server la
 
 ## Documents
 
-| File | What it covers |
-|---|---|
-| [DATABASE.md](DATABASE.md) | Full Drizzle schema, migration setup, env config, and pgvector setup |
-| [SERVER_FUNCTIONS.md](SERVER_FUNCTIONS.md) | Every `createServerFn` — inputs, outputs, auth checks, side effects |
-| [AI.md](AI.md) | Multi-provider AI router, model allowlist, all 6 AI calls with Zod schemas |
-| [INNGEST.md](INNGEST.md) | All background jobs, step breakdown, retry strategy, progress tracking |
-| [SHARED.md](SHARED.md) | Auth/session, RAG, scoring, notifications, Redis, file storage, security |
+| File                                       | What it covers                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| [DATABASE.md](DATABASE.md)                 | Full Drizzle schema, migration setup, env config, and pgvector setup       |
+| [SERVER_FUNCTIONS.md](SERVER_FUNCTIONS.md) | Every `createServerFn` — inputs, outputs, auth checks, side effects        |
+| [AI.md](AI.md)                             | Multi-provider AI router, model allowlist, all 6 AI calls with Zod schemas |
+| [INNGEST.md](INNGEST.md)                   | All background jobs, step breakdown, retry strategy, progress tracking     |
+| [SHARED.md](SHARED.md)                     | Auth/session, RAG, scoring, notifications, Redis, file storage, security   |
 
 ---
 
@@ -49,16 +49,16 @@ Follow this order when building the BE. Each step is a prerequisite for the next
 
 ## Tech Stack Quick Reference
 
-| Concern | Tool |
-|---|---|
-| Framework | TanStack Start |
-| ORM | Drizzle ORM |
-| Database | Neon Postgres (serverless HTTP driver) |
-| Auth | better-auth |
-| Background jobs | Inngest |
-| Vector search | pgvector (HNSW index) |
-| Caching + rate limiting | Upstash Redis |
-| File storage | Netlify Blobs |
-| AI generation | @google/generative-ai + @anthropic-ai/sdk |
-| AI streaming | TanStack AI + SSE adapter |
-| Validation | Zod (all server function inputs + all AI responses) |
+| Concern                 | Tool                                                |
+| ----------------------- | --------------------------------------------------- |
+| Framework               | TanStack Start                                      |
+| ORM                     | Drizzle ORM                                         |
+| Database                | Neon Postgres (serverless HTTP driver)              |
+| Auth                    | better-auth                                         |
+| Background jobs         | Inngest                                             |
+| Vector search           | pgvector (HNSW index)                               |
+| Caching + rate limiting | Upstash Redis                                       |
+| File storage            | Netlify Blobs                                       |
+| AI generation           | @google/generative-ai + @anthropic-ai/sdk           |
+| AI streaming            | TanStack AI + SSE adapter                           |
+| Validation              | Zod (all server function inputs + all AI responses) |

@@ -1,4 +1,5 @@
 # Onboardly — Designer Handoff
+
 > Everything you need to know about what users see, when they see it, and every possible state of every screen.
 > Reflects all final decisions. No code. Just the full picture.
 
@@ -44,6 +45,7 @@ Both share the same login page but land on completely different dashboards after
 Static page. Fastest loading in the entire app.
 
 **What's on this page:**
+
 - Hero: product name, tagline, single CTA "Get Started as a Team Lead"
 - Two-user explanation: what TLs do vs what interns experience
 - 6-step process: Create Department → Configure AI → Upload Knowledge → Build Skill Tree → Build Intake Form → Invite Interns
@@ -57,27 +59,29 @@ Static page. Fastest loading in the entire app.
 ### Page: Sign Up (Team Lead)
 
 **What's on this page:**
+
 - Full name, work email, password, confirm password
 - "Create Account" button
 - "Already have an account? Sign in" link at bottom
 
 **States:**
 
-*Default:* All empty. Button active.
+_Default:_ All empty. Button active.
 
-*Validation errors:* Red message under each failed field only. Others untouched.
+_Validation errors:_ Red message under each failed field only. Others untouched.
 
-*Loading:* Button shows spinner, text changes to "Creating your account…" Fields uneditable.
+_Loading:_ Button shows spinner, text changes to "Creating your account…" Fields uneditable.
 
-*Success:* Redirect to Department Setup Step 1. No confirmation screen.
+_Success:_ Redirect to Department Setup Step 1. No confirmation screen.
 
-*Email exists:* Red banner at top — "An account with this email already exists. Sign in instead?" with link.
+_Email exists:_ Red banner at top — "An account with this email already exists. Sign in instead?" with link.
 
 ---
 
 ### Page: Sign In
 
 **What's on this page:**
+
 - Email, password fields
 - "Sign In" button
 - "Forgot password?" link — greyed out, not functional in V1
@@ -85,13 +89,13 @@ Static page. Fastest loading in the entire app.
 
 **States:**
 
-*Default:* Empty fields, active button.
+_Default:_ Empty fields, active button.
 
-*Loading:* Spinner, fields uneditable.
+_Loading:_ Spinner, fields uneditable.
 
-*Wrong credentials:* Red banner at top. Fields stay filled.
+_Wrong credentials:_ Red banner at top. Fields stay filled.
 
-*Success:* TL → TL Dashboard. Intern → Intern Dashboard.
+_Success:_ TL → TL Dashboard. Intern → Intern Dashboard.
 
 ---
 
@@ -100,6 +104,7 @@ Static page. Fastest loading in the entire app.
 URL contains a unique token. Example: `/join/a9f3k2m8p4x7...`
 
 **What's on this page:**
+
 - "You've been invited to join"
 - Department name (large)
 - Team Lead name
@@ -108,13 +113,13 @@ URL contains a unique token. Example: `/join/a9f3k2m8p4x7...`
 
 **States:**
 
-*Valid:* Everything above. CTA active.
+_Valid:_ Everything above. CTA active.
 
-*Expired:* "This invite link has expired. Ask your Team Lead to send a new one." No CTA.
+_Expired:_ "This invite link has expired. Ask your Team Lead to send a new one." No CTA.
 
-*Invalid:* "This link is not valid. Please check the link and try again."
+_Invalid:_ "This link is not valid. Please check the link and try again."
 
-*At capacity:* "This invite is no longer accepting new members. Contact your Team Lead."
+_At capacity:_ "This invite is no longer accepting new members. Contact your Team Lead."
 
 ---
 
@@ -123,13 +128,14 @@ URL contains a unique token. Example: `/join/a9f3k2m8p4x7...`
 Reached from Invite Landing page.
 
 **What's on this page:**
+
 - Context banner: "You're joining Frontend Engineering"
 - Full name, work email, password, confirm password
 - "Join Department" button
 
 **States:** Same as TL Sign Up.
 
-*Success:* Redirect to Intake Form — not the dashboard. Intern must complete intake before anything else.
+_Success:_ Redirect to Intake Form — not the dashboard. Intern must complete intake before anything else.
 
 ---
 
@@ -142,6 +148,7 @@ Reached from Invite Landing page.
 A newly signed-up TL lands here. This flow is shown once. After completion, TL always lands on the dashboard.
 
 **Progress indicator at top — 6 steps:**
+
 ```
 ① Create Department → ② Configure AI → ③ Upload Knowledge → ④ Build Skill Tree → ⑤ Build Intake Form → ⑥ Invite Interns
 ```
@@ -153,6 +160,7 @@ Active step is highlighted. Completed steps show a checkmark. Future steps are m
 #### Setup Step 1 — Create Department
 
 **What's on this page:**
+
 - Step 1 active in progress indicator
 - Department Name (text field, required)
 - Department Type (dropdown): Engineering, Design, Marketing, Sales, HR, Finance, Product, Other
@@ -161,19 +169,20 @@ Active step is highlighted. Completed steps show a checkmark. Future steps are m
 
 **States:**
 
-*Default:* Empty fields. Continue active.
+_Default:_ Empty fields. Continue active.
 
-*Name missing:* Field highlights red — "Please enter a department name."
+_Name missing:_ Field highlights red — "Please enter a department name."
 
-*Loading:* "Saving…" spinner on button.
+_Loading:_ "Saving…" spinner on button.
 
-*Success:* Step 1 gets a checkmark. Step 2 activates. Smooth transition.
+_Success:_ Step 1 gets a checkmark. Step 2 activates. Smooth transition.
 
 ---
 
 #### Setup Step 2 — Configure AI
 
 **What's on this page:**
+
 - Step 2 active
 
 **Section 1 — AI Models**
@@ -182,6 +191,7 @@ Heading: "Choose your AI models"
 Helper text: "Different providers may give different results — pick what works best for your team."
 
 - **Generation model** dropdown (grouped by provider):
+
   ```
   — Google —
     Gemini 2.0 Flash  (default, recommended)
@@ -192,6 +202,7 @@ Helper text: "Different providers may give different results — pick what works
     Claude Opus 4.6
     Claude Haiku 4.5
   ```
+
   Helper text below: "Powers lessons, quizzes, curriculum, and the AI tutor."
 
 - **Embedding model** dropdown (grouped by provider):
@@ -242,25 +253,26 @@ Get your key at console.anthropic.com
 
 **States:**
 
-*Default:* Models pre-selected to defaults. One Google key card shown (only Google required by defaults). Button disabled.
+_Default:_ Models pre-selected to defaults. One Google key card shown (only Google required by defaults). Button disabled.
 
-*Model selection changes:* Provider card list in Section 2 updates instantly. If TL switches generation model to Claude, an Anthropic key card appears. If they switch back to a Google model, the Anthropic card disappears (unless the embedding model still requires it).
+_Model selection changes:_ Provider card list in Section 2 updates instantly. If TL switches generation model to Claude, an Anthropic key card appears. If they switch back to a Google model, the Anthropic card disappears (unless the embedding model still requires it).
 
-*All required key fields filled:* "Verify & Continue →" becomes active.
+_All required key fields filled:_ "Verify & Continue →" becomes active.
 
-*Verifying:* Button shows "Verifying…" spinner. All inputs and dropdowns disabled. Per-provider inline progress: "Checking Google key… ✓" / "Checking Anthropic key…"
+_Verifying:_ Button shows "Verifying…" spinner. All inputs and dropdowns disabled. Per-provider inline progress: "Checking Google key… ✓" / "Checking Anthropic key…"
 
-*Error — one provider invalid:* Red inline error appears below that provider's key input only: "This key doesn't appear to be valid. Check it and try again." Other provider inputs re-enabled. Only the failed provider needs correcting.
+_Error — one provider invalid:_ Red inline error appears below that provider's key input only: "This key doesn't appear to be valid. Check it and try again." Other provider inputs re-enabled. Only the failed provider needs correcting.
 
-*Error — quota already exceeded:* Red inline error: "This key has no remaining quota. Try a different key or wait for your quota to reset."
+_Error — quota already exceeded:_ Red inline error: "This key has no remaining quota. Try a different key or wait for your quota to reset."
 
-*Success:* Step 2 gets a checkmark. Step 3 activates. Smooth transition.
+_Success:_ Step 2 gets a checkmark. Step 3 activates. Smooth transition.
 
 ---
 
 #### Setup Step 3 — Upload Knowledge Base
 
 **What's on this page:**
+
 - Step 3 active
 - Heading: "Upload your team's documentation"
 - Helper text: "Upload Markdown (.md) or plain text (.txt) files. These become the AI's knowledge base. Use headings in your markdown — it helps the AI understand structure and give better answers."
@@ -274,20 +286,23 @@ Get your key at console.anthropic.com
 
 **File list states:**
 
-*Empty:* List hidden. Only upload zone visible.
+_Empty:_ List hidden. Only upload zone visible.
 
-*File uploading:*
+_File uploading:_
+
 ```
 📄 git-workflow.md    [file icon]   ⏳ Uploading...
 ```
 
-*File processing — shows live step name + progress bar:*
+_File processing — shows live step name + progress bar:_
+
 ```
 📄 git-workflow.md
    [■■■■░░░░░░░░░░░░░░░░]  25%   Chunking content...
 ```
 
 Progress bar fills as steps complete. Step names cycle through:
+
 - Extracting text (10–25%)
 - Chunking content (25–55%)
 - Generating embeddings (55–85%)
@@ -296,14 +311,16 @@ Progress bar fills as steps complete. Step names cycle through:
 
 Each file has its own independent progress bar. Multiple files process in parallel. Progress updates every 3 seconds via polling.
 
-*File ready:*
+_File ready:_
+
 ```
 📄 git-workflow.md    ✅ Ready — 52 knowledge chunks indexed
 ```
 
 Green checkmark. File name becomes a clickable link to preview raw content.
 
-*File failed:*
+_File failed:_
+
 ```
 📄 git-workflow.md    ✗ Failed to process    [Retry]
 ```
@@ -312,7 +329,8 @@ Red X. Retry button re-queues the processing job.
 If file appears empty: "This file appears to be empty. Check the contents and try again."
 If wrong file type somehow slips through: "Only .md and .txt files are supported."
 
-*Multiple files — all statuses independent:*
+_Multiple files — all statuses independent:_
+
 ```
 📄 git-workflow.md              ✅ Ready — 52 chunks
 📄 react-standards.md           [■■■■■■■■■░░░░░░░░░░░]  65%   Generating embeddings...
@@ -323,17 +341,18 @@ If wrong file type somehow slips through: "Only .md and .txt files are supported
 
 Continue button activates when ALL files reach Ready.
 
-*Maximum files:* If TL uploads more than 20 files — "You've reached the file limit. Remove a file to upload a new one."
+_Maximum files:_ If TL uploads more than 20 files — "You've reached the file limit. Remove a file to upload a new one."
 
-*File deletion:* Trash icon appears on hover for each row. Confirmation: "Remove this file from the knowledge base? This cannot be undone." Cancel / Remove buttons.
+_File deletion:_ Trash icon appears on hover for each row. Confirmation: "Remove this file from the knowledge base? This cannot be undone." Cancel / Remove buttons.
 
-*Skip warning modal:* "Without documentation, the AI tutor won't be able to answer team-specific questions. You can upload files later from your dashboard." Options: Go Back / Skip Anyway.
+_Skip warning modal:_ "Without documentation, the AI tutor won't be able to answer team-specific questions. You can upload files later from your dashboard." Options: Go Back / Skip Anyway.
 
 ---
 
 #### Setup Step 4 — Build Skill Tree
 
 **What's on this page:**
+
 - Step 4 active
 - Heading: "Define what your interns need to learn"
 - Helper text: "Organize skills into weekly categories. AI will use this to build each intern's personalized learning path — paced across 5 working days per week."
@@ -346,11 +365,13 @@ Continue button activates when ALL files reach Ready.
 
 **Adding a category:**
 Inline form (not a modal) appears:
+
 - Category name field — example: "Week 1 — Team Foundations"
 - Colour picker with 6 preset colours (to visually distinguish weeks)
 - "Add" and "Cancel" buttons
 
 **Category added:**
+
 - Coloured left border
 - Category name as section heading
 - "Add Skill" button inside it
@@ -359,6 +380,7 @@ Inline form (not a modal) appears:
 
 **Adding a skill:**
 Inline form appears below the category header:
+
 - Skill name (text) — e.g. "Git Workflow & Branch Strategy"
 - Description (text area) — brief summary of what this covers
 - Estimated hours (number) — e.g. 3
@@ -372,6 +394,7 @@ Inline form appears below the category header:
 - "Add Skill" and "Cancel"
 
 **Skill added state — card inside the category:**
+
 - Skill name
 - Estimated hours badge: "3h"
 - Completion type badge: "Quiz" / "Code" / "Written" / "Demo" / "Self-mark"
@@ -382,6 +405,7 @@ Inline form appears below the category header:
 **Reordering:** Skills within a category drag to reorder. Categories drag to reorder. Shadow + highlighted gap shows where it will land.
 
 **Quiz generation notice at bottom:**
+
 ```
 AI will generate personalized quizzes for each intern when they're ready
 to take them — based on their experience level and the documentation
@@ -395,6 +419,7 @@ you've uploaded. No action needed from you.
 This is new. The TL designs the questions interns answer when they join. This form drives the personalized curriculum — the richer and more relevant the questions, the better the AI can tailor the learning path.
 
 **What's on this page:**
+
 - Step 5 active, Steps 1–4 complete
 - Heading: "Design your intern intake form"
 - Helper text: "Interns fill this form when they join. Their answers are used by the AI to build their personalized learning path. Add questions that tell the AI what each intern already knows and what they need."
@@ -407,6 +432,7 @@ This is new. The TL designs the questions interns answer when they join. This fo
 Centered illustration + "No questions yet. Click 'Add Field' to start building your intake form." + "Add Your First Field" button.
 
 A helper notice below the empty state:
+
 ```
 💡 At minimum, include a "Hours per day" question so the AI
    can calculate each intern's learning schedule.
@@ -440,6 +466,7 @@ Clicking a card closes the modal and opens the field editor inline in the list.
 ---
 
 **Field Editor — Short Text:**
+
 ```
 Question Label (required)
 [What is your name?                                            ]
@@ -458,6 +485,7 @@ AI Hint (optional) — what should the AI understand from this answer?
 ---
 
 **Field Editor — Long Text (Textarea):**
+
 ```
 Question Label (required)
 [What do you most want to achieve by the end of onboarding?   ]
@@ -477,6 +505,7 @@ AI Hint
 ---
 
 **Field Editor — Radio (Pick One):**
+
 ```
 Question Label (required)
 [What is your experience with React?                           ]
@@ -505,6 +534,7 @@ The "Scheduling field?" toggle is important — it appears on radio and select f
 ---
 
 **Field Editor — Checkbox (Multi-select):**
+
 ```
 Question Label (required)
 [Which tools are you already comfortable with?                 ]
@@ -569,6 +599,7 @@ Opens a modal showing exactly what the intern will see when they fill in the for
 **Scheduling field warning:**
 
 If TL tries to continue without a scheduling field:
+
 ```
 ⚠️ Missing required scheduling question
 
@@ -588,6 +619,7 @@ Add a Radio or Select question and mark it as
 The intake form is editable post-setup from `/dashboard/intake`. Same editor UI.
 
 If TL edits the form after some interns have already submitted:
+
 ```
 ⚠️ Interns who have already submitted their form are not affected.
    Only new interns joining from now will see the updated form.
@@ -600,6 +632,7 @@ No retroactive re-collection of answers.
 #### Setup Step 6 — Invite Interns
 
 **What's on this page:**
+
 - Step 6 active, Steps 1–5 all complete with checkmarks
 - Heading: "Invite your interns"
 - Invite link in a read-only field (masked by default)
@@ -611,11 +644,11 @@ No retroactive re-collection of answers.
 
 **States:**
 
-*Link copied:* Button changes to "Copied ✓" in green for 2 seconds.
+_Link copied:_ Button changes to "Copied ✓" in green for 2 seconds.
 
-*New link generated:* Field updates. Notice: "Previous link is now invalid."
+_New link generated:_ Field updates. Notice: "Previous link is now invalid."
 
-*Go to Dashboard:* Redirect to TL Dashboard. Confetti animation plays once on landing.
+_Go to Dashboard:_ Redirect to TL Dashboard. Confetti animation plays once on landing.
 
 ---
 
@@ -624,12 +657,14 @@ No retroactive re-collection of answers.
 Home base for TLs after setup. Every sign-in after the first time lands here.
 
 **Top bar:**
+
 - Onboardly logo left
 - Department name — "Frontend Engineering"
 - Notification bell with unread count badge
 - TL avatar / initials with dropdown (Settings, Sign Out)
 
 **Left sidebar navigation:**
+
 - Dashboard (home icon)
 - Knowledge Base (document icon)
 - Skill Tree (branch icon)
@@ -641,22 +676,26 @@ Home base for TLs after setup. Every sign-in after the first time lands here.
 
 **Main content:**
 
-*Setup incomplete banners (yellow, stack if multiple):*
+_Setup incomplete banners (yellow, stack if multiple):_
+
 - "Your knowledge base is empty. The AI tutor has nothing to work from." → Upload Documents →
 - "Your skill tree is empty. Interns cannot be assigned a learning path." → Build Skill Tree →
 - "Your intake form is not set up. Interns cannot join until this is done." → Build Intake Form →
 
-*Cohort overview card:*
+_Cohort overview card:_
+
 - Cohort name: "Batch 3 — April 2026"
 - Total interns, average progress %, average score, days since start
 
-*Stuck intern alert (highest priority — shown above intern grid):*
+_Stuck intern alert (highest priority — shown above intern grid):_
+
 ```
 ⚠️ Priya Sharma has been on "React Component Standards" for 3 days
    (estimated 1 day). Consider reaching out.    [View Profile]
 ```
 
-*Intern progress grid — one card per intern:*
+_Intern progress grid — one card per intern:_
+
 - Name + avatar/initials
 - Current week + skill — "Week 1 · React Component Standards"
 - Progress bar (overall %)
@@ -665,31 +704,35 @@ Home base for TLs after setup. Every sign-in after the first time lands here.
 - Today's mood emoji (from daily check-in)
 - "Stuck" warning badge if applicable
 
-*Recent activity feed (right column):*
+_Recent activity feed (right column):_
+
 - Chronological events: quiz completed, submission received, lesson generated, intern joined
 
-*AI usage summary card:*
+_AI usage summary card:_
+
 - Questions asked today across all interns
 - Most asked topic
 - Average tutor response time
 
 **Empty states:**
 
-*No interns yet:* Grid shows illustration + "No interns have joined yet. Share your invite link." + Copy Invite Link button.
+_No interns yet:_ Grid shows illustration + "No interns have joined yet. Share your invite link." + Copy Invite Link button.
 
-*No activity yet:* Feed shows "Activity will appear here once interns start their learning."
+_No activity yet:_ Feed shows "Activity will appear here once interns start their learning."
 
 ---
 
 ### Page: TL — Knowledge Base
 
 **What's on this page:**
+
 - "Upload Files" button top right
 - Full list of uploaded documents
 
 **Document list — populated:**
 
 Each row:
+
 - File icon (.md or .txt)
 - File name
 - Upload date
@@ -698,10 +741,10 @@ Each row:
 - Version history — "v2 — Updated today" with a "View previous versions" option
 - Delete button
 
-*After uploading a new version of an existing file:*
+_After uploading a new version of an existing file:_
 Row shows "v2 — Updated today" with note: "Interns who already completed skills using this document have been notified that documentation was updated."
 
-*Empty state:* "No documents uploaded yet." + Upload Files button.
+_Empty state:_ "No documents uploaded yet." + Upload Files button.
 
 ---
 
@@ -709,9 +752,9 @@ Row shows "v2 — Updated today" with note: "Interns who already completed skill
 
 Same tree interface as Setup Step 4 — fully editable post-setup.
 
-*Quiz regeneration notice:* When TL edits a quiz-type skill — "Updating this skill will not affect quizzes already generated for interns. New interns will receive updated quizzes." Confirm / Cancel.
+_Quiz regeneration notice:_ When TL edits a quiz-type skill — "Updating this skill will not affect quizzes already generated for interns. New interns will receive updated quizzes." Confirm / Cancel.
 
-*Pending review badge:* Task/Code/Written/Demo skills with pending submissions show orange count badge — "2 pending reviews."
+_Pending review badge:_ Task/Code/Written/Demo skills with pending submissions show orange count badge — "2 pending reviews."
 
 ---
 
@@ -720,6 +763,7 @@ Same tree interface as Setup Step 4 — fully editable post-setup.
 Accessible from the sidebar (Intake Form icon) and from `/dashboard/intake`. Same editor as Setup Step 5 — fully editable post-setup.
 
 **What's on this page:**
+
 - Heading: "Intern Intake Form"
 - Helper text: "This is the form interns fill when they join. Their answers power the AI curriculum. Drag to reorder, click edit to change any field."
 - "Add Field" button — top right
@@ -729,12 +773,14 @@ Accessible from the sidebar (Intake Form icon) and from `/dashboard/intake`. Sam
 **Editing behaviour post-setup:**
 
 Any changes saved here apply only to interns who join from now on. A notice at the top of the page:
+
 ```
 ℹ️ Interns who have already submitted this form are not affected.
    Changes apply to new interns joining after you save.
 ```
 
 **Empty state (no form created yet):**
+
 ```
 No intake form yet.
 
@@ -747,6 +793,7 @@ The AI needs their answers to build a personalized learning path.
 **Scheduling field missing warning:**
 
 If TL deletes the scheduling field or tries to save without one:
+
 ```
 ⚠️  Missing required scheduling question
 
@@ -766,6 +813,7 @@ Save button remains disabled until resolved.
 Reached by clicking any intern card from the dashboard.
 
 **Header:**
+
 - Intern name, avatar, join date
 - Cohort badge
 - Overall progress bar + score
@@ -775,6 +823,7 @@ Reached by clicking any intern card from the dashboard.
 
 **Progress tab:**
 Full skill tree shown per-intern. Each skill:
+
 - Status: Not started / Lesson not generated / Lesson ready / In progress / Awaiting review / Completed / Stuck / Overridden
 - For quiz skills: completion date + score
 - For submission skills: submission date + status + link to submission
@@ -782,12 +831,14 @@ Full skill tree shown per-intern. Each skill:
 - Manual override button → "Mark as complete" requires a reason note
 
 **Quiz Results tab:**
+
 - All quiz attempts listed
 - Each row: skill name, date, score %, passed/failed, attempt number
 - Expandable row showing question-by-question breakdown
 
 **Submissions tab:**
 All task/code/written/demo submissions:
+
 - Skill name, submission type badge (Code / Written / Demo)
 - Submission date, status (Pending / Approved / Changes Requested), attempt number
 - For code submissions: GitHub/GitLab link shown with [Open ↗] button
@@ -795,12 +846,14 @@ All task/code/written/demo submissions:
 - TL feedback note if changes were requested
 
 **AI Tutor Activity tab:**
+
 - Total questions asked (all time + today)
 - Last 20 questions the intern asked
 - Each: question text, which skill it was asked from, timestamp
 - No answers shown — just questions, to help TL understand struggles
 
 **Notes tab (private — never visible to intern):**
+
 - Markdown text editor
 - Auto-saves as TL types
 - Shows "Last saved: 2 minutes ago"
@@ -813,10 +866,12 @@ All task/code/written/demo submissions:
 ### Page: TL — Reviews Inbox
 
 **What's on this page:**
+
 - Filter tabs: All · Pending · Approved · Changes Requested
 - Each pending submission as a card
 
 **Submission card — Code Submission:**
+
 ```
 Priya Sharma · Opening Your First Pull Request
 Code Submission · Submitted 3 hours ago · Attempt 1 of 3
@@ -831,6 +886,7 @@ GitHub PR: github.com/priya-sharma/onboarding-practice/pull/1  [Open ↗]
 ```
 
 **Submission card — Written Explanation:**
+
 ```
 Arjun Patel · Codebase Exploration
 Written Explanation · Submitted 1 hour ago · Attempt 1 of 3
@@ -843,6 +899,7 @@ Written Explanation · Submitted 1 hour ago · Attempt 1 of 3
 ```
 
 **Submission card — Working Demo:**
+
 ```
 Priya Sharma · First Feature Implementation
 Working Demo · Submitted 30 mins ago · Attempt 1 of 3
@@ -864,6 +921,7 @@ Text area expands: "Explain what needs to be improved" — required. "Send Feedb
 Confirmation: "Mark this as approved? The intern will be notified." Confirm / Cancel.
 
 **Empty states:**
+
 - All tab empty: "No submissions yet. They appear here when interns submit skills."
 - Pending empty: "No pending reviews — you're all caught up ✓"
 
@@ -872,16 +930,19 @@ Confirmation: "Mark this as approved? The intern will be notified." Confirm / Ca
 ### Page: TL — Announcements
 
 **What's on this page:**
+
 - "New Announcement" button top right
 - List of past announcements
 
 **New announcement composer (inline form):**
+
 - Title field
 - Message text area
 - Pin toggle — pinned announcements always show at top for interns
 - "Post Announcement" button
 
 **Announcement card:**
+
 - Title + full message
 - Posted timestamp
 - "Pinned" badge if pinned
@@ -903,9 +964,9 @@ Confirmation: "Mark this as approved? The intern will be notified." Confirm / Ca
 - Description (editable)
 - "Save Changes" button
 
-*Unsaved changes:* Small dot on tab label "Department •"
-*Saving:* "Saving…" spinner
-*Saved:* "Saved ✓" briefly in green
+_Unsaved changes:_ Small dot on tab label "Department •"
+_Saving:_ "Saving…" spinner
+_Saved:_ "Saved ✓" briefly in green
 
 ---
 
@@ -937,7 +998,8 @@ Both dropdowns use the same grouped layout as Setup Step 2 (grouped by provider)
 
 No re-verification of any key when saving model settings — new models take effect on the next AI call. "Saved ✓" confirmation appears briefly on success.
 
-*Changing the embedding model:* Yellow advisory appears below the embedding dropdown:
+_Changing the embedding model:_ Yellow advisory appears below the embedding dropdown:
+
 ```
 ⚠️ Changing the embedding model will not re-index existing documents.
    New uploads will use the new model. Old documents will remain indexed
@@ -945,7 +1007,7 @@ No re-verification of any key when saving model settings — new models take eff
    Re-upload documents to reindex them with the new model.
 ```
 
-*After saving new model settings that add a new required provider:* A yellow notice appears at the top of the Provider Keys section: "Your model selections now require an Anthropic Claude key. Add it below to restore full AI functionality."
+_After saving new model settings that add a new required provider:_ A yellow notice appears at the top of the Provider Keys section: "Your model selections now require an Anthropic Claude key. Add it below to restore full AI functionality."
 
 ---
 
@@ -953,7 +1015,8 @@ No re-verification of any key when saving model settings — new models take eff
 
 One card per provider. Cards shown: every provider that has a key configured + any provider that is currently required but not yet configured.
 
-*Active provider card:*
+_Active provider card:_
+
 ```
 Google Gemini
 ─────────────────────────────────────────────────────
@@ -964,7 +1027,8 @@ Current key: AIza...****
 [Update Key]
 ```
 
-*Quota exceeded provider card:*
+_Quota exceeded provider card:_
+
 ```
 Google Gemini
 ─────────────────────────────────────────────────────
@@ -975,7 +1039,8 @@ Current key: AIza...****
 [Update Key]
 ```
 
-*Invalid key provider card:*
+_Invalid key provider card:_
+
 ```
 Google Gemini
 ─────────────────────────────────────────────────────
@@ -986,7 +1051,8 @@ Current key: AIza...****
 [Update Key]
 ```
 
-*Required but not yet configured (appears after TL switches to a model from a new provider):*
+_Required but not yet configured (appears after TL switches to a model from a new provider):_
+
 ```
 Anthropic Claude                              ⚠️ Required — not yet configured
 ─────────────────────────────────────────────────────
@@ -998,24 +1064,28 @@ Get your key at console.anthropic.com
 
 **Update Key flow (for already-configured provider):**
 "Update Key" button opens an inline form replacing the masked key row:
+
 ```
 [ Paste new API key    ] [👁]  [Verify & Save]  [Cancel]
 ```
+
 Same verify-then-save flow — lightweight test call before storing. On success: masked key and "Last verified: just now" refresh. Key update does NOT affect model selections.
 
-*Status dot legend:*
+_Status dot legend:_
+
 - Green dot — Connected and working
 - Yellow dot — Quota exceeded
 - Red dot — Key invalid
 - Grey dot — Not yet configured
 
-*When any provider status is not active:* Interns only see a neutral banner: "AI features are temporarily unavailable for your department. Your team lead has been notified." — never a raw error message.
+_When any provider status is not active:_ Interns only see a neutral banner: "AI features are temporarily unavailable for your department. Your team lead has been notified." — never a raw error message.
 
 ---
 
 #### Settings Tab 3 — Cohort & Invites
 
-*Current cohort section:*
+_Current cohort section:_
+
 - Cohort name, start date, active intern count
 - "Archive Current Cohort & Start New One" button → confirmation modal:
 
@@ -1036,7 +1106,8 @@ New cohort name:
 [Cancel]    [Archive & Start New Cohort]
 ```
 
-*Invite link section:*
+_Invite link section:_
+
 - Current link shown masked
 - Reveal (10 seconds) / Copy buttons
 - Max uses (editable)
@@ -1060,6 +1131,7 @@ skill tree, intern data, and scores. Cannot be undone.
 ```
 
 Delete button → confirmation modal requiring TL to type department name exactly:
+
 ```
 To confirm, type "Frontend Engineering" below:
 [text field]
@@ -1080,6 +1152,7 @@ Interns land here immediately after signup. Cannot skip — required before seei
 The form is entirely generated from the TL's intake form schema. Every field, every question, every option was defined by the TL in Setup Step 5. No two departments have the same intake form.
 
 **What's on this page:**
+
 - Department name at the top: "Joining Frontend Engineering"
 - Progress bar showing how far through the form they are
 - Fields rendered based on what the TL configured — in the exact order the TL set
@@ -1089,13 +1162,15 @@ The form is entirely generated from the TL's intake form schema. Every field, ev
 
 **How each field type renders:**
 
-*Text field:*
+_Text field:_
+
 ```
 Question label *
 [single-line text input                    ]
 ```
 
-*Textarea:*
+_Textarea:_
+
 ```
 Question label *
 [                                          ]
@@ -1103,7 +1178,8 @@ Question label *
 [  with placeholder if TL set one         ]
 ```
 
-*Radio (pick one):*
+_Radio (pick one):_
+
 ```
 Question label *
   ○ Option 1
@@ -1112,7 +1188,8 @@ Question label *
   ○ Option 4
 ```
 
-*Checkbox (pick multiple):*
+_Checkbox (pick multiple):_
+
 ```
 Question label  (select all that apply)
   ☐ Option 1
@@ -1121,7 +1198,8 @@ Question label  (select all that apply)
   ☐ Option 4
 ```
 
-*Select (dropdown):*
+_Select (dropdown):_
+
 ```
 Question label *
 [Choose an option ▼]
@@ -1131,18 +1209,19 @@ Required fields show a red asterisk. Optional fields show "(optional)" in muted 
 
 **States:**
 
-*Default:* All fields empty or unselected. Submit button disabled.
+_Default:_ All fields empty or unselected. Submit button disabled.
 
-*Partially filled:* Required fields with answers show a soft green border. Submit still disabled until all required fields are answered.
+_Partially filled:_ Required fields with answers show a soft green border. Submit still disabled until all required fields are answered.
 
-*Validation error (on submit attempt with empty required fields):*
+_Validation error (on submit attempt with empty required fields):_
 Each empty required field highlights red with an inline message: "This field is required." No full-page error — just inline. Page scrolls to the first error.
 
-*Submit loading:* Button shows spinner "Submitting…" — unclickable.
+_Submit loading:_ Button shows spinner "Submitting…" — unclickable.
 
-*Success:* Form disappears. Full-page waiting screen appears.
+_Success:_ Form disappears. Full-page waiting screen appears.
 
 **What if the TL hasn't built the intake form yet:**
+
 ```
 🔧 Setup not complete
 
@@ -1180,10 +1259,10 @@ The schedule line is calculated dynamically from the intern's answer to the sche
 
 Completed steps show ✅. Current step shows ⚙️ spinning. Future steps show ○. Progress bar fills as steps complete.
 
-*If intern closes the tab and returns:*
+_If intern closes the tab and returns:_
 Dashboard shows the same waiting screen if still generating. If done, redirects straight to the learning path. Nothing is lost.
 
-*When complete:*
+_When complete:_
 Transition to: "Your learning path is ready! 🎉" with a "View My Learning Path →" button and a subtle celebration animation.
 
 ---
@@ -1193,12 +1272,14 @@ Transition to: "Your learning path is ready! 🎉" with a "View My Learning Path
 Home every time the intern logs in.
 
 **Top bar:**
+
 - Onboardly logo
 - Department name — "Frontend Engineering"
 - Notification bell with unread count
 - Intern name + avatar with dropdown (Settings, Sign Out)
 
 **Left sidebar:**
+
 - Dashboard (home icon)
 - My Learning Path (map icon)
 - AI Tutor (chat icon)
@@ -1209,7 +1290,7 @@ Home every time the intern logs in.
 
 ---
 
-*Daily check-in (overlay — appears once per day before dashboard is visible):*
+_Daily check-in (overlay — appears once per day before dashboard is visible):_
 
 ```
 Good morning Priya 👋
@@ -1228,7 +1309,7 @@ After Done or Skip — overlay disappears, dashboard is visible. "Done" resets t
 
 ---
 
-*Today's focus card (top of main content, most prominent):*
+_Today's focus card (top of main content, most prominent):_
 
 Based on the curriculum schedule, shows today's planned skill. Sized to the intern's daily hours — never more than they said they have available.
 
@@ -1244,6 +1325,7 @@ No lesson generated yet.
 ```
 
 If today's content is already generated and lesson is unread:
+
 ```
 Today — Monday, April 7
 
@@ -1254,18 +1336,21 @@ Today — Monday, April 7
 ```
 
 If today's skill is already completed:
+
 ```
 You're done for today ✓
 Come back tomorrow for React Component Standards.
 ```
 
 If intern is ahead of schedule:
+
 ```
 You're ahead of schedule! Today's task is already done.
 [Jump to next skill →]  or  Come back tomorrow.
 ```
 
 If today is a weekend:
+
 ```
 It's the weekend — no learning scheduled.
 Enjoy your time off. See you Monday. 🌿
@@ -1273,7 +1358,7 @@ Enjoy your time off. See you Monday. 🌿
 
 ---
 
-*Weekly progress card:*
+_Weekly progress card:_
 
 - Week number + theme — "Week 1 — Team Foundations"
 - Progress bar (how far through this week)
@@ -1287,19 +1372,19 @@ Enjoy your time off. See you Monday. 🌿
 - Weekly goal
 - Encouragement message from the AI (from curriculum outline)
 
-*Announcements preview:*
+_Announcements preview:_
 Latest 2 TL announcements. "View all" link. Hidden entirely if no announcements.
 
-*Overall score card (small):*
+_Overall score card (small):_
 Total points. Rank within cohort if TL has enabled it.
 
 ---
 
 **Dashboard empty states:**
 
-*Curriculum not yet ready:* Full waiting screen with progress bar — same as intake form waiting screen.
+_Curriculum not yet ready:_ Full waiting screen with progress bar — same as intake form waiting screen.
 
-*No announcements:* Announcements section simply hidden.
+_No announcements:_ Announcements section simply hidden.
 
 ---
 
@@ -1308,11 +1393,13 @@ Total points. Rank within cohort if TL has enabled it.
 Full overview of the entire curriculum outline.
 
 **What's on this page:**
+
 - Heading: "Your Personalized Learning Path"
 - Subheading: "4 hours per day · 5 working days per week · 4 weeks · 80 hours available"
 - Week sections (expandable/collapsible)
 
 **Deferred skills section (if any skills were deferred due to time):**
+
 ```
 Skills scheduled for after onboarding (if time permits):
 · Folder Structure & File Naming — time constraints in Week 1
@@ -1320,6 +1407,7 @@ Skills scheduled for after onboarding (if time permits):
 ```
 
 **Each week section:**
+
 - Week number + theme + total hours
 - Weekly goal
 - Encouragement message
@@ -1330,6 +1418,7 @@ Skills scheduled for after onboarding (if time permits):
   - Status icon (5 states as above)
   - AI personalized note in italic below skill name
 - Daily breakdown toggle (expand to see day-by-day):
+
   ```
   Week 1 Daily Plan  ▼
 
@@ -1341,6 +1430,7 @@ Skills scheduled for after onboarding (if time permits):
 
   Weekend    Rest — no learning scheduled
   ```
+
   Today's row is highlighted. Completed days show ✅.
 
 ---
@@ -1350,6 +1440,7 @@ Skills scheduled for after onboarding (if time permits):
 Where the intern does the actual learning work for each skill.
 
 **Header:**
+
 - Skill name + Week badge + Core/Supplementary badge
 - Estimated hours + Completion type
 - Status badge
@@ -1369,7 +1460,7 @@ The second tab is locked with a lock icon until the lesson checkbox is checked. 
 
 ---
 
-*State A — No lesson generated yet:*
+_State A — No lesson generated yet:_
 
 ```
 📚 Git Workflow & Branch Strategy
@@ -1384,7 +1475,7 @@ Scheduled: Monday + Tuesday · 2 hours today, 1 hour tomorrow
 
 ---
 
-*State B — Lesson generating (polling every 3 seconds):*
+_State B — Lesson generating (polling every 3 seconds):_
 
 ```
 📚 Git Workflow & Branch Strategy
@@ -1400,7 +1491,7 @@ Generating your personalized lesson...
 
 ---
 
-*State C — Lesson ready and unread:*
+_State C — Lesson ready and unread:_
 
 Full lesson renders. Structure:
 
@@ -1444,6 +1535,7 @@ Further Reading:
 ```
 
 Section types and visual treatment:
+
 - **Explanation** — white background, normal text
 - **Example** — softly tinted background, distinct from prose
 - **Warning** — amber/yellow left border, draws attention without alarming
@@ -1451,11 +1543,13 @@ Section types and visual treatment:
 - **Key Takeaways** — green left border, bullet list, always last
 
 Below the lesson — regenerate controls:
+
 ```
 [🔄 Regenerate Lesson]    [✏️ Regenerate with a note]
 ```
 
 "Regenerate with a note" opens a small input:
+
 ```
 Tell us what to change:
 [text area — "I already know basic Git. Focus more on the
@@ -1469,21 +1563,24 @@ Maximum 3 regenerations per skill. After limit: "You've regenerated this lesson 
 **Previous versions:** Small "View previous version" link below current lesson. Opens a read-only overlay of the archived lesson. Cannot revert — view only.
 
 **Completion checkbox — at the very bottom:**
+
 ```
 ☐ I've read and understood this lesson
 ```
 
 Checking this unlocks the second tab. A subtle green "Ready" badge appears on the tab.
 
-*State D — Completed skill (returned to review):*
+_State D — Completed skill (returned to review):_
 
 Lesson shows in read-only mode. Checkbox is already checked. Banner at top:
+
 ```
 You completed this skill on April 9 · Score: 80%
 ```
+
 All lesson content still readable for reference.
 
-*State E — Lesson generation failed:*
+_State E — Lesson generation failed:_
 
 ```
 We had trouble preparing your lesson. This usually resolves on retry.
@@ -1501,10 +1598,11 @@ Source doc links always available as fallback — intern is never completely blo
 
 **Quiz Tab (Quiz-type skills)**
 
-*Locked state (lesson not yet read):*
+_Locked state (lesson not yet read):_
 Lock icon visible on tab. Tooltip: "Complete the lesson first."
 
-*Unlocked — no quiz generated yet:*
+_Unlocked — no quiz generated yet:_
+
 ```
 Quiz — Git Workflow & Branch Strategy
 
@@ -1515,28 +1613,32 @@ generated from your team's documentation.
 [Generate My Quiz →]
 ```
 
-*Quiz generating:*
+_Quiz generating:_
 Small inline spinner + "Generating your quiz…"
 
-*Quiz ready — before starting:*
+_Quiz ready — before starting:_
+
 ```
 5 questions · Passing score: 70% · Ready
 
 [Start Quiz]
 ```
 
-*During quiz — one question at a time:*
+_During quiz — one question at a time:_
+
 - Question number + total — "Question 2 of 5"
 - Progress bar at top
 - Question text
 - 4 options as selectable cards (not radio buttons — larger tap targets)
 - No back button
 
-*After selecting an option — immediate feedback before moving on:*
+_After selecting an option — immediate feedback before moving on:_
+
 - Correct: card turns green, ✓ icon, explanation appears below
 - Wrong: selected card turns red, correct card turns green, explanation appears
 
-*Quiz results screen:*
+_Quiz results screen:_
+
 ```
 Quiz Complete — 4/5 · 80% · Passed ✓
 
@@ -1549,7 +1651,8 @@ conflicts locally before re-requesting review.
 [Ask AI Tutor about merge conflicts →]   [Continue to next skill →]
 ```
 
-*Failed (below 70%):*
+_Failed (below 70%):_
+
 ```
 You scored 3/5 · 60% · Not passed
 
@@ -1595,9 +1698,10 @@ Note: "Make sure your repository or PR is set to public,
 [Submit for Review]
 ```
 
-*Validation:* Link must start with `github.com` or `gitlab.com`. Both fields required for Code type.
+_Validation:_ Link must start with `github.com` or `gitlab.com`. Both fields required for Code type.
 
-*Pending review state:*
+_Pending review state:_
+
 ```
 Submitted · Awaiting review from Rahul
 Submitted Apr 8, 2:30 PM · Attempt 1 of 3
@@ -1610,10 +1714,10 @@ Your PR: github.com/priya/onboarding-practice/pull/1
 [Ask AI Tutor while you wait →]
 ```
 
-*Changes requested state:*
+_Changes requested state:_
 Orange banner + Rahul's feedback + text area pre-filled for editing + Resubmit button. Attempt counter shown.
 
-*Approved state:*
+_Approved state:_
 Green banner "Approved by Rahul ✓" + celebration micro-animation + "Continue →" button.
 
 ---
@@ -1621,6 +1725,7 @@ Green banner "Approved by Rahul ✓" + celebration micro-animation + "Continue �
 **Submit Tab (Written Explanation skills)**
 
 Same layout as Code Submission but:
+
 - No GitHub/GitLab link field
 - Written explanation is the only required field
 
@@ -1679,7 +1784,8 @@ When shared, TL can see them on the intern's profile under the Notes tab (clearl
 
 Chat interface within the skill context. AI knows which skill the intern is on.
 
-*First time in tutor (empty):*
+_First time in tutor (empty):_
+
 ```
 Hi Priya! I'm your AI tutor for the Frontend Engineering team.
 
@@ -1697,18 +1803,20 @@ Suggested questions:
 Answered using your team's documentation only.
 ```
 
-*Conversation in progress:*
+_Conversation in progress:_
+
 - Intern messages right-aligned
 - AI responses left-aligned, stream word by word
 - Source citation at bottom of each AI response: "📄 Source: git-workflow.md"
 - "I don't know" responses in amber colour: "I don't have that in the provided documentation — ask Rahul directly."
 
-*AI thinking state:* Three animated dots in a bubble. Appears immediately (under 200ms). Disappears when first word arrives.
+_AI thinking state:_ Three animated dots in a bubble. Appears immediately (under 200ms). Disappears when first word arrives.
 
-*Daily limit reached:*
+_Daily limit reached:_
 Banner above input: "You've reached today's message limit. Come back tomorrow." Input disabled. Count shown subtly: "47 / 50 messages used today."
 
-*When AI is unavailable:*
+_When AI is unavailable:_
+
 ```
 🔧 AI Tutor temporarily unavailable
 
@@ -1722,6 +1830,7 @@ Your Team Lead has been notified. Check back in a few minutes.
 Same chat interface as the tab but full-screen. Accessible from sidebar.
 
 Right panel (collapsible on mobile):
+
 - Current module: "Git Workflow & Branch Strategy — Week 1"
 - Source documents listed: "Tutor has access to: git-workflow.md, react-standards.md, typescript-patterns.md, state-management.md, code-review-and-testing.md"
 - Quick prompts suggested based on current skill
@@ -1755,6 +1864,7 @@ All notes across all skills in one place.
 Accessible from the avatar dropdown in the top bar.
 
 **What's on this page:**
+
 - Display name (editable text field)
 - Email (read-only — shown for reference)
 - Change password section: current password, new password, confirm new password
@@ -1762,7 +1872,7 @@ Accessible from the avatar dropdown in the top bar.
 
 **States:** Same save/spinner/saved pattern as TL settings.
 
-*Password change errors:* "Current password is incorrect" or "Passwords do not match" shown inline under relevant fields.
+_Password change errors:_ "Current password is incorrect" or "Passwords do not match" shown inline under relevant fields.
 
 ---
 
@@ -1801,6 +1911,7 @@ Confetti animation — brief, not overwhelming.
 Bell icon in top bar for both TL and Intern.
 
 **TL notifications:**
+
 - "Priya submitted 'Opening Your First Pull Request' — code review needed" → Reviews inbox
 - "Arjun completed Git Workflow quiz — 94%" → Arjun's profile
 - "Priya flagged React Component Standards — Resource seems outdated" → Knowledge Base
@@ -1808,6 +1919,7 @@ Bell icon in top bar for both TL and Intern.
 - "AI temporarily unavailable — check your company's API status" → Settings AI tab
 
 **Intern notifications:**
+
 - "Your personalized learning path is ready! Time to get started." → Learning Path
 - "Your lesson for 'Git Workflow' is ready to read" → skill detail
 - "Your quiz for 'React Component Standards' is ready" → skill quiz tab
@@ -1818,6 +1930,7 @@ Bell icon in top bar for both TL and Intern.
 - "Your Week 2 lesson for 'TypeScript Fundamentals' is ready" → skill
 
 **Notification panel (bell dropdown):**
+
 - Unread at top with blue left border
 - Read below in muted style
 - "Mark all as read" button
@@ -1854,6 +1967,7 @@ After submitting: "Thanks for the feedback. Rahul will be notified." Flag icon t
 ### Session Expired
 
 Full-screen overlay (not a redirect — intern doesn't lose their place):
+
 ```
 Your session has expired
 
@@ -1898,6 +2012,7 @@ All failures: always show a clear message and an actionable next step. Never an 
 ## PART 5 — KEY DESIGN PRINCIPLES
 
 **For the intern experience:**
+
 - Always feel supportive, never like surveillance. Progress = growth, not judgment.
 - Interns must always know what to do next. Never leave them without a clear next action.
 - Generated content feels personal — not like a template. Personalized notes, encouragement, lesson tone all reflect what the intern shared in their intake form.
@@ -1906,12 +2021,14 @@ All failures: always show a clear message and an actionable next step. Never an 
 - Weekends always show a rest message. Never schedule anything on a weekend.
 
 **For the TL experience:**
+
 - Information density is fine. TLs are power users looking for signals.
 - Stuck interns and pending reviews are the highest-priority visual elements on the dashboard.
 - The setup flow feels like progress, not bureaucracy. Each step is an accomplishment.
 - Code submission review is simple: see the explanation, open the GitHub link, approve or request changes. No AI in the way.
 
 **For both:**
+
 - Background jobs always have visible status. Never wonder if something is working.
 - Polling is transparent — progress bars show step names, not just percentages.
 - The AI is grounded. It never invents information. When it doesn't know, it says so clearly.
@@ -1936,5 +2053,5 @@ All failures: always show a clear message and an actionable next step. Never an 
 
 ---
 
-*End of designer handoff.*
-*Questions? The technical scenario document mirrors every interaction described here with full implementation detail.*
+_End of designer handoff._
+_Questions? The technical scenario document mirrors every interaction described here with full implementation detail._

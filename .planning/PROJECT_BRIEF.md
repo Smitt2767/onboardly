@@ -12,4 +12,4 @@ A poorly onboarded intern takes 3–4 weeks just to become productive. In a 6-mo
 **Solution**
 Onboardly lets a TL upload their team's documentation and define a skill tree once. Every intern that joins gets an AI-generated day-by-day learning plan personalised to their experience level. Lessons and quizzes are generated per intern from the team's actual docs. An AI tutor answers questions grounded strictly in those docs. The TL gets a live dashboard showing progress, mood, and submitted work — without any extra effort.
 
-*Set up once. Onboard forever.*
+_Set up once. Onboard forever._

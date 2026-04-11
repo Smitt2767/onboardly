@@ -1,8 +1,4 @@
-import {
-  DEPARTMENT_TYPES,
-  EMBEDDING_MODELS,
-  GENERATION_MODELS,
-} from '@/lib/constants/enums'
+import { DEPARTMENT_TYPES, EMBEDDING_MODELS, GENERATION_MODELS } from '@/lib/constants/enums'
 import { z } from 'zod'
 
 export const createDepartmentSchema = z.object({

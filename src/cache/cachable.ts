@@ -19,7 +19,7 @@ export function cacheable<TArgs extends unknown[], TReturn>(
 
     const result = await fn(...args)
 
-    if (result !== null && result !== undefined) {
+    if (result) {
       if (options.tags) {
         await Cache.setTagged(
           cacheKey,

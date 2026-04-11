@@ -9,8 +9,7 @@ declare module '@tanstack/react-query' {
 }
 
 export function createQueryClient() {
-  let queryClient: QueryClient
-  queryClient = new QueryClient({
+  const queryClient = new QueryClient({
     mutationCache: new MutationCache({
       onSuccess: (_data, _variables, _context, mutation) => {
         const invalidates = mutation.meta?.invalidates

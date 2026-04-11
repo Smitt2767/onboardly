@@ -16,19 +16,19 @@ Multi-provider. Each department chooses its own generation and embedding models.
 
 ### Generation Models
 
-| Provider | Model ID | Notes |
-|---|---|---|
-| `google` | `gemini-2.0-flash` | **Default** — fast, low latency |
-| `google` | `gemini-1.5-flash` | Slightly cheaper |
-| `google` | `gemini-1.5-pro` | Higher capability, slower |
+| Provider    | Model ID            | Notes                              |
+| ----------- | ------------------- | ---------------------------------- |
+| `google`    | `gemini-2.0-flash`  | **Default** — fast, low latency    |
+| `google`    | `gemini-1.5-flash`  | Slightly cheaper                   |
+| `google`    | `gemini-1.5-pro`    | Higher capability, slower          |
 | `anthropic` | `claude-sonnet-4-6` | Best balance of speed + capability |
-| `anthropic` | `claude-opus-4-6` | Highest capability |
-| `anthropic` | `claude-haiku-4-5` | Fastest, lowest cost |
+| `anthropic` | `claude-opus-4-6`   | Highest capability                 |
+| `anthropic` | `claude-haiku-4-5`  | Fastest, lowest cost               |
 
 ### Embedding Models
 
-| Provider | Model ID | Notes |
-|---|---|---|
+| Provider | Model ID             | Notes                                        |
+| -------- | -------------------- | -------------------------------------------- |
 | `google` | `text-embedding-004` | **Default** — only supported embedding model |
 
 ---
@@ -39,23 +39,25 @@ Multi-provider. Each department chooses its own generation and embedding models.
 // src/lib/ai/model-provider-map.ts
 
 export const MODEL_PROVIDER_MAP: Record<string, 'google' | 'anthropic'> = {
-  'gemini-2.0-flash':   'google',
-  'gemini-1.5-flash':   'google',
-  'gemini-1.5-pro':     'google',
-  'claude-sonnet-4-6':  'anthropic',
-  'claude-opus-4-6':    'anthropic',
-  'claude-haiku-4-5':   'anthropic',
+  'gemini-2.0-flash': 'google',
+  'gemini-1.5-flash': 'google',
+  'gemini-1.5-pro': 'google',
+  'claude-sonnet-4-6': 'anthropic',
+  'claude-opus-4-6': 'anthropic',
+  'claude-haiku-4-5': 'anthropic',
   'text-embedding-004': 'google',
 }
 
 export const GENERATION_MODEL_ALLOWLIST = new Set([
-  'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro',
-  'claude-sonnet-4-6', 'claude-opus-4-6', 'claude-haiku-4-5',
+  'gemini-2.0-flash',
+  'gemini-1.5-flash',
+  'gemini-1.5-pro',
+  'claude-sonnet-4-6',
+  'claude-opus-4-6',
+  'claude-haiku-4-5',
 ])
 
-export const EMBEDDING_MODEL_ALLOWLIST = new Set([
-  'text-embedding-004',
-])
+export const EMBEDDING_MODEL_ALLOWLIST = new Set(['text-embedding-004'])
 ```
 
 ---
@@ -95,7 +97,11 @@ export async function resolveGenerationClient(departmentId: string) {
 
   if (provider === 'google') {
     const genAI = new GoogleGenerativeAI(rawKey)
-    return { client: genAI.getGenerativeModel({ model: dept.generationModel }), model: dept.generationModel, provider }
+    return {
+      client: genAI.getGenerativeModel({ model: dept.generationModel }),
+      model: dept.generationModel,
+      provider,
+    }
   } else {
     const anthropic = new Anthropic({ apiKey: rawKey })
     return { client: anthropic, model: dept.generationModel, provider }
@@ -115,7 +121,10 @@ export async function resolveEmbeddingClient(departmentId: string) {
   })
   const rawKey = decrypt(keyRow!.encryptedApiKey)
   const genAI = new GoogleGenerativeAI(rawKey)
-  return { client: genAI.getEmbeddingModel({ model: dept!.embeddingModel }), model: dept!.embeddingModel }
+  return {
+    client: genAI.getEmbeddingModel({ model: dept!.embeddingModel }),
+    model: dept!.embeddingModel,
+  }
 }
 ```
 
@@ -126,15 +135,27 @@ try {
   const result = await client.generateContent(prompt)
 } catch (err: any) {
   if (err.status === 429) {
-    await db.update(departmentProviderKeys)
+    await db
+      .update(departmentProviderKeys)
       .set({ keyStatus: 'quota_exceeded' })
-      .where(and(eq(departmentProviderKeys.departmentId, departmentId), eq(departmentProviderKeys.provider, provider)))
+      .where(
+        and(
+          eq(departmentProviderKeys.departmentId, departmentId),
+          eq(departmentProviderKeys.provider, provider),
+        ),
+      )
     throw err
   }
   if (err.status === 401 || err.status === 403) {
-    await db.update(departmentProviderKeys)
+    await db
+      .update(departmentProviderKeys)
       .set({ keyStatus: 'invalid' })
-      .where(and(eq(departmentProviderKeys.departmentId, departmentId), eq(departmentProviderKeys.provider, provider)))
+      .where(
+        and(
+          eq(departmentProviderKeys.departmentId, departmentId),
+          eq(departmentProviderKeys.provider, provider),
+        ),
+      )
     throw err
   }
   throw err
@@ -153,7 +174,7 @@ const ALGO = 'aes-256-gcm'
 const KEY = Buffer.from(process.env.ENCRYPTION_SECRET!, 'hex')
 
 export function encrypt(plaintext: string): string {
-  const iv = randomBytes(12)                         // 96-bit IV
+  const iv = randomBytes(12) // 96-bit IV
   const cipher = createCipheriv(ALGO, KEY, iv)
   const ciphertext = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()])
   const authTag = cipher.getAuthTag()
@@ -178,11 +199,13 @@ export function decrypt(stored: string): string {
 **Triggered by:** Inngest `curriculum/generate-outline`
 
 **Input:**
+
 - Full intern profile (all intake form answers joined with field definitions)
 - Complete skill tree with TL notes
 - Pre-calculated: `totalAvailableHours`, `totalSkillHours`, `pacingRatio`, `hoursPerWeek`
 
 **System prompt directives:**
+
 - Personalise based on experience level and stated worries
 - Never exceed `hoursPerDay × 5` per week
 - Working days Monday–Friday only. Never schedule weekends.
@@ -193,35 +216,44 @@ export function decrypt(stored: string): string {
 - Return ONLY valid JSON
 
 **Zod schema:**
+
 ```ts
 z.object({
   totalAvailableHours: z.number(),
   totalSkillHours: z.number(),
   pacingNote: z.string(),
-  weeks: z.array(z.object({
-    weekNumber: z.number(),
-    theme: z.string(),
-    weeklyGoal: z.string(),
-    totalHoursThisWeek: z.number(),
-    encouragement: z.string(),
-    skills: z.array(z.object({
-      skillId: z.string(),
+  weeks: z.array(
+    z.object({
+      weekNumber: z.number(),
+      theme: z.string(),
+      weeklyGoal: z.string(),
+      totalHoursThisWeek: z.number(),
+      encouragement: z.string(),
+      skills: z.array(
+        z.object({
+          skillId: z.string(),
+          skillName: z.string(),
+          priority: z.enum(['core', 'supplementary']),
+          adjustedHours: z.number(),
+          completionType: z.string(),
+          personalizedNote: z.string(),
+          dailyBreakdown: z.array(
+            z.object({
+              day: z.enum(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']),
+              task: z.string(),
+              durationMinutes: z.number().max(360),
+            }),
+          ),
+        }),
+      ),
+    }),
+  ),
+  deferredSkills: z.array(
+    z.object({
       skillName: z.string(),
-      priority: z.enum(['core', 'supplementary']),
-      adjustedHours: z.number(),
-      completionType: z.string(),
-      personalizedNote: z.string(),
-      dailyBreakdown: z.array(z.object({
-        day: z.enum(['Monday','Tuesday','Wednesday','Thursday','Friday']),
-        task: z.string(),
-        durationMinutes: z.number().max(360),
-      })),
-    })),
-  })),
-  deferredSkills: z.array(z.object({
-    skillName: z.string(),
-    reason: z.string(),
-  })),
+      reason: z.string(),
+    }),
+  ),
 })
 ```
 
@@ -232,6 +264,7 @@ z.object({
 **Triggered by:** Inngest `lesson/generate`
 
 **Input:**
+
 - Skill info + TL note
 - Intern profile
 - Top 5 RAG chunks (skill_chunks top 3 + document_chunks top 3, re-ranked)
@@ -239,6 +272,7 @@ z.object({
 - Optional `regenerateNote` (if this is a regeneration)
 
 **System prompt directives:**
+
 - Write at intern's experience level — never above or below
 - Source strictly from provided documentation
 - Never invent company-specific information
@@ -247,21 +281,28 @@ z.object({
 - Return ONLY valid JSON
 
 **Zod schema:**
+
 ```ts
 z.object({
   lessonTitle: z.string(),
   estimatedReadingMinutes: z.number(),
-  sections: z.array(z.object({
-    heading: z.string(),
-    content: z.string(),
-    type: z.enum(['explanation','example','exercise','warning','takeaway']),
-  })).min(3),
+  sections: z
+    .array(
+      z.object({
+        heading: z.string(),
+        content: z.string(),
+        type: z.enum(['explanation', 'example', 'exercise', 'warning', 'takeaway']),
+      }),
+    )
+    .min(3),
   keyTakeaways: z.array(z.string()).min(3).max(8),
-  furtherReading: z.array(z.object({
-    title: z.string(),
-    sourceDocument: z.string(),
-    relevantSection: z.string(),
-  })),
+  furtherReading: z.array(
+    z.object({
+      title: z.string(),
+      sourceDocument: z.string(),
+      relevantSection: z.string(),
+    }),
+  ),
 })
 ```
 
@@ -272,6 +313,7 @@ z.object({
 **Triggered by:** Inngest `quiz/generate`
 
 **Input:**
+
 - Skill info
 - Intern experience level
 - Top 3 RAG chunks from `skill_chunks` for this specific skill
@@ -279,6 +321,7 @@ z.object({
 - `weakAreas[]` — if retry, bias questions toward these areas
 
 **System prompt directives:**
+
 - All questions must be answerable from the provided documentation only
 - Calibrate difficulty to the intern's experience level
 - Never repeat questions from `previousQuestionIds`
@@ -287,14 +330,19 @@ z.object({
 - Return ONLY valid JSON
 
 **Zod schema:**
+
 ```ts
 z.object({
-  questions: z.array(z.object({
-    question: z.string(),
-    options: z.tuple([z.string(), z.string(), z.string(), z.string()]),
-    correctIndex: z.number().min(0).max(3),
-    explanation: z.string(),
-  })).length(5),
+  questions: z
+    .array(
+      z.object({
+        question: z.string(),
+        options: z.tuple([z.string(), z.string(), z.string(), z.string()]),
+        correctIndex: z.number().min(0).max(3),
+        explanation: z.string(),
+      }),
+    )
+    .length(5),
 })
 ```
 
@@ -305,12 +353,14 @@ z.object({
 **Triggered by:** Direct server function — synchronous streaming response
 
 **Input:**
+
 - Last 6 messages history (`role: 'user' | 'model'` — Gemini uses `'model'` not `'assistant'`)
 - Current intern message
 - Top 3 re-ranked RAG chunks from `document_chunks` (department-scoped)
 - Intern profile context: name, current skill, experience level
 
 **System prompt directives:**
+
 - Answer strictly from the provided documentation context
 - If answer not in docs: say exactly "I don't have that in the provided documentation — ask your Team Lead directly."
 - Never invent company-specific processes, tools, or conventions
@@ -330,6 +380,7 @@ z.object({
 **Triggered by:** Inngest `week/generate-summary`
 
 **Input:**
+
 - Intern profile
 - Week number and theme
 - All skill results this week: scores, time spent, submission outcomes
@@ -337,6 +388,7 @@ z.object({
 - Schedule adherence: completed early / on time / late
 
 **System prompt directives:**
+
 - Write based on the actual data provided — never generic
 - Reference specific skills and scores by name
 - Acknowledge what went well and what took longer than expected honestly
@@ -344,6 +396,7 @@ z.object({
 - Tone: warm, honest, forward-looking
 
 **Zod schema:**
+
 ```ts
 z.object({
   headline: z.string(),
@@ -360,16 +413,19 @@ z.object({
 **Triggered by:** Inngest `skill/flag-triage`
 
 **Input:**
+
 - Flag reason and details
 - Skill name and description
 - Top 3 relevant chunks from `document_chunks`
 
 **System prompt directives:**
+
 - Assess urgency based on reason and detail
 - Suggest a concrete action the TL can take
 - Determine if the issue can be addressed without TL intervention
 
 **Zod schema:**
+
 ```ts
 z.object({
   severity: z.enum(['low', 'medium', 'high']),
@@ -388,14 +444,17 @@ Used in curriculum and lesson generation to turn intern form answers into a stru
 ```ts
 function buildProfilePromptBlock(
   answers: Record<string, string | string[]>,
-  fields: IntakeField[]
+  fields: IntakeField[],
 ): string {
-  return fields.map(field => {
-    const answer = answers[field.id]
-    if (!answer) return null
-    const formattedAnswer = Array.isArray(answer) ? answer.join(', ') : answer
-    return `${field.label}\nAnswer: ${formattedAnswer}\nContext for AI: ${field.aiHint}`
-  }).filter(Boolean).join('\n\n')
+  return fields
+    .map((field) => {
+      const answer = answers[field.id]
+      if (!answer) return null
+      const formattedAnswer = Array.isArray(answer) ? answer.join(', ') : answer
+      return `${field.label}\nAnswer: ${formattedAnswer}\nContext for AI: ${field.aiHint}`
+    })
+    .filter(Boolean)
+    .join('\n\n')
 }
 ```
 
@@ -404,10 +463,10 @@ function buildProfilePromptBlock(
 ```ts
 function extractSchedulingValues(
   answers: Record<string, string>,
-  fields: IntakeField[]
+  fields: IntakeField[],
 ): Record<string, number> {
   const scheduling: Record<string, number> = {}
-  for (const field of fields.filter(f => f.isSchedulingField)) {
+  for (const field of fields.filter((f) => f.isSchedulingField)) {
     if (field.schedulingRole && answers[field.id]) {
       scheduling[field.schedulingRole] = parseInt(answers[field.id])
     }

@@ -1,16 +1,17 @@
 # Onboardly — Demo Walkthrough
+
 > A complete walkthrough of the platform using real characters, real inputs, and real states.
 
 ---
 
 ## Cast
 
-| Person | Role | Details |
-|---|---|---|
-| **Rahul Mehta** | Team Lead (TL) | Frontend Engineering lead. Setting up onboarding for the first time. |
-| **Priya Sharma** | Intern #1 | 2 years of general web experience, decent at JavaScript, new to React and team workflows. |
-| **Arjun Patel** | Intern #2 | Fresh graduate. No professional experience. Eager but nervous. |
-| **Meera Nair** | Intern #3 | Part-time capacity — only 2 hours a day available. Strong on design, weak on JS. |
+| Person           | Role           | Details                                                                                   |
+| ---------------- | -------------- | ----------------------------------------------------------------------------------------- |
+| **Rahul Mehta**  | Team Lead (TL) | Frontend Engineering lead. Setting up onboarding for the first time.                      |
+| **Priya Sharma** | Intern #1      | 2 years of general web experience, decent at JavaScript, new to React and team workflows. |
+| **Arjun Patel**  | Intern #2      | Fresh graduate. No professional experience. Eager but nervous.                            |
+| **Meera Nair**   | Intern #3      | Part-time capacity — only 2 hours a day available. Strong on design, weak on JS.          |
 
 ---
 
@@ -23,6 +24,7 @@
 Rahul visits the homepage, reads the two-world pitch (TL side vs Intern side), and clicks **"Get Started as a Team Lead"**.
 
 He lands on the **Sign Up** page and fills in:
+
 - Full name: `Rahul Mehta`
 - Work email: `rahul@frontendteam.io`
 - Password: `••••••••••`
@@ -36,6 +38,7 @@ He clicks **Create Account**. The button shows "Creating your account…" with a
 The 6-step progress bar appears at the top. Step 1 is active.
 
 Rahul fills in:
+
 - Department Name: `Frontend Engineering`
 - Department Type: `Engineering`
 - Description: `We build the customer-facing web product using React, TypeScript, and TanStack. Interns here will contribute real features by the end of onboarding.`
@@ -51,8 +54,9 @@ Two sections on this page.
 **Section 1 — Choose AI Models**
 
 Rahul keeps both dropdowns at their defaults:
-- Generation model: **Gemini 2.0 Flash** *(Google)*
-- Embedding model: **Text Embedding 004** *(Google)*
+
+- Generation model: **Gemini 2.0 Flash** _(Google)_
+- Embedding model: **Text Embedding 004** _(Google)_
 
 Since both are Google models, Section 2 shows exactly one provider card.
 
@@ -74,7 +78,7 @@ He clicks it. The button shows "Verifying…" and each provider gets an inline p
 Checking Google key… ✓
 ```
 
-> *Behind the scenes: The server function makes a lightweight test call to the Gemini API using the pasted key. If it responds, the key is AES-256-GCM encrypted and stored in `department_provider_keys` with `keyStatus: 'active'`.*
+> _Behind the scenes: The server function makes a lightweight test call to the Gemini API using the pasted key. If it responds, the key is AES-256-GCM encrypted and stored in `department_provider_keys` with `keyStatus: 'active'`._
 
 Step 2 gets a checkmark. Step 3 activates.
 
@@ -85,6 +89,7 @@ Step 2 gets a checkmark. Step 3 activates.
 Rahul sees the drag-and-drop zone.
 
 He uploads 5 files:
+
 - `git-workflow.md`
 - `react-standards.md`
 - `typescript-patterns.md`
@@ -98,7 +103,7 @@ Each file appears in the list immediately, showing "Uploading…" while it trans
    [■■■■░░░░░░░░░░░░░░░░]  25%   Chunking content...
 ```
 
-> *Behind the scenes: Each file triggers an Inngest background job. The job extracts raw text, splits it into ~500-token chunks with overlap, calls the embedding model to generate a 768-dimension vector per chunk, then inserts chunks into `document_chunks` with pgvector HNSW indexing. Progress is polled by the UI every 3 seconds.*
+> _Behind the scenes: Each file triggers an Inngest background job. The job extracts raw text, splits it into ~500-token chunks with overlap, calls the embedding model to generate a 768-dimension vector per chunk, then inserts chunks into `document_chunks` with pgvector HNSW indexing. Progress is polled by the UI every 3 seconds._
 
 After ~40 seconds, all five files show:
 
@@ -125,14 +130,15 @@ Rahul clicks **Add Category** and creates:
 
 Inside **Week 1**, he adds 3 skills:
 
-| Skill | Est. Hours | Completion Type |
-|---|---|---|
-| Git Workflow & Branch Strategy | 3h | Quiz |
-| Codebase Exploration | 2h | Written Explanation |
-| Opening Your First Pull Request | 3h | Code Submission |
+| Skill                           | Est. Hours | Completion Type     |
+| ------------------------------- | ---------- | ------------------- |
+| Git Workflow & Branch Strategy  | 3h         | Quiz                |
+| Codebase Exploration            | 2h         | Written Explanation |
+| Opening Your First Pull Request | 3h         | Code Submission     |
 
 For **Git Workflow** he adds a TL Note:
-> *"Branch naming is the first thing I check in every intern's first PR. Get this right from day one."*
+
+> _"Branch naming is the first thing I check in every intern's first PR. Get this right from day one."_
 
 He adds 3–4 skills to each remaining week. When done, the skill tree shows all 4 categories with skills inside, each with a completion type badge. The quiz skills show a small muted tag: "AI quiz generated per intern".
 
@@ -144,21 +150,21 @@ Rahul clicks **Add Field** and the field type picker modal opens with 5 large ca
 
 **Field 1 — Radio:** `What is your experience with React?`
 Options: Never used it / Tried it briefly / Used it on projects / 2+ years experience
-AI Hint: *"Compress React skills for 'advanced', expand and simplify for 'none'."*
+AI Hint: _"Compress React skills for 'advanced', expand and simplify for 'none'."_
 
 **Field 2 — Radio:** `How many hours per day can you dedicate to learning?`
 Options: 1h / 2h / 3h / 4h / 5h / 6h
-Scheduling role: **Hours per day** *(marked as scheduling field — required for curriculum calculation)*
+Scheduling role: **Hours per day** _(marked as scheduling field — required for curriculum calculation)_
 
 **Field 3 — Checkbox:** `Which tools are you already comfortable with?`
 Options: Git / TypeScript / Tailwind CSS / SQL / Testing frameworks
-AI Hint: *"Skip or compress skills covering tools the intern already knows."*
+AI Hint: _"Skip or compress skills covering tools the intern already knows."_
 
 **Field 4 — Long Text:** `What do you most want to achieve by the end of onboarding?`
-AI Hint: *"Reflect this goal in encouragement messages throughout the curriculum."*
+AI Hint: _"Reflect this goal in encouragement messages throughout the curriculum."_
 
 **Field 5 — Long Text:** `Is there anything you're worried or nervous about?`
-AI Hint: *"Acknowledge these worries in week encouragement messages — don't ignore them."*
+AI Hint: _"Acknowledge these worries in week encouragement messages — don't ignore them."_
 
 With at least 2 fields and a scheduling field present, the **Continue to Invite Interns →** button activates.
 
@@ -217,8 +223,8 @@ She answers all 5 questions:
 - React experience → **Used it on projects** (intermediate)
 - Hours per day → **4 hours**
 - Comfortable tools → **Git, TypeScript** (checked)
-- Goal → *"I want to contribute a real feature to the product by week 3 — not just toy projects."*
-- Worries → *"I'm nervous about being too slow compared to other interns."*
+- Goal → _"I want to contribute a real feature to the product by week 3 — not just toy projects."_
+- Worries → _"I'm nervous about being too slow compared to other interns."_
 
 She clicks **Submit**. The form disappears and the waiting screen appears.
 
@@ -241,7 +247,7 @@ This usually takes under a minute.
 You can safely close this tab — your plan will be ready when you return.
 ```
 
-> *Behind the scenes: An Inngest job constructs a structured prompt block from Priya's answers + the `aiHint` metadata on each field. It calls the Gemini 2.0 Flash generation model to build a full curriculum outline — ordered skills, per-week goals, encouragement messages, and a daily schedule that fits exactly 4 hours/day. Because Priya flagged intermediate React experience and knows Git + TypeScript, the AI compresses those skills and allocates more time to advanced patterns and code submission tasks.*
+> _Behind the scenes: An Inngest job constructs a structured prompt block from Priya's answers + the `aiHint` metadata on each field. It calls the Gemini 2.0 Flash generation model to build a full curriculum outline — ordered skills, per-week goals, encouragement messages, and a daily schedule that fits exactly 4 hours/day. Because Priya flagged intermediate React experience and knows Git + TypeScript, the AI compresses those skills and allocates more time to advanced patterns and code submission tasks._
 
 After ~45 seconds:
 
@@ -258,21 +264,23 @@ Priya clicks through to her dashboard.
 ### 2.4 — Arjun and Meera Also Join
 
 Arjun opens the same invite link. On the intake form he answers:
+
 - React experience → **Never used it** (none)
 - Hours per day → **3 hours**
-- Comfortable tools → *(none selected)*
-- Goal → *"I want to understand what professional frontend code looks like and be able to read it confidently."*
-- Worries → *"Everything honestly. I've never worked in a real team before."*
+- Comfortable tools → _(none selected)_
+- Goal → _"I want to understand what professional frontend code looks like and be able to read it confidently."_
+- Worries → _"Everything honestly. I've never worked in a real team before."_
 
-> *Arjun's curriculum comes back expanded — React basics get more time, encouragement messages directly acknowledge his nervousness, and Quiz completion types are prioritized over Code Submissions in early weeks.*
+> _Arjun's curriculum comes back expanded — React basics get more time, encouragement messages directly acknowledge his nervousness, and Quiz completion types are prioritized over Code Submissions in early weeks._
 
 Meera answers:
+
 - React experience → **Tried it briefly** (beginner)
 - Hours per day → **2 hours** ← only 2 hours/day
 - Comfortable tools → **Tailwind CSS** (checked)
-- Goal → *"Get confident enough with React to start contributing to front-end styling tickets."*
+- Goal → _"Get confident enough with React to start contributing to front-end styling tickets."_
 
-> *Meera's schedule is tighter — the AI compresses the curriculum to fit 2h × 5 days × 4 weeks = 40 hours. Some supplementary skills are deferred. Her learning path note reads: "Tailwind compressed — you're already comfortable here. Extra time shifted to React fundamentals."*
+> _Meera's schedule is tighter — the AI compresses the curriculum to fit 2h × 5 days × 4 weeks = 40 hours. Some supplementary skills are deferred. Her learning path note reads: "Tailwind compressed — you're already comfortable here. Extra time shifted to React fundamentals."_
 
 ---
 
@@ -311,7 +319,7 @@ Frontend Engineering · 3 Interns Active
 └─────────────────────────────────────┘
 ```
 
-> *The "stuck alert" on Arjun's card is triggered because he logged 😰 (Lost) on the check-in. Rahul sees this at a glance without the intern needing to message him.*
+> _The "stuck alert" on Arjun's card is triggered because he logged 😰 (Lost) on the check-in. Rahul sees this at a glance without the intern needing to message him._
 
 ---
 
@@ -320,6 +328,7 @@ Frontend Engineering · 3 Interns Active
 Rahul clicks Arjun's card. The **Intern Profile** page opens.
 
 **Header:**
+
 ```
 Arjun Patel · Joined April 7
 Cohort: Batch 1 — April 2026
@@ -350,7 +359,7 @@ Last 20 questions asked by Arjun:
 
 Arjun is clearly stuck on codebase exploration — asked 3 questions on the same topic. Rahul opens the **Notes tab** and writes a private note:
 
-> *"Arjun is struggling with codebase structure. Consider pairing him with Priya for a quick 30-min walkthrough. Not behind yet — just needs guidance."*
+> _"Arjun is struggling with codebase structure. Consider pairing him with Priya for a quick 30-min walkthrough. Not behind yet — just needs guidance."_
 
 The note auto-saves. Arjun never sees this.
 
@@ -438,7 +447,7 @@ Skills scheduled for after onboarding (if time permits):
 
 Priya navigates to the **Opening Your First Pull Request** skill. The lesson finishes generating.
 
-> *Behind the scenes: The lesson generation job retrieved the 8 most semantically relevant chunks from `document_chunks` using a cosine similarity search against Priya's query vector, then passed those chunks + her profile (intermediate React, knows Git) to Gemini 2.0 Flash to write a personalized lesson. The raw AI output is validated against a Zod schema before saving.*
+> _Behind the scenes: The lesson generation job retrieved the 8 most semantically relevant chunks from `document_chunks` using a cosine similarity search against Priya's query vector, then passed those chunks + her profile (intermediate React, knows Git) to Gemini 2.0 Flash to write a personalized lesson. The raw AI output is validated against a Zod schema before saving._
 
 The **Learn tab** shows the lesson with clear visual sections:
 
@@ -520,11 +529,11 @@ The full-page AI Tutor opens in two columns: the chat on the left, a context pan
 
 Arjun types:
 
-> *"I don't understand what the /server folder is for. Why is there a folder just for functions?"*
+> _"I don't understand what the /server folder is for. Why is there a folder just for functions?"_
 
-> *Behind the scenes: The AI Tutor performs a vector similarity search against `document_chunks` scoped to Rahul's department (departmentId filter on the pgvector HNSW index), retrieving the top-5 most relevant chunks from Rahul's uploaded documentation. It then streams a response using Gemini 2.0 Flash via SSE — the answer arrives word by word.*
+> _Behind the scenes: The AI Tutor performs a vector similarity search against `document_chunks` scoped to Rahul's department (departmentId filter on the pgvector HNSW index), retrieving the top-5 most relevant chunks from Rahul's uploaded documentation. It then streams a response using Gemini 2.0 Flash via SSE — the answer arrives word by word._
 
-The AI responds with a grounded answer based specifically on Rahul's `typescript-patterns.md` doc, referencing TanStack server functions in the exact way Rahul's team uses them. Arjun sees the source document cited inline: *"From typescript-patterns.md"*.
+The AI responds with a grounded answer based specifically on Rahul's `typescript-patterns.md` doc, referencing TanStack server functions in the exact way Rahul's team uses them. Arjun sees the source document cited inline: _"From typescript-patterns.md"_.
 
 He follows up three more times. Every answer comes from Rahul's documentation — not generic internet knowledge.
 
@@ -534,7 +543,7 @@ He follows up three more times. Every answer comes from Rahul's documentation �
 
 Meera completes her lesson on **Git Workflow & Branch Strategy** and switches to the **Quiz** tab.
 
-> *The quiz was generated the moment she clicked the tab for the first time — personalized to her profile (beginner, knows Tailwind, limited hours). The AI made questions simpler and more conceptual rather than syntax-heavy.*
+> _The quiz was generated the moment she clicked the tab for the first time — personalized to her profile (beginner, knows Tailwind, limited hours). The AI made questions simpler and more conceptual rather than syntax-heavy._
 
 She sees 8 questions, one at a time:
 
@@ -586,7 +595,7 @@ sharpen that.
 
 ### 5.1 — Rahul Reviews Priya's PR Submission
 
-Rahul gets an in-app notification: *"Priya Sharma submitted Opening Your First Pull Request for review."*
+Rahul gets an in-app notification: _"Priya Sharma submitted Opening Your First Pull Request for review."_
 
 He navigates to **Reviews Inbox → Pending**:
 
@@ -661,7 +670,7 @@ Skills completed: 3/3   Total points: 185   Time: 11.5h
 [View Week 2 →]
 ```
 
-> *The AI-generated summary references her specific quiz scores, her goal from the intake form ("contribute real features"), and her encouragement message is tailored to an intermediate learner who finished ahead of schedule.*
+> _The AI-generated summary references her specific quiz scores, her goal from the intake form ("contribute real features"), and her encouragement message is tailored to an intermediate learner who finished ahead of schedule._
 
 ---
 
@@ -749,17 +758,17 @@ She signs back in and returns to exactly where she was.
 
 ## Summary
 
-| What happened | Where |
-|---|---|
-| Rahul signed up and completed the 6-step setup | Auth + Setup Flow |
-| 3 interns joined via the same invite link | Invite Landing + Intern Signup |
-| Each intern filled a custom intake form | Intake Form |
-| 3 unique personalized curricula were generated | Curriculum Waiting Screen |
-| Priya learned, submitted, and got approved | Skill Detail → Reviews Inbox |
-| Arjun got stuck and used the AI Tutor | AI Tutor |
-| Meera took a quiz personalized to her level | Skill Detail → Quiz |
-| Rahul spotted Arjun's struggle from the dashboard | TL Dashboard + Intern Profile |
-| Rahul posted a pinned announcement | TL Announcements |
-| Priya completed Week 1 with a celebration | Week Complete |
-| Rahul rotated a quota-exceeded API key | TL Settings → AI Configuration |
-| Meera's session expired and she resumed seamlessly | Session Expired Modal |
+| What happened                                      | Where                          |
+| -------------------------------------------------- | ------------------------------ |
+| Rahul signed up and completed the 6-step setup     | Auth + Setup Flow              |
+| 3 interns joined via the same invite link          | Invite Landing + Intern Signup |
+| Each intern filled a custom intake form            | Intake Form                    |
+| 3 unique personalized curricula were generated     | Curriculum Waiting Screen      |
+| Priya learned, submitted, and got approved         | Skill Detail → Reviews Inbox   |
+| Arjun got stuck and used the AI Tutor              | AI Tutor                       |
+| Meera took a quiz personalized to her level        | Skill Detail → Quiz            |
+| Rahul spotted Arjun's struggle from the dashboard  | TL Dashboard + Intern Profile  |
+| Rahul posted a pinned announcement                 | TL Announcements               |
+| Priya completed Week 1 with a celebration          | Week Complete                  |
+| Rahul rotated a quota-exceeded API key             | TL Settings → AI Configuration |
+| Meera's session expired and she resumed seamlessly | Session Expired Modal          |

@@ -8,7 +8,9 @@ export const env = createEnv({
     UPSTASH_REDIS_REST_URL: z.url(),
     UPSTASH_REDIS_REST_TOKEN: z.string(),
     BETTER_AUTH_SECRET: z.string(),
-    ENCRYPTION_SECRET: z.string().regex(/^[0-9a-f]{64}$/, 'Must be a 64-char hex string (32 bytes)'),
+    ENCRYPTION_SECRET: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/, 'Must be a 64-char hex string (32 bytes)'),
   },
   runtimeEnv: process.env,
   emptyStringAsUndefined: true,

@@ -1,5 +1,14 @@
 import { DOCUMENT_STATUSES } from '@/lib/constants/enums'
-import { integer, pgEnum, pgTable, text, timestamp, uuid, varchar, vector } from 'drizzle-orm/pg-core'
+import {
+  integer,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+  varchar,
+  vector,
+} from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 import { departments } from './departments'
 

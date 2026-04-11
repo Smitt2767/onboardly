@@ -1,6 +1,7 @@
 # Server Functions Reference
 
 All server logic lives in `createServerFn` calls. No separate API routes. Every function:
+
 - Validates the caller's session first (throw `Unauthorized` if no session)
 - Validates input with Zod before any DB operation
 - Returns typed data — never raw DB rows with sensitive fields
@@ -33,6 +34,7 @@ export const myFn = createServerFn()
 ## Setup Flow
 
 ### `createDepartmentFn`
+
 - **Auth:** TL only
 - **Input:** `{ name, type, description }`
 - **Action:** Insert `departments` row with `tlId = user.id`. Insert `department_members` row (role: tl). Insert default `cohorts` row (name: "Cohort 1", status: "active").
@@ -41,6 +43,7 @@ export const myFn = createServerFn()
 ---
 
 ### `saveDeptProviderKeyFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId, provider: 'google' | 'anthropic', apiKey: string }`
 - **Validation:** `provider` must be in `['google', 'anthropic']`
@@ -56,6 +59,7 @@ export const myFn = createServerFn()
 ---
 
 ### `getDeptProviderKeysStatusFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId }`
 - **Action:** Fetch all rows from `department_provider_keys` for this department. Fetch `departments.generationModel` and `departments.embeddingModel`. Derive `requiredProviders` via `MODEL_PROVIDER_MAP`.
@@ -65,6 +69,7 @@ export const myFn = createServerFn()
 ---
 
 ### `saveDeptAiModelsFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId, generationModel?: string, embeddingModel?: string }`
 - **Validation:** Both values checked against server-side allowlist before storing. Reject invalid model IDs.
@@ -74,6 +79,7 @@ export const myFn = createServerFn()
 ---
 
 ### `uploadDocumentFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId, file: File }` (multipart form data)
 - **Action:**
@@ -87,6 +93,7 @@ export const myFn = createServerFn()
 ---
 
 ### `deleteDocumentFn`
+
 - **Auth:** TL only
 - **Input:** `{ documentId }`
 - **Action:** Delete `documents` row (cascades to `document_chunks`). Delete from Netlify Blobs.
@@ -95,6 +102,7 @@ export const myFn = createServerFn()
 ---
 
 ### `saveSkillTreeFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId, categories: SkillCategory[], skills: Skill[] }`
 - **Action:**
@@ -107,6 +115,7 @@ export const myFn = createServerFn()
 ---
 
 ### `saveIntakeFormSchemaFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId, fields: IntakeField[] }`
 - **Action:** Upsert `intake_form_schemas` row (one per department).
@@ -115,6 +124,7 @@ export const myFn = createServerFn()
 ---
 
 ### `generateInviteLinkFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId, cohortId, maxUses?: number, expiresAt?: Date }`
 - **Action:** Generate random 32-byte hex token. Insert `invite_tokens` row.
@@ -123,6 +133,7 @@ export const myFn = createServerFn()
 ---
 
 ### `regenerateInviteLinkFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId, cohortId }`
 - **Action:** Delete existing `invite_tokens` row for this cohort. Create new token.
@@ -133,6 +144,7 @@ export const myFn = createServerFn()
 ## Intern Onboarding Flow
 
 ### `validateInviteTokenFn`
+
 - **Auth:** None (public)
 - **Input:** `{ token }`
 - **Action:** Fetch invite token. Check: not expired, `usesCount < maxUses`. Fetch department name.
@@ -141,6 +153,7 @@ export const myFn = createServerFn()
 ---
 
 ### `submitIntakeFormFn`
+
 - **Auth:** Intern only
 - **Input:** `{ schemaId, departmentId, cohortId, answers: Record<string, string | string[]> }`
 - **Action:**
@@ -154,6 +167,7 @@ export const myFn = createServerFn()
 ---
 
 ### `getIntakeFormSchemaFn`
+
 - **Auth:** Intern (session required after joining)
 - **Input:** `{ departmentId }`
 - **Returns:** Full `intake_form_schemas.fields` array for the department.
@@ -163,6 +177,7 @@ export const myFn = createServerFn()
 ## Curriculum + Learning
 
 ### `generateLessonFn`
+
 - **Auth:** Intern only
 - **Input:** `{ skillId, departmentId, regenerateNote?: string }`
 - **Pre-check:** Count existing non-archived lessons for (skillId, internId). Max 3 regenerations. Return error if exceeded.
@@ -172,6 +187,7 @@ export const myFn = createServerFn()
 ---
 
 ### `markLessonReadFn`
+
 - **Auth:** Intern only
 - **Input:** `{ skillId }`
 - **Action:** Update `intern_skill_progress`: set `lessonReadAt = now`, `status = 'in_progress'` (if currently `lesson_ready`).
@@ -180,6 +196,7 @@ export const myFn = createServerFn()
 ---
 
 ### `generateQuizFn`
+
 - **Auth:** Intern only
 - **Input:** `{ skillId, departmentId, isRetry?: boolean, previousQuizId?: string, weakAreas?: string[] }`
 - **Action:** Set `quizStatus = 'generating'`. Trigger Inngest `quiz/generate`.
@@ -188,6 +205,7 @@ export const myFn = createServerFn()
 ---
 
 ### `submitQuizFn`
+
 - **Auth:** Intern only
 - **Input:** `{ quizId, skillId, answers: number[] }`
 - **Action (all in one transaction):**
@@ -202,6 +220,7 @@ export const myFn = createServerFn()
 ---
 
 ### `submitTaskFn`
+
 - **Auth:** Intern only
 - **Input:** `{ skillId, submissionType, writtenContent, externalLink?, repoLink? }`
 - **Validation:** If `externalLink` provided: must start with `https://github.com/`, `https://gitlab.com/`, or be a valid `https://` URL depending on `submissionType`.
@@ -214,6 +233,7 @@ export const myFn = createServerFn()
 ---
 
 ### `markSelfCompleteFn`
+
 - **Auth:** Intern only
 - **Input:** `{ skillId }`
 - **Action:** Update `intern_skill_progress.status = 'completed'`. Award 50 pts to `intern_scores`. Check week completion.
@@ -222,6 +242,7 @@ export const myFn = createServerFn()
 ---
 
 ### `submitDailyCheckInFn`
+
 - **Auth:** Intern only
 - **Input:** `{ mood: string | null, blocker?: string }` — null mood = skip
 - **Action:**
@@ -233,6 +254,7 @@ export const myFn = createServerFn()
 ---
 
 ### `flagSkillFn`
+
 - **Auth:** Intern only
 - **Input:** `{ skillId, reason, details? }`
 - **Action:** Insert `skill_flags` row. Trigger Inngest `skill/flag-triage`.
@@ -241,6 +263,7 @@ export const myFn = createServerFn()
 ---
 
 ### `savePersonalNoteFn`
+
 - **Auth:** Intern only
 - **Input:** `{ skillId?: string, content: string, isShared?: boolean }`
 - **Action:** Upsert `personal_notes` row (by internId + skillId for skill-linked, or internId + null skillId for general).
@@ -251,6 +274,7 @@ export const myFn = createServerFn()
 ## TL Review + Management
 
 ### `approveSubmissionFn`
+
 - **Auth:** TL only
 - **Input:** `{ submissionId, skillId, internId }`
 - **Action (in transaction):**
@@ -264,6 +288,7 @@ export const myFn = createServerFn()
 ---
 
 ### `requestChangesFn`
+
 - **Auth:** TL only
 - **Input:** `{ submissionId, internId, tlFeedback: string }`
 - **Action:** Update `task_submissions.status = 'changes_requested'`, write `tlFeedback`. Notify intern: "Feedback received on '{skill name}' — check the Reviews tab."
@@ -272,6 +297,7 @@ export const myFn = createServerFn()
 ---
 
 ### `overrideSkillCompleteFn`
+
 - **Auth:** TL only
 - **Input:** `{ skillId, internId, overrideReason: string }`
 - **Action:** Update `intern_skill_progress.status = 'overridden'`, set `overriddenBy`, `overrideReason`. Award 0 pts (no score for overrides). Notify intern.
@@ -280,6 +306,7 @@ export const myFn = createServerFn()
 ---
 
 ### `saveTLNotesFn`
+
 - **Auth:** TL only
 - **Input:** `{ internId, content: string }`
 - **Action:** Upsert `tl_intern_notes` row (unique by tlId + internId).
@@ -288,6 +315,7 @@ export const myFn = createServerFn()
 ---
 
 ### `postAnnouncementFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId, cohortId, title, message, isPinned?: boolean }`
 - **Action:**
@@ -299,6 +327,7 @@ export const myFn = createServerFn()
 ---
 
 ### `archiveCohortFn`
+
 - **Auth:** TL only
 - **Input:** `{ cohortId, departmentId, newCohortName: string }`
 - **Action:** Set `cohorts.status = 'archived'` for current cohort. Insert new `cohorts` row with status `active`.
@@ -307,6 +336,7 @@ export const myFn = createServerFn()
 ---
 
 ### `deleteDepartmentFn`
+
 - **Auth:** TL only
 - **Input:** `{ departmentId, confirmName: string }` — user must type the department name to confirm
 - **Validation:** `confirmName` must exactly match `departments.name`
@@ -318,6 +348,7 @@ export const myFn = createServerFn()
 ## Notification
 
 ### `markNotificationReadFn`
+
 - **Auth:** Any authenticated user
 - **Input:** `{ notificationId?: string, markAll?: boolean }`
 - **Action:** If `notificationId` provided: set `isRead = true` for that row. If `markAll`: set `isRead = true` for all unread rows for this user.
@@ -330,39 +361,44 @@ export const myFn = createServerFn()
 These use `refetchInterval` in TanStack Query. They stop polling when the job reaches a terminal state.
 
 ```ts
-refetchInterval: (query) =>
-  query.state.data?.status === 'processing' ? 3000 : false
+refetchInterval: (query) => (query.state.data?.status === 'processing' ? 3000 : false)
 ```
 
-| Function | Poll interval | Stop condition |
-|---|---|---|
-| `getDocumentStatusFn` | 3s | status = 'ready' or 'failed' |
-| `getCurriculumJobStatusFn` | 4s | status = 'complete' or 'failed' |
-| `getLessonStatusFn` | 3s | lessonStatus = 'ready' or 'failed' |
-| `getQuizStatusFn` | 3s | quizStatus = 'ready' or 'failed' |
-| `getTLDashboardFn` | 30s | Always running |
-| `getNotificationsCountFn` | 30s | Always running |
+| Function                   | Poll interval | Stop condition                     |
+| -------------------------- | ------------- | ---------------------------------- |
+| `getDocumentStatusFn`      | 3s            | status = 'ready' or 'failed'       |
+| `getCurriculumJobStatusFn` | 4s            | status = 'complete' or 'failed'    |
+| `getLessonStatusFn`        | 3s            | lessonStatus = 'ready' or 'failed' |
+| `getQuizStatusFn`          | 3s            | quizStatus = 'ready' or 'failed'   |
+| `getTLDashboardFn`         | 30s           | Always running                     |
+| `getNotificationsCountFn`  | 30s           | Always running                     |
 
 ### `getDocumentStatusFn`
+
 - **Input:** `{ documentId }`
 - **Returns:** `{ status, processStep, processProgress }`
 
 ### `getCurriculumJobStatusFn`
+
 - **Input:** `{ internId, cohortId }`
 - **Returns:** `{ status, step, progress }`
 
 ### `getLessonStatusFn`
+
 - **Input:** `{ skillId, internId }`
 - **Returns:** `{ lessonStatus, lessonProgress }`
 
 ### `getQuizStatusFn`
+
 - **Input:** `{ skillId, internId }`
 - **Returns:** `{ quizStatus, quizProgress }`
 
 ### `getTLDashboardFn`
+
 - **Input:** `{ departmentId, cohortId }`
 - **Returns:** All intern cards with mood, progress, stuck flags. Cached 60s in Redis.
 
 ### `getNotificationsCountFn`
+
 - **Input:** none (uses session userId)
 - **Returns:** `{ unreadCount: number }`

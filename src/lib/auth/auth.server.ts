@@ -17,7 +17,7 @@ export const auth = betterAuth({
     get: (key) => redis.get(key),
     set: async (key, value, ttl) => {
       if (ttl) {
-        await redis.set(key, value, { ex: ttl as number })
+        await redis.set(key, value, { ex: ttl })
       } else {
         await redis.set(key, value)
       }

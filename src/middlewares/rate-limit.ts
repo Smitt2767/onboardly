@@ -1,4 +1,5 @@
-import { executeRateLimit, type RateLimiterKey } from '@/lib/redis/rate-limit.server'
+import { executeRateLimit } from '@/lib/redis/rate-limit.server'
+import type { RateLimiterKey } from '@/lib/redis/rate-limit.server'
 import { createMiddleware } from '@tanstack/react-start'
 
 export function rateLimitMiddleware(limiter: RateLimiterKey) {

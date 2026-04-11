@@ -1,4 +1,5 @@
 # Understanding Vectors, Embeddings & pgvector
+
 > A complete guide from zero knowledge to how we use it in Onboardly.
 
 ---
@@ -13,7 +14,7 @@ A vector is just a list of numbers. That's it.
 [0.2, -0.5, 0.8, 0.1, -0.3]
 ```
 
-This is a vector with 5 numbers. In mathematics it represents a point in 5-dimensional space. You don't need to worry about the math — what matters is what these numbers *mean* when AI is involved.
+This is a vector with 5 numbers. In mathematics it represents a point in 5-dimensional space. You don't need to worry about the math — what matters is what these numbers _mean_ when AI is involved.
 
 ---
 
@@ -21,7 +22,7 @@ This is a vector with 5 numbers. In mathematics it represents a point in 5-dimen
 
 An embedding is what happens when an AI model reads a piece of text and converts it into a vector.
 
-The AI has been trained on enormous amounts of text and has learned that certain words, sentences, and concepts are *related* to each other. It encodes that understanding into numbers.
+The AI has been trained on enormous amounts of text and has learned that certain words, sentences, and concepts are _related_ to each other. It encodes that understanding into numbers.
 
 For example:
 
@@ -52,6 +53,7 @@ The AI model we use (Gemini `text-embedding-004`) always produces vectors with e
 Once you have two vectors, you can measure how similar they are. The most common method is cosine similarity.
 
 The result is always a number between -1 and 1:
+
 - **1.0** = identical meaning
 - **0.8+** = very similar meaning
 - **0.5** = somewhat related
@@ -94,9 +96,9 @@ export const documentChunks = pgTable('document_chunks', {
   id: text('id').primaryKey(),
   documentId: text('document_id').notNull(),
   departmentId: text('department_id').notNull(),
-  text: text('text').notNull(),         // the original text content
+  text: text('text').notNull(), // the original text content
   embedding: vector('embedding', {
-    dimensions: 768                      // must match your embedding model output
+    dimensions: 768, // must match your embedding model output
   }).notNull(),
   position: integer('position').notNull(),
 })
@@ -146,7 +148,7 @@ export async function embedText(text: string): Promise<number[]> {
   })
 
   const result = await model.embedContent(text)
-  return result.embedding.values  // array of 768 numbers
+  return result.embedding.values // array of 768 numbers
 }
 ```
 
@@ -160,13 +162,13 @@ export async function embedBatch(texts: string[]): Promise<number[][]> {
 
   // Gemini supports batch embedding in one call
   const result = await model.batchEmbedContents({
-    requests: texts.map(text => ({
+    requests: texts.map((text) => ({
       model: `models/${process.env.GEMINI_EMBEDDING_MODEL}`,
       content: { parts: [{ text }] },
     })),
   })
 
-  return result.embeddings.map(e => e.values)
+  return result.embeddings.map((e) => e.values)
 }
 ```
 
@@ -180,12 +182,11 @@ Here is the full document processing flow — from raw text to stored embeddings
 
 ```ts
 async function processDocument(documentId: string, rawText: string) {
-
   // Step 1 — Split text into chunks
   const chunks = semanticChunk(rawText, {
     maxTokens: 512,
     overlap: 50,
-    splitOn: ['\n\n', '\n# ', '\n## ']
+    splitOn: ['\n\n', '\n# ', '\n## '],
   })
   // Result: array of { text: string, tokenCount: number }
 
@@ -194,7 +195,7 @@ async function processDocument(documentId: string, rawText: string) {
   const allEmbeddings: number[][] = []
 
   for (const batch of chunkArray(chunks, 50)) {
-    const embeddings = await embedBatch(batch.map(c => c.text))
+    const embeddings = await embedBatch(batch.map((c) => c.text))
     allEmbeddings.push(...embeddings)
   }
 
@@ -205,10 +206,10 @@ async function processDocument(documentId: string, rawText: string) {
       documentId,
       departmentId: 'dept_frontend_01',
       text: chunk.text,
-      embedding: allEmbeddings[i],    // the 768 numbers
+      embedding: allEmbeddings[i], // the 768 numbers
       position: i,
       tokenCount: chunk.tokenCount,
-    }))
+    })),
   )
 }
 ```
@@ -224,11 +225,7 @@ This is where the power becomes real. You take a question, embed it, and find th
 ```ts
 import { sql } from 'drizzle-orm'
 
-async function searchChunks(
-  query: string,
-  departmentId: string,
-  limit: number = 8
-) {
+async function searchChunks(query: string, departmentId: string, limit: number = 8) {
   // 1. Embed the query
   const queryEmbedding = await embedText(query)
 
@@ -282,12 +279,10 @@ Raw vector search returns the top N results by similarity score. But "most simil
 
 ```ts
 async function rerankChunks(
-  chunks: Array<{ text: string, similarity: number }>,
-  threshold: number = 0.80
+  chunks: Array<{ text: string; similarity: number }>,
+  threshold: number = 0.8,
 ) {
-  return chunks
-    .filter(chunk => chunk.similarity >= threshold)
-    .slice(0, 3)  // keep top 3 after threshold filter
+  return chunks.filter((chunk) => chunk.similarity >= threshold).slice(0, 3) // keep top 3 after threshold filter
 }
 ```
 
@@ -347,6 +342,7 @@ We have two separate vector stores serving different purposes:
 **When it's used:** Every time an intern sends a message to the AI tutor.
 
 **Flow:**
+
 ```
 Intern asks: "What is the PR template our team uses?"
 ↓
@@ -379,6 +375,7 @@ Gemini answers using ONLY those chunks
 **When it's used:** Every time an intern generates a quiz for a skill.
 
 **Flow:**
+
 ```
 Priya clicks "Generate My Quiz" for "Git Workflow & Branch Strategy"
 ↓
@@ -427,11 +424,11 @@ The simplest approach — concatenate all your documents and pass everything to 
 ```ts
 // Traditional approach
 const allDocs = await getAllDocuments(departmentId)
-const fullContext = allDocs.join('\n\n')  // could be 50,000+ tokens
+const fullContext = allDocs.join('\n\n') // could be 50,000+ tokens
 
 const response = await gemini.generateContent({
   systemInstruction: `Answer from this documentation:\n${fullContext}`,
-  contents: [{ role: 'user', parts: [{ text: userMessage }] }]
+  contents: [{ role: 'user', parts: [{ text: userMessage }] }],
 })
 ```
 
@@ -440,12 +437,12 @@ const response = await gemini.generateContent({
 ```ts
 // Vector search approach
 const relevantChunks = await searchChunks(userMessage, departmentId)
-const focusedContext = relevantChunks.map(c => c.text).join('\n\n---\n\n')
+const focusedContext = relevantChunks.map((c) => c.text).join('\n\n---\n\n')
 // Only 500-1500 tokens instead of 50,000+
 
 const response = await gemini.generateContent({
   systemInstruction: `Answer from this documentation:\n${focusedContext}`,
-  contents: [{ role: 'user', parts: [{ text: userMessage }] }]
+  contents: [{ role: 'user', parts: [{ text: userMessage }] }],
 })
 ```
 
@@ -488,6 +485,7 @@ For a POC or prototype where the knowledge base is small (under 5 documents, und
 This is exactly what we do in the Onboardly POC — paste all docs into a textarea and send everything with every prompt. No chunking, no embeddings, no pgvector. It validates the AI quality before building the infrastructure.
 
 The chunking and vector search only pays off when:
+
 - You have many documents (5+)
 - Documents are large (2,000+ words each)
 - Many users are making many requests (cost matters)
@@ -499,15 +497,15 @@ All of which apply to the production version of Onboardly.
 
 ## Summary
 
-| Concept | What it is |
-|---|---|
-| Vector | A list of numbers representing meaning |
-| Embedding | Converting text into a vector using an AI model |
-| Cosine similarity | How close two vectors are (0 = unrelated, 1 = identical meaning) |
-| pgvector | Postgres extension that stores vectors and makes them searchable |
-| HNSW index | Fast index for finding the closest vectors without scanning everything |
-| Chunking | Splitting documents into focused pieces before embedding |
-| RAG | Retrieve relevant chunks → pass to AI as context → AI answers |
-| Re-ranking | Filtering retrieved chunks by similarity threshold before passing to AI |
+| Concept           | What it is                                                              |
+| ----------------- | ----------------------------------------------------------------------- |
+| Vector            | A list of numbers representing meaning                                  |
+| Embedding         | Converting text into a vector using an AI model                         |
+| Cosine similarity | How close two vectors are (0 = unrelated, 1 = identical meaning)        |
+| pgvector          | Postgres extension that stores vectors and makes them searchable        |
+| HNSW index        | Fast index for finding the closest vectors without scanning everything  |
+| Chunking          | Splitting documents into focused pieces before embedding                |
+| RAG               | Retrieve relevant chunks → pass to AI as context → AI answers           |
+| Re-ranking        | Filtering retrieved chunks by similarity threshold before passing to AI |
 
 The mental model: embeddings turn meaning into geometry. Similar meanings end up close to each other in 768-dimensional space. pgvector lets you find the nearest neighbors efficiently. RAG uses this to give the AI exactly what it needs to answer a question — no more, no less.

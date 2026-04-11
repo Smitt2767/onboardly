@@ -8,7 +8,6 @@ import { createServerFn } from '@tanstack/react-start'
 import { upsertProviderKey } from '../dal/provider-keys.server'
 import { saveProviderKeySchema } from '../schema/save-provider-key'
 
-
 export const saveDeptProviderKeyFn = createServerFn({ method: 'POST' })
   .middleware([
     rateLimitMiddleware('saveDeptProviderKey'),

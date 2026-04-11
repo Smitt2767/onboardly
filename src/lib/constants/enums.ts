@@ -19,13 +19,20 @@ export type Provider = (typeof PROVIDERS)[number]
 export const KEY_STATUSES = ['pending', 'active', 'invalid', 'quota_exceeded'] as const
 export type KeyStatus = (typeof KEY_STATUSES)[number]
 
+export const GoogleModels = []
+
 export const GENERATION_MODELS = [
+  'gemini-3.1-pro-preview',
+  'gemini-3-pro-preview',
+  'gemini-3-flash-preview',
+  'gemini-3.1-flash-lite-preview',
+  'gemini-2.5-pro',
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-preview-09-2025',
+  'gemini-2.5-flash-lite',
+  'gemini-2.5-flash-lite-preview-09-2025',
   'gemini-2.0-flash',
-  'gemini-1.5-flash',
-  'gemini-1.5-pro',
-  'claude-sonnet-4-6',
-  'claude-opus-4-6',
-  'claude-haiku-4-5',
+  'gemini-2.0-flash-lite',
 ] as const
 
 export type GenerationModel = (typeof GENERATION_MODELS)[number]
@@ -33,16 +40,18 @@ export type GenerationModel = (typeof GENERATION_MODELS)[number]
 export const EMBEDDING_MODELS = ['text-embedding-004'] as const
 export type EmbeddingModel = (typeof EMBEDDING_MODELS)[number]
 
-export const MODEL_PROVIDER_MAP: Record<
-  GenerationModel | EmbeddingModel,
-  Provider[]
-> = {
+export const MODEL_PROVIDER_MAP: Record<GenerationModel | EmbeddingModel, Provider[]> = {
+  'gemini-3.1-pro-preview': ['google'],
+  'gemini-3-pro-preview': ['google'],
+  'gemini-3-flash-preview': ['google'],
+  'gemini-3.1-flash-lite-preview': ['google'],
+  'gemini-2.5-pro': ['google'],
+  'gemini-2.5-flash': ['google'],
+  'gemini-2.5-flash-preview-09-2025': ['google'],
+  'gemini-2.5-flash-lite': ['google'],
+  'gemini-2.5-flash-lite-preview-09-2025': ['google'],
   'gemini-2.0-flash': ['google'],
-  'gemini-1.5-flash': ['google'],
-  'gemini-1.5-pro': ['google'],
-  'claude-sonnet-4-6': [],
-  'claude-opus-4-6': [],
-  'claude-haiku-4-5': [],
+  'gemini-2.0-flash-lite': ['google'],
   'text-embedding-004': ['google'],
 }
 

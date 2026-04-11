@@ -1,14 +1,8 @@
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
 import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
 import { signIn, signOut, signUp, useSession } from '@/lib/auth/auth-client'
-import {
-  DEPARTMENT_TYPES,
-  EMBEDDING_MODELS,
-  GENERATION_MODELS,
-  type DepartmentType,
-  type EmbeddingModel,
-  type GenerationModel,
-} from '@/lib/constants/enums'
+import { DEPARTMENT_TYPES, EMBEDDING_MODELS, GENERATION_MODELS } from '@/lib/constants/enums'
+import type { DepartmentType, EmbeddingModel, GenerationModel } from '@/lib/constants/enums'
 import { createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'

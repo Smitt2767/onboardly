@@ -1,3 +1,5 @@
+import { env } from '@/lib/env/client'
+
 type MetaTag =
   | { title: string }
   | { charSet: string }
@@ -28,8 +30,6 @@ interface SeoResult {
   links?: LinkTag[]
   scripts?: ScriptTag[]
 }
-
-import { env } from '@/lib/env/client'
 
 const SITE_NAME = env.VITE_APP_TITLE
 const DEFAULT_DESCRIPTION = 'AI-powered intern onboarding platform. Set up once. Onboard forever.'

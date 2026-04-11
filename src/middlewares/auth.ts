@@ -19,7 +19,7 @@ export function requireRoleMiddleware(...roles: UserRole[]) {
   return createMiddleware()
     .middleware([requireAuthMiddleware])
     .server(async ({ next, context }) => {
-      const userRole = context.user.role as UserRole
+      const userRole = context.user.role
 
       if (!roles.includes(userRole)) {
         throw AppError.forbidden()

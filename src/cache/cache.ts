@@ -1,4 +1,5 @@
-import { CACHE_TIMES, type CacheTime } from '@/cache/constants'
+import { CACHE_TIMES } from '@/cache/constants'
+import type { CacheTime } from '@/cache/constants'
 import { redis } from '@/lib/redis/client'
 
 export class Cache {
