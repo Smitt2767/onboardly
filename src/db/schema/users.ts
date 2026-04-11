@@ -1,7 +1,8 @@
+import { ROLES } from '@/lib/constants/enums'
 import { boolean, pgEnum, pgTable, text, varchar } from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 
-export const roleEnum = pgEnum('role', ['admin', 'team_lead', 'intern'])
+export const roleEnum = pgEnum('role', ROLES)
 
 export const users = pgTable('users', {
   id,

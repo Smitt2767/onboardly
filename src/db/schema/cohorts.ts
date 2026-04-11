@@ -1,9 +1,10 @@
+import { COHORT_STATUSES } from '@/lib/constants/enums'
 import { integer, pgEnum, pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 import { departments } from './departments'
 import { users } from './users'
 
-export const cohortStatusEnum = pgEnum('cohort_status', ['active', 'archived'])
+export const cohortStatusEnum = pgEnum('cohort_status', COHORT_STATUSES)
 
 export const cohorts = pgTable('cohorts', {
   id,

@@ -1,7 +1,8 @@
-// import { generateCacheTag } from './helpers'
+import { generateCacheTag } from './helpers'
 
 export const CacheTags = {
-  // user: {
-  //   all: () => generateCacheTag('user'),
-  // },
+  department: {
+    all: () => generateCacheTag('department'),
+    byId: (departmentId: string) => generateCacheTag('department', departmentId),
+  },
 } as const

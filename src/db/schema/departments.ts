@@ -1,26 +1,19 @@
+import {
+  DEPARTMENT_TYPES,
+  EMBEDDING_MODELS,
+  GENERATION_MODELS,
+  KEY_STATUSES,
+  PROVIDERS,
+} from '@/lib/constants/enums'
 import { pgEnum, pgTable, text, timestamp, unique, uuid, varchar } from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 import { users } from './users'
 
-export const departmentTypeEnum = pgEnum('department_type', [
-  'engineering',
-  'design',
-  'marketing',
-  'sales',
-  'hr',
-  'finance',
-  'product',
-  'other',
-])
-
-export const providerEnum = pgEnum('provider', ['google', 'anthropic'])
-
-export const keyStatusEnum = pgEnum('key_status', [
-  'pending',
-  'active',
-  'invalid',
-  'quota_exceeded',
-])
+export const departmentTypeEnum = pgEnum('department_type', DEPARTMENT_TYPES)
+export const providerEnum = pgEnum('provider', PROVIDERS)
+export const keyStatusEnum = pgEnum('key_status', KEY_STATUSES)
+export const generationModelEnum = pgEnum('generation_model', GENERATION_MODELS)
+export const embeddingModelEnum = pgEnum('embedding_model', EMBEDDING_MODELS)
 
 export const departments = pgTable('departments', {
   id,
@@ -30,8 +23,8 @@ export const departments = pgTable('departments', {
   tlId: uuid()
     .notNull()
     .references(() => users.id),
-  generationModel: text().notNull().default('gemini-2.0-flash'),
-  embeddingModel: text().notNull().default('text-embedding-004'),
+  generationModel: generationModelEnum().notNull().default('gemini-2.0-flash'),
+  embeddingModel: embeddingModelEnum().notNull().default('text-embedding-004'),
   ...timestamps,
 })
 

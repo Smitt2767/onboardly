@@ -1,13 +1,9 @@
+import { DOCUMENT_STATUSES } from '@/lib/constants/enums'
 import { integer, pgEnum, pgTable, text, timestamp, uuid, varchar, vector } from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 import { departments } from './departments'
 
-export const documentStatusEnum = pgEnum('document_status', [
-  'pending',
-  'processing',
-  'ready',
-  'failed',
-])
+export const documentStatusEnum = pgEnum('document_status', DOCUMENT_STATUSES)
 
 export const documents = pgTable('documents', {
   id,

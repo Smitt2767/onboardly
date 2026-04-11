@@ -1,14 +1,9 @@
+import { COMPLETION_TYPES } from '@/lib/constants/enums'
 import { integer, numeric, pgEnum, pgTable, text, uuid, varchar, vector } from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 import { departments } from './departments'
 
-export const completionTypeEnum = pgEnum('completion_type', [
-  'quiz',
-  'code',
-  'written',
-  'demo',
-  'self_mark',
-])
+export const completionTypeEnum = pgEnum('completion_type', COMPLETION_TYPES)
 
 export const skillCategories = pgTable('skill_categories', {
   id,

@@ -6,15 +6,10 @@ import { Ratelimit } from '@upstash/ratelimit'
 import { redis } from './client'
 
 export const rateLimiters = {
-  signup: new Ratelimit({
+  createDepartment: new Ratelimit({
     redis,
-    limiter: Ratelimit.slidingWindow(2, '1m'),
-    prefix: 'rl:signup',
-  }),
-  login: new Ratelimit({
-    redis,
-    limiter: Ratelimit.slidingWindow(5, '1m'),
-    prefix: 'rl:login',
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:createDepartment',
   }),
 }
 

@@ -1,7 +1,7 @@
-// import { generateCacheKey } from './helpers'
+import { generateCacheKey } from './helpers'
 
 export const CacheKeys = {
-  // user: {
-  //   byId: (userId: string) => generateCacheKey('user', userId),
-  // },
+  department: {
+    byId: (departmentId: string) => generateCacheKey('department', departmentId),
+  },
 } as const

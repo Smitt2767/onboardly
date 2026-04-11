@@ -1,5 +1,15 @@
 import { signIn, signOut, signUp, useSession } from '@/lib/auth/auth-client'
+import { createDepartmentFn } from '@/features/setup/functions/create-department'
+import {
+  DEPARTMENT_TYPES,
+  EMBEDDING_MODELS,
+  GENERATION_MODELS,
+  type DepartmentType,
+  type EmbeddingModel,
+  type GenerationModel,
+} from '@/lib/constants/enums'
 import { createFileRoute } from '@tanstack/react-router'
+import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 
 export const Route = createFileRoute('/')({ component: App })
@@ -100,6 +110,58 @@ function SessionInfo() {
   )
 }
 
+function CreateDepartmentForm() {
+  const [name, setName] = useState('Engineering')
+  const [type, setType] = useState<DepartmentType>(DEPARTMENT_TYPES[0])
+  const [description, setDescription] = useState('Core engineering department')
+  const [generationModel, setGenerationModel] = useState<GenerationModel>(GENERATION_MODELS[0])
+  const [embeddingModel, setEmbeddingModel] = useState<EmbeddingModel>(EMBEDDING_MODELS[0])
+  const [result, setResult] = useState<string | null>(null)
+
+  const createDepartment = useServerFn(createDepartmentFn)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    try {
+      const res = await createDepartment({
+        data: { name, type, description, generationModel, embeddingModel },
+      })
+      setResult(JSON.stringify(res, null, 2))
+    } catch (err) {
+      setResult(String(err))
+    }
+  }
+
+  return (
+    <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, marginTop: 24 }}>
+      <h2>Create Department</h2>
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
+        <select value={type} onChange={(e) => setType(e.target.value as DepartmentType)}>
+          {DEPARTMENT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+        </select>
+        <input
+          placeholder="Description"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
+        <select value={generationModel} onChange={(e) => setGenerationModel(e.target.value as GenerationModel)}>
+          {GENERATION_MODELS.map((m) => <option key={m} value={m}>{m}</option>)}
+        </select>
+        <select value={embeddingModel} onChange={(e) => setEmbeddingModel(e.target.value as EmbeddingModel)}>
+          {EMBEDDING_MODELS.map((m) => <option key={m} value={m}>{m}</option>)}
+        </select>
+        <button type="submit">Create Department</button>
+      </form>
+      {result && (
+        <pre style={{ marginTop: 12, fontSize: 12, overflow: 'auto', background: '#f5f5f5', padding: 8 }}>
+          {result}
+        </pre>
+      )}
+    </div>
+  )
+}
+
 function App() {
   const { data: session } = useSession()
 
@@ -113,6 +175,8 @@ function App() {
       </div>
 
       <SessionInfo />
+
+      {session && <CreateDepartmentForm />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>

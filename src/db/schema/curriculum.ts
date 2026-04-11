@@ -1,3 +1,4 @@
+import { JOB_STATUSES, LESSON_STATUSES, SKILL_PROGRESS_STATUSES } from '@/lib/constants/enums'
 import {
   boolean,
   integer,
@@ -15,31 +16,9 @@ import { departments } from './departments'
 import { skills } from './skills'
 import { users } from './users'
 
-export const jobStatusEnum = pgEnum('job_status', [
-  'pending',
-  'processing',
-  'complete',
-  'failed',
-])
-
-export const skillProgressStatusEnum = pgEnum('skill_progress_status', [
-  'not_started',
-  'lesson_not_generated',
-  'lesson_generating',
-  'lesson_ready',
-  'in_progress',
-  'pending_review',
-  'completed',
-  'stuck',
-  'overridden',
-])
-
-export const lessonStatusEnum = pgEnum('lesson_status', [
-  'not_generated',
-  'generating',
-  'ready',
-  'failed',
-])
+export const jobStatusEnum = pgEnum('job_status', JOB_STATUSES)
+export const skillProgressStatusEnum = pgEnum('skill_progress_status', SKILL_PROGRESS_STATUSES)
+export const lessonStatusEnum = pgEnum('lesson_status', LESSON_STATUSES)
 
 export const curriculumJobs = pgTable(
   'curriculum_jobs',
