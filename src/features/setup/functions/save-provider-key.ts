@@ -1,4 +1,5 @@
 import { encrypt } from '@/lib/utils/crypto'
+import { maskKey } from '@/lib/utils/mask-key'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import type { ApiSuccess } from '@/types/api'
@@ -7,10 +8,6 @@ import { createServerFn } from '@tanstack/react-start'
 import { upsertProviderKey } from '../dal/provider-keys.server'
 import { saveProviderKeySchema } from '../schema/save-provider-key'
 
-function maskKey(apiKey: string): string {
-  if (apiKey.length <= 8) return '****'
-  return `${apiKey.slice(0, 4)}...****`
-}
 
 export const saveDeptProviderKeyFn = createServerFn({ method: 'POST' })
   .middleware([

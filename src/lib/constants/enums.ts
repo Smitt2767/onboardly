@@ -33,6 +33,19 @@ export type GenerationModel = (typeof GENERATION_MODELS)[number]
 export const EMBEDDING_MODELS = ['text-embedding-004'] as const
 export type EmbeddingModel = (typeof EMBEDDING_MODELS)[number]
 
+export const MODEL_PROVIDER_MAP: Record<
+  GenerationModel | EmbeddingModel,
+  Provider[]
+> = {
+  'gemini-2.0-flash': ['google'],
+  'gemini-1.5-flash': ['google'],
+  'gemini-1.5-pro': ['google'],
+  'claude-sonnet-4-6': [],
+  'claude-opus-4-6': [],
+  'claude-haiku-4-5': [],
+  'text-embedding-004': ['google'],
+}
+
 export const COHORT_STATUSES = ['active', 'archived'] as const
 export type CohortStatus = (typeof COHORT_STATUSES)[number]
 
