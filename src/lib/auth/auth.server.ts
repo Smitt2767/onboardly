@@ -56,5 +56,26 @@ export const auth = betterAuth({
       },
     },
   },
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (session) => {
+          const department = await db.query.departments.findFirst({
+            columns: { id: true },
+            where(fields, operators) {
+              return operators.eq(fields.tlId, session.userId)
+            },
+          })
+
+          return {
+            data: {
+              ...session,
+              activeDepartmentId: department?.id ?? null,
+            },
+          }
+        },
+      },
+    },
+  },
   plugins: [tanstackStartCookies()],
 })
