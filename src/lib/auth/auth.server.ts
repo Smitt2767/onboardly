@@ -1,0 +1,45 @@
+import { db } from '@/db/index.server'
+import { env as clientEnv } from '@/lib/env/client'
+import { env } from '@/lib/env/server'
+import { redis } from '@/lib/redis/client'
+import { betterAuth } from 'better-auth'
+import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+import { tanstackStartCookies } from 'better-auth/tanstack-start'
+
+export const auth = betterAuth({
+  database: drizzleAdapter(db, {
+    provider: 'pg',
+    usePlural: true,
+  }),
+  secret: env.BETTER_AUTH_SECRET,
+  baseURL: clientEnv.VITE_APP_URL,
+  secondaryStorage: {
+    get: (key) => redis.get(key),
+    set: async (key, value, ttl) => {
+      if (ttl) {
+        await redis.set(key, value, { ex: ttl as number })
+      } else {
+        await redis.set(key, value)
+      }
+    },
+    delete: async (key) => {
+      await redis.del(key)
+    },
+  },
+  emailAndPassword: {
+    enabled: true,
+  },
+  user: {
+    fields: {
+      image: 'avatarUrl',
+    },
+    additionalFields: {
+      role: {
+        type: 'string',
+        defaultValue: 'intern',
+        input: false,
+      },
+    },
+  },
+  plugins: [tanstackStartCookies()],
+})
