@@ -1,3 +1,4 @@
+import { getDepartmentById } from '@/features/setup/dal/departments.server'
 import { auth } from '@/lib/auth/auth.server'
 import { AppError } from '@/lib/utils/error'
 import { createMiddleware } from '@tanstack/react-start'
@@ -28,14 +29,30 @@ export function requireRoleMiddleware(...roles: UserRole[]) {
     })
 }
 
-export const requireActiveDepartmentMiddleware = createMiddleware()
-  .middleware([requireAuthMiddleware])
-  .server(async ({ next, context }) => {
-    const departmentId = context.session.session.activeDepartmentId
+export function requireDepartmentMiddleware(opts?: { withData?: boolean }) {
+  return createMiddleware()
+    .middleware([requireAuthMiddleware])
+    .server(async ({ next, context }) => {
+      const departmentId = context.session.session.activeDepartmentId
 
-    if (!departmentId) {
-      throw AppError.badRequest('No active department. Please create or select a department first.')
-    }
+      if (!departmentId) {
+        throw AppError.badRequest(
+          'No active department. Please create or select a department first.',
+        )
+      }
 
-    return next({ context: { departmentId } })
-  })
+      let department
+
+      if (opts?.withData) {
+        const data = await getDepartmentById(departmentId)
+
+        if (!data.data) {
+          throw AppError.notFound('Department not found.')
+        }
+
+        department = data.data
+      }
+
+      return next({ context: { departmentId, department } })
+    })
+}

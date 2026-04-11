@@ -6,6 +6,7 @@ import { db } from '@/db/index.server'
 import { departments } from '@/db/schema/departments'
 import { eq } from 'drizzle-orm'
 import type { CreateDepartmentInput } from '../schema/create-department'
+import type { SaveDepartmentInput } from '../schema/save-department'
 
 export async function insertDepartment(data: CreateDepartmentInput & { tlId: string }) {
   const [department] = await db
@@ -20,6 +21,19 @@ export async function insertDepartment(data: CreateDepartmentInput & { tlId: str
     })
     .returning()
 
+  await Cache.invalidateByTag(CacheTags.department.all())
+
+  return department
+}
+
+export async function updateDepartment(id: string, data: SaveDepartmentInput) {
+  const [department] = await db
+    .update(departments)
+    .set(data)
+    .where(eq(departments.id, id))
+    .returning()
+
+  await Cache.invalidateByTag(CacheTags.department.byId(id))
   await Cache.invalidateByTag(CacheTags.department.all())
 
   return department

@@ -3,26 +3,25 @@ import { departmentProviderKeys } from '@/db/schema/departments'
 import type { Provider } from '@/lib/constants/enums'
 import { and, eq } from 'drizzle-orm'
 
-export async function upsertProviderKey(data: {
-  departmentId: string
-  provider: Provider
-  encryptedApiKey: string
-}) {
+type UpsertProviderKeyData = Pick<
+  typeof departmentProviderKeys.$inferInsert,
+  'provider' | 'encryptedApiKey' | 'keyStatus'
+>
+
+export async function upsertProviderKey(departmentId: string, data: UpsertProviderKeyData) {
   const [row] = await db
     .insert(departmentProviderKeys)
     .values({
-      departmentId: data.departmentId,
+      departmentId,
       provider: data.provider,
       encryptedApiKey: data.encryptedApiKey,
-      keyStatus: 'active',
-      keyLastVerifiedAt: new Date(),
+      keyStatus: data.keyStatus,
     })
     .onConflictDoUpdate({
       target: [departmentProviderKeys.departmentId, departmentProviderKeys.provider],
       set: {
         encryptedApiKey: data.encryptedApiKey,
-        keyStatus: 'active',
-        keyLastVerifiedAt: new Date(),
+        keyStatus: data.keyStatus,
         updatedAt: new Date(),
       },
     })
@@ -35,6 +34,12 @@ export async function getProviderKeysByDepartment(departmentId: string) {
   return db.query.departmentProviderKeys.findMany({
     where: eq(departmentProviderKeys.departmentId, departmentId),
   })
+}
+
+export async function deleteProviderKeysByDepartment(departmentId: string) {
+  await db
+    .delete(departmentProviderKeys)
+    .where(eq(departmentProviderKeys.departmentId, departmentId))
 }
 
 export async function getProviderKey(departmentId: string, provider: Provider) {

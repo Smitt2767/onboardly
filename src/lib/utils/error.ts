@@ -1,4 +1,3 @@
-import { notFound as notFoundError, redirect as redirectError } from '@tanstack/react-router'
 import { setResponseStatus } from '@tanstack/react-start/server'
 
 export type ErrorCode =
@@ -48,12 +47,8 @@ export class AppError extends Error {
     return new AppError('FORBIDDEN', message)
   }
 
-  static notFound(): never {
-    throw notFoundError()
-  }
-
-  static redirect(...options: Parameters<typeof redirectError>): never {
-    throw redirectError(...options)
+  static notFound(message = 'Not found.') {
+    return new AppError('NOT_FOUND', message)
   }
 
   static validationError(message: string, details?: unknown) {
