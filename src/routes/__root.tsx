@@ -30,11 +30,11 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="dark">
       <head>
         <HeadContent />
       </head>
-      <body className="absolute top-0 mt-2 mb-4 bg-red-100 p-4">
+      <body>
         {children}
 
         <TanStackDevtools
