@@ -11,6 +11,11 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(10, '1m'),
     prefix: 'rl:createDepartment',
   }),
+  saveDeptProviderKey: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:saveDeptProviderKey',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

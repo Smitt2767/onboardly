@@ -13,13 +13,21 @@ export const DEPARTMENT_TYPES = [
 ] as const
 export type DepartmentType = (typeof DEPARTMENT_TYPES)[number]
 
-export const PROVIDERS = ['google', 'anthropic'] as const
+export const PROVIDERS = ['google'] as const
 export type Provider = (typeof PROVIDERS)[number]
 
 export const KEY_STATUSES = ['pending', 'active', 'invalid', 'quota_exceeded'] as const
 export type KeyStatus = (typeof KEY_STATUSES)[number]
 
-export const GENERATION_MODELS = ['gemini-2.0-flash'] as const
+export const GENERATION_MODELS = [
+  'gemini-2.0-flash',
+  'gemini-1.5-flash',
+  'gemini-1.5-pro',
+  'claude-sonnet-4-6',
+  'claude-opus-4-6',
+  'claude-haiku-4-5',
+] as const
+
 export type GenerationModel = (typeof GENERATION_MODELS)[number]
 
 export const EMBEDDING_MODELS = ['text-embedding-004'] as const

@@ -27,3 +27,15 @@ export function requireRoleMiddleware(...roles: UserRole[]) {
       return next()
     })
 }
+
+export const requireActiveDepartmentMiddleware = createMiddleware()
+  .middleware([requireAuthMiddleware])
+  .server(async ({ next, context }) => {
+    const departmentId = context.session.session.activeDepartmentId
+
+    if (!departmentId) {
+      throw AppError.badRequest('No active department. Please create or select a department first.')
+    }
+
+    return next({ context: { departmentId } })
+  })

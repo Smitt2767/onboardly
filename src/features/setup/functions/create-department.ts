@@ -5,7 +5,7 @@ import type { ApiResponse } from '@/types/api'
 import { ok } from '@/types/api'
 import { createServerFn } from '@tanstack/react-start'
 import { getRequestHeaders } from '@tanstack/react-start/server'
-import { insertDepartment } from '../dal/departments'
+import { insertDepartment } from '../dal/departments.server'
 import { createDepartmentSchema } from '../schema/create-department'
 
 export const createDepartmentFn = createServerFn({ method: 'POST' })

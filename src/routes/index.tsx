@@ -1,5 +1,6 @@
-import { signIn, signOut, signUp, useSession } from '@/lib/auth/auth-client'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
+import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
+import { signIn, signOut, signUp, useSession } from '@/lib/auth/auth-client'
 import {
   DEPARTMENT_TYPES,
   EMBEDDING_MODELS,
@@ -138,23 +139,101 @@ function CreateDepartmentForm() {
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
         <select value={type} onChange={(e) => setType(e.target.value as DepartmentType)}>
-          {DEPARTMENT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+          {DEPARTMENT_TYPES.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
         </select>
         <input
           placeholder="Description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
-        <select value={generationModel} onChange={(e) => setGenerationModel(e.target.value as GenerationModel)}>
-          {GENERATION_MODELS.map((m) => <option key={m} value={m}>{m}</option>)}
+        <select
+          value={generationModel}
+          onChange={(e) => setGenerationModel(e.target.value as GenerationModel)}
+        >
+          {GENERATION_MODELS.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
         </select>
-        <select value={embeddingModel} onChange={(e) => setEmbeddingModel(e.target.value as EmbeddingModel)}>
-          {EMBEDDING_MODELS.map((m) => <option key={m} value={m}>{m}</option>)}
+        <select
+          value={embeddingModel}
+          onChange={(e) => setEmbeddingModel(e.target.value as EmbeddingModel)}
+        >
+          {EMBEDDING_MODELS.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
         </select>
         <button type="submit">Create Department</button>
       </form>
       {result && (
-        <pre style={{ marginTop: 12, fontSize: 12, overflow: 'auto', background: '#f5f5f5', padding: 8 }}>
+        <pre
+          style={{
+            marginTop: 12,
+            fontSize: 12,
+            overflow: 'auto',
+            background: '#f5f5f5',
+            padding: 8,
+          }}
+        >
+          {result}
+        </pre>
+      )}
+    </div>
+  )
+}
+
+function SaveProviderKeyForm() {
+  const [apiKey, setApiKey] = useState('')
+  const [result, setResult] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+
+  const saveProviderKey = useServerFn(saveDeptProviderKeyFn)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setResult(null)
+    try {
+      const res = await saveProviderKey({ data: { provider: 'google', apiKey } })
+      setResult(JSON.stringify(res, null, 2))
+    } catch (err) {
+      setResult(String(err))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, marginTop: 24 }}>
+      <h2>Save Google API Key</h2>
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <input
+          placeholder="Google API Key"
+          type="password"
+          value={apiKey}
+          onChange={(e) => setApiKey(e.target.value)}
+        />
+        <button type="submit" disabled={loading}>
+          {loading ? 'Validating & Saving...' : 'Save Key'}
+        </button>
+      </form>
+      {result && (
+        <pre
+          style={{
+            marginTop: 12,
+            fontSize: 12,
+            overflow: 'auto',
+            background: '#f5f5f5',
+            padding: 8,
+          }}
+        >
           {result}
         </pre>
       )}
@@ -177,6 +256,8 @@ function App() {
       <SessionInfo />
 
       {session && <CreateDepartmentForm />}
+
+      {session && <SaveProviderKeyForm />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
