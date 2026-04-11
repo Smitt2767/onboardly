@@ -1,5 +1,6 @@
 import { relations } from 'drizzle-orm'
 import { accounts } from './accounts'
+import { sessions } from './sessions'
 import { announcementViews, announcements } from './communication'
 import { cohorts, departmentMembers, inviteTokens } from './cohorts'
 import { curriculumJobs, curriculums, internSkillProgress } from './curriculum'
@@ -15,8 +16,17 @@ import { users } from './users'
 
 // ─── users ────────────────────────────────────────────────────────────────────
 
+export const sessionsRelations = relations(sessions, ({ one }) => ({
+  user: one(users, { fields: [sessions.userId], references: [users.id] }),
+  activeDepartment: one(departments, {
+    fields: [sessions.activeDepartmentId],
+    references: [departments.id],
+  }),
+}))
+
 export const usersRelations = relations(users, ({ many }) => ({
   accounts: many(accounts),
+  sessions: many(sessions),
   ledDepartments: many(departments, { relationName: 'departmentTl' }),
   departmentMembers: many(departmentMembers),
   inviteTokensCreated: many(inviteTokens),

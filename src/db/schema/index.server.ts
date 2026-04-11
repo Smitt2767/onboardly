@@ -1,4 +1,5 @@
 export * from './accounts'
+export * from './sessions'
 export * from './cohorts'
 export * from './communication'
 export * from './curriculum'

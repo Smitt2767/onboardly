@@ -46,5 +46,15 @@ export const auth = betterAuth({
       generateId: false,
     },
   },
+  session: {
+    additionalFields: {
+      activeDepartmentId: {
+        type: 'string',
+        required: false,
+        defaultValue: null,
+        input: true,
+      },
+    },
+  },
   plugins: [tanstackStartCookies()],
 })
