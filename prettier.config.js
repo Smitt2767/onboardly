@@ -4,7 +4,11 @@
 const config = {
   semi: false,
   singleQuote: true,
-  trailingComma: "all",
-};
+  trailingComma: 'all',
+  printWidth: 100,
+  tabWidth: 2,
+  plugins: ['prettier-plugin-tailwindcss'],
+  tailwindFunctions: ['cva', 'cx', 'cn', 'clsx', 'twMerge'],
+}
 
-export default config;
+export default config
