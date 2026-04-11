@@ -15,6 +15,13 @@
       "when": 1775921419618,
       "tag": "0001_uneven_silver_sable",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1775925104507,
+      "tag": "0002_free_oracle",
+      "breakpoints": true
     }
   ]
 }
