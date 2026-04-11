@@ -80,7 +80,6 @@
   // --- Editor Quality of Life ---
   "editor.tabSize": 2,
   "editor.insertSpaces": true,
-  "editor.rulers": [100],
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": "active",
   "editor.inlayHints.enabled": "on",
