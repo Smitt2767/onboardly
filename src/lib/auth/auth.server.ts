@@ -35,7 +35,7 @@ export const auth = betterAuth({
     },
     additionalFields: {
       role: {
-        type: 'string',
+        type: ['intern', 'manager', 'admin'] as const,
         defaultValue: 'intern',
         input: false,
       },
