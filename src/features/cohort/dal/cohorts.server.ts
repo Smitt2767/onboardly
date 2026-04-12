@@ -2,7 +2,8 @@ import { cacheable } from '@/cache/cachable'
 import { Cache } from '@/cache/cache'
 import { CacheKeys } from '@/cache/keys'
 import { CacheTags } from '@/cache/tags'
-import { db, type DbOrTx } from '@/db/index.server'
+import { db  } from '@/db/index.server'
+import type {DbOrTx} from '@/db/index.server';
 import { cohorts, departmentMembers } from '@/db/schema/cohorts'
 import { and, eq, ne } from 'drizzle-orm'
 

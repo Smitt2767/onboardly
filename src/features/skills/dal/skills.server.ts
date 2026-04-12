@@ -1,7 +1,8 @@
 import { cacheable } from '@/cache/cachable'
 import { CacheKeys } from '@/cache/keys'
 import { CacheTags } from '@/cache/tags'
-import { db, type DbOrTx } from '@/db/index.server'
+import { db  } from '@/db/index.server'
+import type {DbOrTx} from '@/db/index.server';
 import { skillCategories, skillChunks, skills } from '@/db/schema/skills'
 import type { SkillEmbedStatus } from '@/lib/constants/enums'
 import { eq } from 'drizzle-orm'
