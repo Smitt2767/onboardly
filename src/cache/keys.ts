@@ -10,4 +10,8 @@ export const CacheKeys = {
     activeByDepartmentId: (departmentId: string) =>
       generateCacheKey('cohort', departmentId, 'active'),
   },
+  skillTree: {
+    byDepartmentId: (departmentId: string) =>
+      generateCacheKey('skill-tree', departmentId),
+  },
 } as const

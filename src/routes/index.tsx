@@ -1,13 +1,15 @@
+import { getActiveCohortFn } from '@/features/cohort/functions/get-active-cohort'
 import type { DocumentStatus } from '@/features/documents/functions/get-documents-status'
 import { getDocumentsStatusFn } from '@/features/documents/functions/get-documents-status'
 import { retryDocumentFn } from '@/features/documents/functions/retry-document'
 import { uploadDocumentFn } from '@/features/documents/functions/upload-document'
-import { getActiveCohortFn } from '@/features/cohort/functions/get-active-cohort'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
 import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept-provider-keys-status'
 import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
 import { testProviderKeyFn } from '@/features/setup/functions/test-provider-key'
+import { getSkillTreeFn } from '@/features/skills/functions/get-skill-tree'
+import { saveSkillTreeFn } from '@/features/skills/functions/save-skill-tree'
 import { signIn, signOut, signUp, useSession } from '@/lib/auth/auth-client'
 import type { DepartmentType, EmbeddingModel, GenerationModel } from '@/lib/constants/enums'
 import {
@@ -515,7 +517,12 @@ function DocumentUploadSection() {
               {['Name', 'Status', 'Step', 'Progress', 'Chunks', ''].map((h) => (
                 <th
                   key={h}
-                  style={{ textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid var(--color-border, #ddd)', color: 'var(--color-muted-foreground, #64748b)' }}
+                  style={{
+                    textAlign: 'left',
+                    padding: '6px 8px',
+                    borderBottom: '1px solid var(--color-border, #ddd)',
+                    color: 'var(--color-muted-foreground, #64748b)',
+                  }}
                 >
                   {h}
                 </th>
@@ -610,6 +617,101 @@ function DocumentUploadSection() {
   )
 }
 
+function SkillTreeSave() {
+  const [result, setResult] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const save = useServerFn(saveSkillTreeFn)
+
+  const handleSave = async () => {
+    setLoading(true)
+    try {
+      const res = await save({
+        data: {
+          categories: [
+            {
+              name: 'Week 1 — Team Foundations',
+              colour: '#4f46e5',
+              position: 0,
+              skills: [
+                {
+                  name: 'Understand team mission',
+                  description: 'Read the team charter and mission doc.',
+                  estimatedHours: 1,
+                  completionType: 'self_mark',
+                  position: 0,
+                },
+                {
+                  name: 'Meet your team lead',
+                  description: 'Schedule and complete 1:1 intro with TL.',
+                  estimatedHours: 0.5,
+                  completionType: 'demo',
+                  tlNote: 'Confirm intern has met all team members.',
+                  position: 1,
+                },
+              ],
+            },
+            {
+              name: 'Week 2 — Technical Onboarding',
+              colour: '#0891b2',
+              position: 1,
+              skills: [
+                {
+                  name: 'Set up local dev environment',
+                  description: 'Follow the setup guide in the repo README.',
+                  estimatedHours: 2,
+                  completionType: 'code',
+                  position: 0,
+                },
+              ],
+            },
+          ],
+        },
+      })
+      setResult(JSON.stringify(res, null, 2))
+    } catch (e) {
+      setResult(String(e))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
+      <h2>Skill Tree — Save</h2>
+      <button
+        onClick={handleSave}
+        disabled={loading}
+        style={{ padding: '6px 16px', cursor: 'pointer' }}
+      >
+        {loading ? 'Saving...' : 'Save demo tree (2 categories, 3 skills)'}
+      </button>
+      {result && <pre style={{ fontSize: 12, marginTop: 8, overflow: 'auto' }}>{result}</pre>}
+    </div>
+  )
+}
+
+function SkillTreeView() {
+  const [tree, setTree] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const getTree = useServerFn(getSkillTreeFn)
+
+  useEffect(() => {
+    setLoading(true)
+    getTree({ data: undefined })
+      .then((res) => setTree(JSON.stringify(res, null, 2)))
+      .catch((e) => setTree(String(e)))
+      .finally(() => setLoading(false))
+  }, [])
+
+  return (
+    <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
+      <h2>Skill Tree — View</h2>
+      {loading && <p>Loading...</p>}
+      {tree && <pre style={{ fontSize: 12, overflow: 'auto' }}>{tree}</pre>}
+    </div>
+  )
+}
+
 function App() {
   const { data: session } = useSession()
 
@@ -637,6 +739,10 @@ function App() {
       {session && <TestProviderKeyForm />}
 
       {session && <DocumentUploadSection />}
+
+      {session && <SkillTreeSave />}
+
+      {session && <SkillTreeView />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>

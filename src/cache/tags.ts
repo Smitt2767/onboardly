@@ -11,4 +11,8 @@ export const CacheTags = {
     all: () => generateCacheTag('cohort'),
     byDepartmentId: (departmentId: string) => generateCacheTag('cohort', departmentId),
   },
+  skillTree: {
+    all: () => generateCacheTag('skill-tree'),
+    byDepartmentId: (departmentId: string) => generateCacheTag('skill-tree', departmentId),
+  },
 } as const
