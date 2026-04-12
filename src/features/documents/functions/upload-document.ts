@@ -56,7 +56,13 @@ export const uploadDocumentFn = createServerFn({ method: 'POST' })
       const documentId = randomUUID()
       const blobKey = `documents/${departmentId}/${documentId}`
       const store = getBlobStore('documents')
-      await store.set(blobKey, buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer)
+      await store.set(
+        blobKey,
+        buffer.buffer.slice(
+          buffer.byteOffset,
+          buffer.byteOffset + buffer.byteLength,
+        ) as ArrayBuffer,
+      )
 
       // Create DB row
       await createDocument({
