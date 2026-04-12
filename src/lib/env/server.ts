@@ -11,6 +11,8 @@ export const env = createEnv({
     ENCRYPTION_SECRET: z
       .string()
       .regex(/^[0-9a-f]{64}$/, 'Must be a 64-char hex string (32 bytes)'),
+    INNGEST_EVENT_KEY: z.string().optional(),
+    INNGEST_SIGNING_KEY: z.string().optional(),
   },
   runtimeEnv: process.env,
   emptyStringAsUndefined: true,
