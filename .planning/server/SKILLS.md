@@ -10,19 +10,19 @@ TL Setup Step 4 requires building a skill tree: ordered categories (e.g. "Week 1
 
 ### New files
 
-| File | Purpose |
-|------|---------|
-| `src/features/skills/dal/skills.server.ts` | DB access: get tree, insert/delete categories and skills, get single skill |
-| `src/features/skills/schema/save-skill-tree.ts` | Zod schema for `saveSkillTreeFn` input |
-| `src/features/skills/functions/save-skill-tree.ts` | Replace-all save + trigger `skill/embed` per skill |
-| `src/features/skills/functions/get-skill-tree.ts` | Fetch categories + skills for TL's department (cached) |
-| `src/lib/inngest/functions/skill-embed.ts` | Inngest `skill/embed` job (3 steps) |
+| File                                               | Purpose                                                                    |
+| -------------------------------------------------- | -------------------------------------------------------------------------- |
+| `src/features/skills/dal/skills.server.ts`         | DB access: get tree, insert/delete categories and skills, get single skill |
+| `src/features/skills/schema/save-skill-tree.ts`    | Zod schema for `saveSkillTreeFn` input                                     |
+| `src/features/skills/functions/save-skill-tree.ts` | Replace-all save + trigger `skill/embed` per skill                         |
+| `src/features/skills/functions/get-skill-tree.ts`  | Fetch categories + skills for TL's department (cached)                     |
+| `src/lib/inngest/functions/skill-embed.ts`         | Inngest `skill/embed` job (3 steps)                                        |
 
 ### Modified files
 
-| File | Change |
-|------|--------|
-| `src/lib/inngest/functions/index.ts` | Add `skillEmbed` to exported functions array |
+| File                                 | Change                                             |
+| ------------------------------------ | -------------------------------------------------- |
+| `src/lib/inngest/functions/index.ts` | Add `skillEmbed` to exported functions array       |
 | `src/lib/redis/rate-limit.server.ts` | Add rate limiters: `saveSkillTree`, `getSkillTree` |
 
 ---
@@ -118,6 +118,7 @@ Cache: 60s TTL, cache key: `skill-tree:{departmentId}`
 1. Return `getSkillTree(db, departmentId)`
 
 Output shape:
+
 ```ts
 {
   data: Array<{
@@ -129,7 +130,7 @@ Output shape:
       id: string
       name: string
       description: string | null
-      estimatedHours: string  // numeric from DB
+      estimatedHours: string // numeric from DB
       completionType: CompletionType
       tlNote: string | null
       position: number
@@ -149,6 +150,7 @@ Output shape:
 **Steps:**
 
 ### Step 1 — `fetch-skill`
+
 ```ts
 const skill = await getSkillById(db, skillId)
 if (!skill) throw new NonRetriableError(`Skill ${skillId} not found`)
@@ -156,11 +158,10 @@ return { skill }
 ```
 
 ### Step 2 — `embed-skill`
+
 ```ts
 // Build text to embed
-const text = [skill.name, skill.description, skill.tlNote]
-  .filter(Boolean)
-  .join('\n\n')
+const text = [skill.name, skill.description, skill.tlNote].filter(Boolean).join('\n\n')
 
 // Resolve embedding client (same pattern as document/process)
 const { client, model } = await resolveEmbeddingClient(departmentId)
@@ -176,6 +177,7 @@ On `429`: update `keyStatus = 'quota_exceeded'` + throw.
 On `401/403`: update `keyStatus = 'invalid'` + throw.
 
 ### Step 3 — `store-chunk`
+
 ```ts
 // Delete any existing chunk for this skill (idempotent re-runs)
 await db.delete(skillChunks).where(eq(skillChunks.skillId, skillId))
@@ -199,22 +201,23 @@ await db.insert(skillChunks).values({
 ## Cache Invalidation
 
 After `saveSkillTreeFn` completes, invalidate:
+
 - `skill-tree:{departmentId}` — so `getSkillTreeFn` returns fresh data immediately
 
 Follow the same pattern as `get-active-cohort.ts` → `invalidateCache(CACHE_KEYS.skillTree(departmentId))`.
 
-Add `skillTree: (departmentId: string) => \`skill-tree:${departmentId}\`` to `src/cache/keys.ts`.
+Add `skillTree: (departmentId: string) => \`skill-tree:${departmentId}\``to`src/cache/keys.ts`.
 
 ---
 
 ## Error Cases
 
-| Scenario | Behaviour |
-|----------|-----------|
-| Empty categories array | Zod rejects — `min(1)` |
-| Category with no skills | Allowed — TL might be mid-edit |
-| Skill embed key missing | Inngest step throws, retries 3× then marks failed silently (no TL notification for V1) |
-| Skill embed key quota exceeded | keyStatus updated → `quota_exceeded`, throw, retries exhaust silently |
+| Scenario                       | Behaviour                                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Empty categories array         | Zod rejects — `min(1)`                                                                                                               |
+| Category with no skills        | Allowed — TL might be mid-edit                                                                                                       |
+| Skill embed key missing        | Inngest step throws, retries 3× then marks failed silently (no TL notification for V1)                                               |
+| Skill embed key quota exceeded | keyStatus updated → `quota_exceeded`, throw, retries exhaust silently                                                                |
 | Save while embed still running | OK — delete-then-insert in transaction; in-flight Inngest job for the old skill will `NonRetriableError` at step 1 (skill not found) |
 
 ---

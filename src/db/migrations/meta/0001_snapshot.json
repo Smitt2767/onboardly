@@ -96,12 +96,8 @@
           "name": "accounts_user_id_users_id_fk",
           "tableFrom": "accounts",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -180,12 +176,8 @@
           "name": "sessions_user_id_users_id_fk",
           "tableFrom": "sessions",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -193,12 +185,8 @@
           "name": "sessions_active_department_id_departments_id_fk",
           "tableFrom": "sessions",
           "tableTo": "departments",
-          "columnsFrom": [
-            "active_department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["active_department_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -208,9 +196,7 @@
         "sessions_token_unique": {
           "name": "sessions_token_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "token"
-          ]
+          "columns": ["token"]
         }
       },
       "policies": {},
@@ -291,12 +277,8 @@
           "name": "cohorts_department_id_departments_id_fk",
           "tableFrom": "cohorts",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -410,12 +392,8 @@
           "name": "department_members_user_id_users_id_fk",
           "tableFrom": "department_members",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -423,12 +401,8 @@
           "name": "department_members_department_id_departments_id_fk",
           "tableFrom": "department_members",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -436,12 +410,8 @@
           "name": "department_members_cohort_id_cohorts_id_fk",
           "tableFrom": "department_members",
           "tableTo": "cohorts",
-          "columnsFrom": [
-            "cohort_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cohort_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -551,12 +521,8 @@
           "name": "invite_tokens_department_id_departments_id_fk",
           "tableFrom": "invite_tokens",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -564,12 +530,8 @@
           "name": "invite_tokens_cohort_id_cohorts_id_fk",
           "tableFrom": "invite_tokens",
           "tableTo": "cohorts",
-          "columnsFrom": [
-            "cohort_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cohort_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -577,12 +539,8 @@
           "name": "invite_tokens_created_by_users_id_fk",
           "tableFrom": "invite_tokens",
           "tableTo": "users",
-          "columnsFrom": [
-            "created_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["created_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -592,9 +550,7 @@
         "invite_tokens_token_unique": {
           "name": "invite_tokens_token_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "token"
-          ]
+          "columns": ["token"]
         }
       },
       "policies": {},
@@ -652,12 +608,8 @@
           "name": "announcement_views_announcement_id_announcements_id_fk",
           "tableFrom": "announcement_views",
           "tableTo": "announcements",
-          "columnsFrom": [
-            "announcement_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["announcement_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -665,12 +617,8 @@
           "name": "announcement_views_user_id_users_id_fk",
           "tableFrom": "announcement_views",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -680,10 +628,7 @@
         "announcement_views_announcementId_userId_unique": {
           "name": "announcement_views_announcementId_userId_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "announcement_id",
-            "user_id"
-          ]
+          "columns": ["announcement_id", "user_id"]
         }
       },
       "policies": {},
@@ -781,12 +726,8 @@
           "name": "announcements_department_id_departments_id_fk",
           "tableFrom": "announcements",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -794,12 +735,8 @@
           "name": "announcements_cohort_id_cohorts_id_fk",
           "tableFrom": "announcements",
           "tableTo": "cohorts",
-          "columnsFrom": [
-            "cohort_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cohort_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -807,12 +744,8 @@
           "name": "announcements_created_by_users_id_fk",
           "tableFrom": "announcements",
           "tableTo": "users",
-          "columnsFrom": [
-            "created_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["created_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -902,12 +835,8 @@
           "name": "notifications_user_id_users_id_fk",
           "tableFrom": "notifications",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -989,12 +918,8 @@
           "name": "curriculum_jobs_intern_id_users_id_fk",
           "tableFrom": "curriculum_jobs",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1002,12 +927,8 @@
           "name": "curriculum_jobs_cohort_id_cohorts_id_fk",
           "tableFrom": "curriculum_jobs",
           "tableTo": "cohorts",
-          "columnsFrom": [
-            "cohort_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cohort_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1017,10 +938,7 @@
         "curriculum_jobs_internId_cohortId_unique": {
           "name": "curriculum_jobs_internId_cohortId_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "intern_id",
-            "cohort_id"
-          ]
+          "columns": ["intern_id", "cohort_id"]
         }
       },
       "policies": {},
@@ -1096,12 +1014,8 @@
           "name": "curriculums_intern_id_users_id_fk",
           "tableFrom": "curriculums",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1109,12 +1023,8 @@
           "name": "curriculums_department_id_departments_id_fk",
           "tableFrom": "curriculums",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1122,12 +1032,8 @@
           "name": "curriculums_cohort_id_cohorts_id_fk",
           "tableFrom": "curriculums",
           "tableTo": "cohorts",
-          "columnsFrom": [
-            "cohort_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cohort_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1137,10 +1043,7 @@
         "curriculums_internId_cohortId_unique": {
           "name": "curriculums_internId_cohortId_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "intern_id",
-            "cohort_id"
-          ]
+          "columns": ["intern_id", "cohort_id"]
         }
       },
       "policies": {},
@@ -1300,12 +1203,8 @@
           "name": "intern_skill_progress_intern_id_users_id_fk",
           "tableFrom": "intern_skill_progress",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1313,12 +1212,8 @@
           "name": "intern_skill_progress_skill_id_skills_id_fk",
           "tableFrom": "intern_skill_progress",
           "tableTo": "skills",
-          "columnsFrom": [
-            "skill_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["skill_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1326,12 +1221,8 @@
           "name": "intern_skill_progress_overridden_by_users_id_fk",
           "tableFrom": "intern_skill_progress",
           "tableTo": "users",
-          "columnsFrom": [
-            "overridden_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["overridden_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1341,10 +1232,7 @@
         "intern_skill_progress_internId_skillId_unique": {
           "name": "intern_skill_progress_internId_skillId_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "intern_id",
-            "skill_id"
-          ]
+          "columns": ["intern_id", "skill_id"]
         }
       },
       "policies": {},
@@ -1416,12 +1304,8 @@
           "name": "department_provider_keys_department_id_departments_id_fk",
           "tableFrom": "department_provider_keys",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1431,10 +1315,7 @@
         "department_provider_keys_departmentId_provider_unique": {
           "name": "department_provider_keys_departmentId_provider_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "department_id",
-            "provider"
-          ]
+          "columns": ["department_id", "provider"]
         }
       },
       "policies": {},
@@ -1530,12 +1411,8 @@
           "name": "departments_tl_id_users_id_fk",
           "tableFrom": "departments",
           "tableTo": "users",
-          "columnsFrom": [
-            "tl_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["tl_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1661,12 +1538,8 @@
           "name": "document_chunks_document_id_documents_id_fk",
           "tableFrom": "document_chunks",
           "tableTo": "documents",
-          "columnsFrom": [
-            "document_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["document_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1674,12 +1547,8 @@
           "name": "document_chunks_department_id_departments_id_fk",
           "tableFrom": "document_chunks",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1829,12 +1698,8 @@
           "name": "documents_department_id_departments_id_fk",
           "tableFrom": "documents",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1889,12 +1754,8 @@
           "name": "intake_form_schemas_department_id_departments_id_fk",
           "tableFrom": "intake_form_schemas",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1904,9 +1765,7 @@
         "intake_form_schemas_departmentId_unique": {
           "name": "intake_form_schemas_departmentId_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "department_id"
-          ]
+          "columns": ["department_id"]
         }
       },
       "policies": {},
@@ -1982,12 +1841,8 @@
           "name": "intern_profiles_user_id_users_id_fk",
           "tableFrom": "intern_profiles",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1995,12 +1850,8 @@
           "name": "intern_profiles_department_id_departments_id_fk",
           "tableFrom": "intern_profiles",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2008,12 +1859,8 @@
           "name": "intern_profiles_cohort_id_cohorts_id_fk",
           "tableFrom": "intern_profiles",
           "tableTo": "cohorts",
-          "columnsFrom": [
-            "cohort_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cohort_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2021,12 +1868,8 @@
           "name": "intern_profiles_schema_id_intake_form_schemas_id_fk",
           "tableFrom": "intern_profiles",
           "tableTo": "intake_form_schemas",
-          "columnsFrom": [
-            "schema_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["schema_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2036,10 +1879,7 @@
         "intern_profiles_userId_cohortId_unique": {
           "name": "intern_profiles_userId_cohortId_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "user_id",
-            "cohort_id"
-          ]
+          "columns": ["user_id", "cohort_id"]
         }
       },
       "policies": {},
@@ -2172,12 +2012,8 @@
           "name": "lessons_skill_id_skills_id_fk",
           "tableFrom": "lessons",
           "tableTo": "skills",
-          "columnsFrom": [
-            "skill_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["skill_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2185,12 +2021,8 @@
           "name": "lessons_intern_id_users_id_fk",
           "tableFrom": "lessons",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2198,12 +2030,8 @@
           "name": "lessons_department_id_departments_id_fk",
           "tableFrom": "lessons",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -2338,12 +2166,8 @@
           "name": "quiz_attempts_intern_id_users_id_fk",
           "tableFrom": "quiz_attempts",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2351,12 +2175,8 @@
           "name": "quiz_attempts_skill_id_skills_id_fk",
           "tableFrom": "quiz_attempts",
           "tableTo": "skills",
-          "columnsFrom": [
-            "skill_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["skill_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2364,12 +2184,8 @@
           "name": "quiz_attempts_quiz_id_quizzes_id_fk",
           "tableFrom": "quiz_attempts",
           "tableTo": "quizzes",
-          "columnsFrom": [
-            "quiz_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["quiz_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -2484,12 +2300,8 @@
           "name": "quizzes_skill_id_skills_id_fk",
           "tableFrom": "quizzes",
           "tableTo": "skills",
-          "columnsFrom": [
-            "skill_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["skill_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2497,12 +2309,8 @@
           "name": "quizzes_intern_id_users_id_fk",
           "tableFrom": "quizzes",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2510,12 +2318,8 @@
           "name": "quizzes_department_id_departments_id_fk",
           "tableFrom": "quizzes",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -2676,12 +2480,8 @@
           "name": "task_submissions_intern_id_users_id_fk",
           "tableFrom": "task_submissions",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2689,12 +2489,8 @@
           "name": "task_submissions_skill_id_skills_id_fk",
           "tableFrom": "task_submissions",
           "tableTo": "skills",
-          "columnsFrom": [
-            "skill_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["skill_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2702,12 +2498,8 @@
           "name": "task_submissions_reviewed_by_users_id_fk",
           "tableFrom": "task_submissions",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2791,12 +2583,8 @@
           "name": "personal_notes_intern_id_users_id_fk",
           "tableFrom": "personal_notes",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2804,12 +2592,8 @@
           "name": "personal_notes_skill_id_skills_id_fk",
           "tableFrom": "personal_notes",
           "tableTo": "skills",
-          "columnsFrom": [
-            "skill_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["skill_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -2926,12 +2710,8 @@
           "name": "skill_flags_intern_id_users_id_fk",
           "tableFrom": "skill_flags",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2939,12 +2719,8 @@
           "name": "skill_flags_skill_id_skills_id_fk",
           "tableFrom": "skill_flags",
           "tableTo": "skills",
-          "columnsFrom": [
-            "skill_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["skill_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3011,12 +2787,8 @@
           "name": "tl_intern_notes_tl_id_users_id_fk",
           "tableFrom": "tl_intern_notes",
           "tableTo": "users",
-          "columnsFrom": [
-            "tl_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["tl_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3024,12 +2796,8 @@
           "name": "tl_intern_notes_intern_id_users_id_fk",
           "tableFrom": "tl_intern_notes",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3037,12 +2805,8 @@
           "name": "tl_intern_notes_department_id_departments_id_fk",
           "tableFrom": "tl_intern_notes",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3052,10 +2816,7 @@
         "tl_intern_notes_tlId_internId_unique": {
           "name": "tl_intern_notes_tlId_internId_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "tl_id",
-            "intern_id"
-          ]
+          "columns": ["tl_id", "intern_id"]
         }
       },
       "policies": {},
@@ -3158,12 +2919,8 @@
           "name": "tutor_messages_intern_id_users_id_fk",
           "tableFrom": "tutor_messages",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3171,12 +2928,8 @@
           "name": "tutor_messages_department_id_departments_id_fk",
           "tableFrom": "tutor_messages",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3184,12 +2937,8 @@
           "name": "tutor_messages_skill_id_skills_id_fk",
           "tableFrom": "tutor_messages",
           "tableTo": "skills",
-          "columnsFrom": [
-            "skill_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["skill_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -3263,12 +3012,8 @@
           "name": "daily_check_ins_intern_id_users_id_fk",
           "tableFrom": "daily_check_ins",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3278,10 +3023,7 @@
         "daily_check_ins_internId_date_unique": {
           "name": "daily_check_ins_internId_date_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "intern_id",
-            "date"
-          ]
+          "columns": ["intern_id", "date"]
         }
       },
       "policies": {},
@@ -3381,12 +3123,8 @@
           "name": "intern_scores_intern_id_users_id_fk",
           "tableFrom": "intern_scores",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3394,12 +3132,8 @@
           "name": "intern_scores_department_id_departments_id_fk",
           "tableFrom": "intern_scores",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3407,12 +3141,8 @@
           "name": "intern_scores_cohort_id_cohorts_id_fk",
           "tableFrom": "intern_scores",
           "tableTo": "cohorts",
-          "columnsFrom": [
-            "cohort_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cohort_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3422,9 +3152,7 @@
         "intern_scores_internId_unique": {
           "name": "intern_scores_internId_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "intern_id"
-          ]
+          "columns": ["intern_id"]
         }
       },
       "policies": {},
@@ -3513,12 +3241,8 @@
           "name": "week_summaries_intern_id_users_id_fk",
           "tableFrom": "week_summaries",
           "tableTo": "users",
-          "columnsFrom": [
-            "intern_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["intern_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3528,10 +3252,7 @@
         "week_summaries_internId_weekNumber_unique": {
           "name": "week_summaries_internId_weekNumber_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "intern_id",
-            "week_number"
-          ]
+          "columns": ["intern_id", "week_number"]
         }
       },
       "policies": {},
@@ -3610,12 +3331,8 @@
           "name": "skill_categories_department_id_departments_id_fk",
           "tableFrom": "skill_categories",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3729,12 +3446,8 @@
           "name": "skill_chunks_skill_id_skills_id_fk",
           "tableFrom": "skill_chunks",
           "tableTo": "skills",
-          "columnsFrom": [
-            "skill_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["skill_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3742,12 +3455,8 @@
           "name": "skill_chunks_department_id_departments_id_fk",
           "tableFrom": "skill_chunks",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3884,12 +3593,8 @@
           "name": "skills_category_id_skill_categories_id_fk",
           "tableFrom": "skills",
           "tableTo": "skill_categories",
-          "columnsFrom": [
-            "category_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["category_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -3897,12 +3602,8 @@
           "name": "skills_department_id_departments_id_fk",
           "tableFrom": "skills",
           "tableTo": "departments",
-          "columnsFrom": [
-            "department_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["department_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -3979,9 +3680,7 @@
         "users_email_unique": {
           "name": "users_email_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
+          "columns": ["email"]
         }
       },
       "policies": {},
@@ -4045,30 +3744,17 @@
     "public.cohort_status": {
       "name": "cohort_status",
       "schema": "public",
-      "values": [
-        "active",
-        "archived"
-      ]
+      "values": ["active", "archived"]
     },
     "public.job_status": {
       "name": "job_status",
       "schema": "public",
-      "values": [
-        "pending",
-        "processing",
-        "complete",
-        "failed"
-      ]
+      "values": ["pending", "processing", "complete", "failed"]
     },
     "public.lesson_status": {
       "name": "lesson_status",
       "schema": "public",
-      "values": [
-        "not_generated",
-        "generating",
-        "ready",
-        "failed"
-      ]
+      "values": ["not_generated", "generating", "ready", "failed"]
     },
     "public.skill_progress_status": {
       "name": "skill_progress_status",
@@ -4088,23 +3774,12 @@
     "public.department_type": {
       "name": "department_type",
       "schema": "public",
-      "values": [
-        "engineering",
-        "design",
-        "marketing",
-        "sales",
-        "hr",
-        "finance",
-        "product",
-        "other"
-      ]
+      "values": ["engineering", "design", "marketing", "sales", "hr", "finance", "product", "other"]
     },
     "public.embedding_model": {
       "name": "embedding_model",
       "schema": "public",
-      "values": [
-        "gemini-embedding-001"
-      ]
+      "values": ["gemini-embedding-001"]
     },
     "public.generation_model": {
       "name": "generation_model",
@@ -4126,59 +3801,32 @@
     "public.key_status": {
       "name": "key_status",
       "schema": "public",
-      "values": [
-        "pending",
-        "active",
-        "invalid",
-        "quota_exceeded"
-      ]
+      "values": ["pending", "active", "invalid", "quota_exceeded"]
     },
     "public.provider": {
       "name": "provider",
       "schema": "public",
-      "values": [
-        "google"
-      ]
+      "values": ["google"]
     },
     "public.document_status": {
       "name": "document_status",
       "schema": "public",
-      "values": [
-        "pending",
-        "processing",
-        "ready",
-        "failed"
-      ]
+      "values": ["pending", "processing", "ready", "failed"]
     },
     "public.completion_type": {
       "name": "completion_type",
       "schema": "public",
-      "values": [
-        "quiz",
-        "code",
-        "written",
-        "demo",
-        "self_mark"
-      ]
+      "values": ["quiz", "code", "written", "demo", "self_mark"]
     },
     "public.skill_embed_status": {
       "name": "skill_embed_status",
       "schema": "public",
-      "values": [
-        "pending",
-        "processing",
-        "ready",
-        "failed"
-      ]
+      "values": ["pending", "processing", "ready", "failed"]
     },
     "public.role": {
       "name": "role",
       "schema": "public",
-      "values": [
-        "admin",
-        "team_lead",
-        "intern"
-      ]
+      "values": ["admin", "team_lead", "intern"]
     }
   },
   "schemas": {},
