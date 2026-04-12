@@ -2,6 +2,7 @@ import type { DocumentStatus } from '@/features/documents/functions/get-document
 import { getDocumentsStatusFn } from '@/features/documents/functions/get-documents-status'
 import { retryDocumentFn } from '@/features/documents/functions/retry-document'
 import { uploadDocumentFn } from '@/features/documents/functions/upload-document'
+import { getActiveCohortFn } from '@/features/cohort/functions/get-active-cohort'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
 import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept-provider-keys-status'
@@ -280,6 +281,40 @@ function DepartmentInfo() {
               <span key={`${key}-value`}>{String(value)}</span>
             </>
           ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ActiveCohortSection() {
+  const getActiveCohort = useServerFn(getActiveCohortFn)
+  const [data, setData] = useState<{ id: string; name: string } | null | undefined>(undefined)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    setLoading(true)
+    getActiveCohort()
+      .then((res) => setData(res.data))
+      .catch((err) => setError(String(err)))
+      .finally(() => setLoading(false))
+  }, [])
+
+  return (
+    <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, marginTop: 24 }}>
+      <h2>Active Cohort</h2>
+      {loading && <div>Loading...</div>}
+      {error && <div style={{ color: 'red' }}>{error}</div>}
+      {!loading && !error && data === null && (
+        <div style={{ color: '#888', fontSize: 14 }}>No active cohort found.</div>
+      )}
+      {data && (
+        <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '4px 12px' }}>
+          <span style={{ fontWeight: 600 }}>ID</span>
+          <span>{data.id}</span>
+          <span style={{ fontWeight: 600 }}>Name</span>
+          <span>{data.name}</span>
         </div>
       )}
     </div>
@@ -594,6 +629,8 @@ function App() {
       {session && <SaveProviderKeyForm />}
 
       {session && <DepartmentInfo />}
+
+      {session && <ActiveCohortSection />}
 
       {session && <ProviderKeysStatus />}
 
