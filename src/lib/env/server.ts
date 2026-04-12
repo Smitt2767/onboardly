@@ -13,6 +13,8 @@ export const env = createEnv({
       .regex(/^[0-9a-f]{64}$/, 'Must be a 64-char hex string (32 bytes)'),
     INNGEST_EVENT_KEY: z.string().optional(),
     INNGEST_SIGNING_KEY: z.string().optional(),
+    NETLIFY_SITE_ID: z.string().optional(),
+    NETLIFY_TOKEN: z.string().optional(),
   },
   runtimeEnv: process.env,
   emptyStringAsUndefined: true,
