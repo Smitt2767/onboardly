@@ -5,7 +5,7 @@ import { CacheTags } from '@/cache/tags'
 import { db } from '@/db/index.server'
 import { departmentProviderKeys } from '@/db/schema/departments'
 import { getDepartmentById } from '@/features/setup/dal/departments.server'
-import type { Provider } from '@/lib/constants/enums'
+import type { KeyStatus, Provider } from '@/lib/constants/enums'
 import { MODEL_PROVIDER_MAP } from '@/lib/constants/enums'
 import { decrypt } from '@/lib/utils/crypto'
 import { maskKey } from '@/lib/utils/mask-key'
@@ -41,6 +41,27 @@ export async function upsertProviderKey(departmentId: string, data: UpsertProvid
   return row
 }
 
+export async function updateProviderKeyStatus(
+  departmentId: string,
+  provider: Provider,
+  keyStatus: KeyStatus,
+) {
+  const [row] = await db
+    .update(departmentProviderKeys)
+    .set({ keyStatus, keyLastVerifiedAt: new Date() })
+    .where(
+      and(
+        eq(departmentProviderKeys.departmentId, departmentId),
+        eq(departmentProviderKeys.provider, provider),
+      ),
+    )
+    .returning()
+
+  await Cache.invalidateByTag(CacheTags.department.providerKeysStatus(departmentId))
+
+  return row
+}
+
 export async function getProviderKeysByDepartment(departmentId: string) {
   return db.query.departmentProviderKeys.findMany({
     where: eq(departmentProviderKeys.departmentId, departmentId),
@@ -58,8 +79,8 @@ export async function deleteProviderKeysByDepartment(departmentId: string) {
 
 export const getProviderKeysStatus = cacheable(
   {
-    key: (departmentId: string) => CacheKeys.department.providerKeysStatus(departmentId),
-    tags: [(departmentId: string) => CacheTags.department.byId(departmentId)],
+    key: CacheKeys.department.providerKeysStatus,
+    tags: [CacheTags.department.byId, CacheTags.department.providerKeysStatus],
     ttl: 'fiveMinutes',
   },
   async (departmentId: string) => {

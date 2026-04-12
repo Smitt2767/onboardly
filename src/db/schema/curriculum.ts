@@ -1,6 +1,7 @@
 import { JOB_STATUSES, LESSON_STATUSES, SKILL_PROGRESS_STATUSES } from '@/lib/constants/enums'
 import {
   boolean,
+  index,
   integer,
   jsonb,
   pgEnum,
@@ -86,5 +87,8 @@ export const internSkillProgress = pgTable(
     timeSpentMinutes: integer().notNull().default(0),
     ...timestamps,
   },
-  (t) => [unique().on(t.internId, t.skillId)],
+  (t) => [
+    unique().on(t.internId, t.skillId),
+    index('intern_skill_progress_skill_id_idx').on(t.skillId),
+  ],
 )

@@ -1,11 +1,14 @@
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
+import { getDepartmentFn } from '@/features/setup/functions/get-department'
+import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept-provider-keys-status'
 import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
+import { testProviderKeyFn } from '@/features/setup/functions/test-provider-key'
 import { signIn, signOut, signUp, useSession } from '@/lib/auth/auth-client'
-import { DEPARTMENT_TYPES, EMBEDDING_MODELS, GENERATION_MODELS } from '@/lib/constants/enums'
+import { DEPARTMENT_TYPES, EMBEDDING_MODELS, GENERATION_MODELS, PROVIDERS } from '@/lib/constants/enums'
 import type { DepartmentType, EmbeddingModel, GenerationModel } from '@/lib/constants/enums'
 import { createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export const Route = createFileRoute('/')({ component: App })
 
@@ -172,8 +175,10 @@ function CreateDepartmentForm() {
             marginTop: 12,
             fontSize: 12,
             overflow: 'auto',
-            background: '#f5f5f5',
+            background: 'var(--color-muted, #f1f5f9)',
+            color: 'var(--color-muted-foreground, #64748b)',
             padding: 8,
+            borderRadius: 4,
           }}
         >
           {result}
@@ -224,8 +229,134 @@ function SaveProviderKeyForm() {
             marginTop: 12,
             fontSize: 12,
             overflow: 'auto',
-            background: '#f5f5f5',
+            background: 'var(--color-muted, #f1f5f9)',
+            color: 'var(--color-muted-foreground, #64748b)',
             padding: 8,
+            borderRadius: 4,
+          }}
+        >
+          {result}
+        </pre>
+      )}
+    </div>
+  )
+}
+
+function DepartmentInfo() {
+  const getDepartment = useServerFn(getDepartmentFn)
+  const [data, setData] = useState<Record<string, unknown> | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    setLoading(true)
+    getDepartment()
+      .then((res) => setData(res.data as Record<string, unknown>))
+      .catch((err) => setError(String(err)))
+      .finally(() => setLoading(false))
+  }, [])
+
+  return (
+    <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, marginTop: 24 }}>
+      <h2>Department Info</h2>
+      {loading && <div>Loading...</div>}
+      {error && <div style={{ color: 'red' }}>{error}</div>}
+      {data && (
+        <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: '4px 12px' }}>
+          {Object.entries(data).map(([key, value]) => (
+            <>
+              <span key={`${key}-label`} style={{ fontWeight: 600 }}>{key}</span>
+              <span key={`${key}-value`}>{String(value)}</span>
+            </>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ProviderKeysStatus() {
+  const getStatus = useServerFn(getDeptProviderKeysStatusFn)
+  const [data, setData] = useState<Record<string, unknown> | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    setLoading(true)
+    getStatus()
+      .then((res) => setData(res.data as Record<string, unknown>))
+      .catch((err) => setError(String(err)))
+      .finally(() => setLoading(false))
+  }, [])
+
+  return (
+    <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, marginTop: 24 }}>
+      <h2>Provider Keys Status</h2>
+      {loading && <div>Loading...</div>}
+      {error && <div style={{ color: 'red' }}>{error}</div>}
+      {data && (
+        <pre
+          style={{
+            margin: 0,
+            fontSize: 12,
+            overflow: 'auto',
+            background: 'var(--color-muted, #f1f5f9)',
+            color: 'var(--color-muted-foreground, #64748b)',
+            padding: 8,
+            borderRadius: 4,
+          }}
+        >
+          {JSON.stringify(data, null, 2)}
+        </pre>
+      )}
+    </div>
+  )
+}
+
+function TestProviderKeyForm() {
+  const [provider, setProvider] = useState<(typeof PROVIDERS)[number]>(PROVIDERS[0])
+  const [result, setResult] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+
+  const testProviderKey = useServerFn(testProviderKeyFn)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setResult(null)
+    try {
+      const res = await testProviderKey({ data: { provider } })
+      setResult(JSON.stringify(res, null, 2))
+    } catch (err) {
+      setResult(String(err))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, marginTop: 24 }}>
+      <h2>Test Provider Key</h2>
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <select value={provider} onChange={(e) => setProvider(e.target.value as (typeof PROVIDERS)[number])}>
+          {PROVIDERS.map((p) => (
+            <option key={p} value={p}>{p}</option>
+          ))}
+        </select>
+        <button type="submit" disabled={loading}>
+          {loading ? 'Testing...' : 'Test Key'}
+        </button>
+      </form>
+      {result && (
+        <pre
+          style={{
+            marginTop: 12,
+            fontSize: 12,
+            overflow: 'auto',
+            background: 'var(--color-muted, #f1f5f9)',
+            color: 'var(--color-muted-foreground, #64748b)',
+            padding: 8,
+            borderRadius: 4,
           }}
         >
           {result}
@@ -252,6 +383,12 @@ function App() {
       {session && <CreateDepartmentForm />}
 
       {session && <SaveProviderKeyForm />}
+
+      {session && <DepartmentInfo />}
+
+      {session && <ProviderKeysStatus />}
+
+      {session && <TestProviderKeyForm />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>

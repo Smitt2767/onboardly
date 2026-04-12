@@ -1,26 +1,30 @@
-import { date, integer, pgTable, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core'
+import { date, index, integer, pgTable, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 import { cohorts } from './cohorts'
 import { departments } from './departments'
 import { users } from './users'
 
-export const internScores = pgTable('intern_scores', {
-  id,
-  internId: uuid()
-    .notNull()
-    .unique()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  departmentId: uuid()
-    .notNull()
-    .references(() => departments.id, { onDelete: 'cascade' }),
-  cohortId: uuid()
-    .notNull()
-    .references(() => cohorts.id, { onDelete: 'cascade' }),
-  totalPoints: integer().notNull().default(0),
-  quizPoints: integer().notNull().default(0),
-  taskPoints: integer().notNull().default(0),
-  ...timestamps,
-})
+export const internScores = pgTable(
+  'intern_scores',
+  {
+    id,
+    internId: uuid()
+      .notNull()
+      .unique()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    departmentId: uuid()
+      .notNull()
+      .references(() => departments.id, { onDelete: 'cascade' }),
+    cohortId: uuid()
+      .notNull()
+      .references(() => cohorts.id, { onDelete: 'cascade' }),
+    totalPoints: integer().notNull().default(0),
+    quizPoints: integer().notNull().default(0),
+    taskPoints: integer().notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [index('intern_scores_department_cohort_idx').on(t.departmentId, t.cohortId)],
+)
 
 export const weekSummaries = pgTable(
   'week_summaries',
