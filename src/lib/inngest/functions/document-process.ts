@@ -11,7 +11,7 @@ import { MODEL_PROVIDER_MAP } from '@/lib/constants/enums'
 import { decrypt } from '@/lib/utils/crypto'
 import { NonRetriableError } from 'inngest'
 import { randomUUID } from 'node:crypto'
-import { inngest } from '../client'
+import { inngest } from '../client.server'
 
 function approxTokens(text: string) {
   return Math.ceil(text.length / 4)

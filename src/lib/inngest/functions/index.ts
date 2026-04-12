@@ -1,4 +1,4 @@
 import { documentProcess, documentProcessFailure } from './document-process'
-import { skillEmbed } from './skill-embed'
+import { skillEmbed, skillEmbedFailure } from './skill-embed'
 
-export const functions = [documentProcess, documentProcessFailure, skillEmbed]
+export const functions = [documentProcess, documentProcessFailure, skillEmbed, skillEmbedFailure]

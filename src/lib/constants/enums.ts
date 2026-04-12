@@ -82,3 +82,6 @@ export type SkillProgressStatus = (typeof SKILL_PROGRESS_STATUSES)[number]
 
 export const LESSON_STATUSES = ['not_generated', 'generating', 'ready', 'failed'] as const
 export type LessonStatus = (typeof LESSON_STATUSES)[number]
+
+export const SKILL_EMBED_STATUSES = ['pending', 'processing', 'ready', 'failed'] as const
+export type SkillEmbedStatus = (typeof SKILL_EMBED_STATUSES)[number]

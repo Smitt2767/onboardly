@@ -51,6 +51,16 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(30, '1m'),
     prefix: 'rl:getSkillTree',
   }),
+  getSkillTreeStatus: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getSkillTreeStatus',
+  }),
+  retrySkillEmbed: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:retrySkillEmbed',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

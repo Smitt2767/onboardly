@@ -3,6 +3,7 @@ import { CacheKeys } from '@/cache/keys'
 import { CacheTags } from '@/cache/tags'
 import { db, type DbOrTx } from '@/db/index.server'
 import { skillCategories, skillChunks, skills } from '@/db/schema/skills'
+import type { SkillEmbedStatus } from '@/lib/constants/enums'
 import { eq } from 'drizzle-orm'
 
 export const getSkillTree = cacheable(
@@ -75,6 +76,30 @@ export async function getSkillById(skillId: string) {
   return db.query.skills.findFirst({
     where: eq(skills.id, skillId),
   })
+}
+
+export async function getSkillsWithEmbedStatus(departmentId: string) {
+  return db.query.skills.findMany({
+    where: eq(skills.departmentId, departmentId),
+    columns: {
+      id: true,
+      name: true,
+      embedStatus: true,
+      embedStep: true,
+      createdAt: true,
+    },
+    orderBy: (t, { asc }) => asc(t.createdAt),
+  })
+}
+
+export async function updateSkillEmbedStatus(
+  skillId: string,
+  data: { embedStatus: SkillEmbedStatus; embedStep?: string },
+) {
+  await db
+    .update(skills)
+    .set({ embedStatus: data.embedStatus, embedStep: data.embedStep ?? null })
+    .where(eq(skills.id, skillId))
 }
 
 export async function deleteSkillChunksBySkillId(dbOrTx: DbOrTx, skillId: string) {

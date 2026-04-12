@@ -1,4 +1,4 @@
-import { inngest } from '@/lib/inngest/client'
+import { inngest } from '@/lib/inngest/client.server'
 import { functions } from '@/lib/inngest/functions'
 import { createFileRoute } from '@tanstack/react-router'
 import { serve } from 'inngest/edge'

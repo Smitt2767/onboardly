@@ -1,4 +1,4 @@
-import { COMPLETION_TYPES } from '@/lib/constants/enums'
+import { COMPLETION_TYPES, SKILL_EMBED_STATUSES } from '@/lib/constants/enums'
 import {
   index,
   integer,
@@ -14,6 +14,7 @@ import { id, timestamps } from '../helpers'
 import { departments } from './departments'
 
 export const completionTypeEnum = pgEnum('completion_type', COMPLETION_TYPES)
+export const skillEmbedStatusEnum = pgEnum('skill_embed_status', SKILL_EMBED_STATUSES)
 
 export const skillCategories = pgTable(
   'skill_categories',
@@ -46,6 +47,8 @@ export const skills = pgTable(
     completionType: completionTypeEnum().notNull(),
     tlNote: text(),
     position: integer().notNull(),
+    embedStatus: skillEmbedStatusEnum().notNull().default('pending'),
+    embedStep: text(),
     ...timestamps,
   },
   (t) => [

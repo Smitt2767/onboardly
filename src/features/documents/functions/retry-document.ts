@@ -1,5 +1,9 @@
-import { deleteDocumentChunks, getDocumentById, updateDocumentProgress } from '@/features/documents/dal/documents.dal'
-import { inngest } from '@/lib/inngest/client'
+import {
+  deleteDocumentChunks,
+  getDocumentById,
+  updateDocumentProgress,
+} from '@/features/documents/dal/documents.dal'
+import { inngest } from '@/lib/inngest/client.server'
 import { AppError } from '@/lib/utils/error'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
@@ -22,7 +26,8 @@ export const retryDocumentFn = createServerFn({ method: 'POST' })
     const document = await getDocumentById(documentId)
     if (!document) throw AppError.notFound('Document not found')
     if (document.departmentId !== departmentId) throw AppError.forbidden('Access denied')
-    if (document.status !== 'failed') throw AppError.badRequest('Only failed documents can be retried')
+    if (document.status !== 'failed')
+      throw AppError.badRequest('Only failed documents can be retried')
 
     await deleteDocumentChunks(documentId)
 

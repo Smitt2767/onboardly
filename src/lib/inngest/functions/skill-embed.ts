@@ -5,13 +5,36 @@ import {
   deleteSkillChunksBySkillId,
   getSkillById,
   insertSkillChunk,
+  updateSkillEmbedStatus,
 } from '@/features/skills/dal/skills.server'
 import { createAIProvider } from '@/lib/ai/factory'
 import { MODEL_PROVIDER_MAP } from '@/lib/constants/enums'
 import { decrypt } from '@/lib/utils/crypto'
 import { NonRetriableError } from 'inngest'
 import { randomUUID } from 'node:crypto'
-import { inngest } from '../client'
+import { inngest } from '../client.server'
+
+export const skillEmbedFailure = inngest.createFunction(
+  {
+    id: 'skill-embed-failure',
+    triggers: [{ event: 'inngest/function.failed' }],
+  },
+  async ({ event, step }) => {
+    const fnId = event.data.function_id as string
+    if (!fnId?.includes('skill-embed')) return
+
+    const originalEvent = event.data.event as { data: { skillId: string } }
+    const { skillId } = originalEvent.data
+    if (!skillId) return
+
+    await step.run('mark-failed', async () => {
+      await updateSkillEmbedStatus(skillId, {
+        embedStatus: 'failed',
+        embedStep: `Failed: ${(event.data.error as { message?: string })?.message ?? 'Unknown error'}`,
+      })
+    })
+  },
+)
 
 export const skillEmbed = inngest.createFunction(
   { id: 'skill-embed', retries: 3, triggers: [{ event: 'skill/embed' }] },
@@ -20,6 +43,10 @@ export const skillEmbed = inngest.createFunction(
 
     // Step 1: Fetch skill
     const skill = await step.run('fetch-skill', async () => {
+      await updateSkillEmbedStatus(skillId, {
+        embedStatus: 'processing',
+        embedStep: 'Fetching skill',
+      })
       const found = await getSkillById(skillId)
       if (!found) throw new NonRetriableError(`Skill ${skillId} not found`)
       return found
@@ -27,6 +54,11 @@ export const skillEmbed = inngest.createFunction(
 
     // Step 2: Embed skill text
     const embeddingResult = await step.run('embed-skill', async () => {
+      await updateSkillEmbedStatus(skillId, {
+        embedStatus: 'processing',
+        embedStep: 'Generating embedding',
+      })
+
       const text = [skill.name, skill.description, skill.tlNote].filter(Boolean).join('\n\n')
 
       const dept = await getDepartmentById(departmentId)
@@ -51,6 +83,10 @@ export const skillEmbed = inngest.createFunction(
 
     // Step 3: Store chunk
     await step.run('store-chunk', async () => {
+      await updateSkillEmbedStatus(skillId, {
+        embedStatus: 'processing',
+        embedStep: 'Indexing skill',
+      })
       await deleteSkillChunksBySkillId(db, skillId)
       await insertSkillChunk(db, {
         id: randomUUID(),
@@ -58,6 +94,14 @@ export const skillEmbed = inngest.createFunction(
         departmentId,
         text: embeddingResult.text,
         embedding: embeddingResult.embedding,
+      })
+    })
+
+    // Step 4: Mark ready
+    await step.run('mark-ready', async () => {
+      await updateSkillEmbedStatus(skillId, {
+        embedStatus: 'ready',
+        embedStep: 'Complete',
       })
     })
   },

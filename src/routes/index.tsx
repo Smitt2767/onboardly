@@ -8,7 +8,9 @@ import { getDepartmentFn } from '@/features/setup/functions/get-department'
 import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept-provider-keys-status'
 import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
 import { testProviderKeyFn } from '@/features/setup/functions/test-provider-key'
-import { getSkillTreeFn } from '@/features/skills/functions/get-skill-tree'
+import type { SkillEmbedStatus } from '@/features/skills/functions/get-skill-tree-status'
+import { getSkillTreeStatusFn } from '@/features/skills/functions/get-skill-tree-status'
+import { retrySkillEmbedFn } from '@/features/skills/functions/retry-skill-embed'
 import { saveSkillTreeFn } from '@/features/skills/functions/save-skill-tree'
 import { signIn, signOut, signUp, useSession } from '@/lib/auth/auth-client'
 import type { DepartmentType, EmbeddingModel, GenerationModel } from '@/lib/constants/enums'
@@ -691,23 +693,130 @@ function SkillTreeSave() {
 }
 
 function SkillTreeView() {
-  const [tree, setTree] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
-  const getTree = useServerFn(getSkillTreeFn)
+  const [skills, setSkills] = useState<SkillEmbedStatus[]>([])
+  const [retryingId, setRetryingId] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  const getStatus = useServerFn(getSkillTreeStatusFn)
+  const retryEmbed = useServerFn(retrySkillEmbedFn)
+
+  const fetchStatus = useCallback(async () => {
+    try {
+      const res = await getStatus()
+      setSkills(res.data)
+    } catch (err) {
+      console.error('Poll error:', err)
+    }
+  }, [getStatus])
 
   useEffect(() => {
-    setLoading(true)
-    getTree({ data: undefined })
-      .then((res) => setTree(JSON.stringify(res, null, 2)))
-      .catch((e) => setTree(String(e)))
-      .finally(() => setLoading(false))
-  }, [])
+    fetchStatus()
+    pollRef.current = setInterval(fetchStatus, 3000)
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current)
+    }
+  }, [fetchStatus])
+
+  const handleRetry = async (skillId: string) => {
+    setRetryingId(skillId)
+    setError(null)
+    try {
+      await retryEmbed({ data: { skillId } })
+      await fetchStatus()
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setRetryingId(null)
+    }
+  }
 
   return (
     <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
-      <h2>Skill Tree — View</h2>
-      {loading && <p>Loading...</p>}
-      {tree && <pre style={{ fontSize: 12, overflow: 'auto' }}>{tree}</pre>}
+      <h2>Skill Tree — Embed Status</h2>
+
+      {error && <div style={{ color: 'red', marginBottom: 12 }}>{error}</div>}
+
+      {skills.length === 0 ? (
+        <div style={{ color: '#888', fontSize: 14 }}>No skills found.</div>
+      ) : (
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+          <thead>
+            <tr style={{ background: 'var(--color-muted, #f1f5f9)' }}>
+              {['Skill', 'Status', 'Step', ''].map((h) => (
+                <th
+                  key={h}
+                  style={{
+                    textAlign: 'left',
+                    padding: '6px 8px',
+                    borderBottom: '1px solid var(--color-border, #ddd)',
+                    color: 'var(--color-muted-foreground, #64748b)',
+                  }}
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {skills.map((skill) => (
+              <tr key={skill.id} style={{ borderBottom: '1px solid var(--color-border, #eee)' }}>
+                <td
+                  style={{
+                    padding: '6px 8px',
+                    maxWidth: 240,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {skill.name}
+                </td>
+                <td style={{ padding: '6px 8px' }}>
+                  <span
+                    style={{
+                      padding: '2px 8px',
+                      borderRadius: 12,
+                      fontSize: 11,
+                      fontWeight: 600,
+                      background:
+                        skill.embedStatus === 'ready'
+                          ? '#dcfce7'
+                          : skill.embedStatus === 'failed'
+                            ? '#fee2e2'
+                            : skill.embedStatus === 'processing'
+                              ? '#dbeafe'
+                              : '#fef9c3',
+                      color:
+                        skill.embedStatus === 'ready'
+                          ? '#166534'
+                          : skill.embedStatus === 'failed'
+                            ? '#991b1b'
+                            : skill.embedStatus === 'processing'
+                              ? '#1e40af'
+                              : '#854d0e',
+                    }}
+                  >
+                    {skill.embedStatus}
+                  </span>
+                </td>
+                <td style={{ padding: '6px 8px', color: '#555' }}>{skill.embedStep ?? '—'}</td>
+                <td style={{ padding: '6px 8px' }}>
+                  {skill.embedStatus === 'failed' && (
+                    <button
+                      onClick={() => handleRetry(skill.id)}
+                      disabled={retryingId === skill.id}
+                      style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+                    >
+                      {retryingId === skill.id ? 'Retrying...' : 'Retry'}
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </div>
   )
 }
