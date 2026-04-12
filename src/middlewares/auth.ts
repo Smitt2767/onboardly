@@ -1,10 +1,10 @@
-import { getDepartmentById } from '@/features/setup/dal/departments.server'
-import { auth } from '@/lib/auth/auth.server'
+import { getDepartmentByIdFn, getSessionFn } from '@/lib/auth/auth-helpers.server'
+import type { auth } from '@/lib/auth/auth.server'
 import { AppError } from '@/lib/utils/error'
 import { createMiddleware } from '@tanstack/react-start'
 
 export const requireAuthMiddleware = createMiddleware().server(async ({ next, request }) => {
-  const session = await auth.api.getSession({ headers: request.headers })
+  const session = await getSessionFn(request.headers)
 
   if (!session) {
     throw AppError.unauthorized()
@@ -44,13 +44,13 @@ export function requireDepartmentMiddleware(opts?: { withData?: boolean }) {
       let department
 
       if (opts?.withData) {
-        const data = await getDepartmentById(departmentId)
+        const data = await getDepartmentByIdFn(departmentId)
 
-        if (!data.data) {
+        if (!data) {
           throw AppError.notFound('Department not found.')
         }
 
-        department = data.data
+        department = data
       }
 
       return next({ context: { departmentId, department } })
