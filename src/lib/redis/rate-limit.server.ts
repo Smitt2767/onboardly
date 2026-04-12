@@ -26,6 +26,16 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(5, '1m'),
     prefix: 'rl:testProviderKey',
   }),
+  uploadDocument: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, '1m'),
+    prefix: 'rl:uploadDocument',
+  }),
+  getDocumentsStatus: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getDocumentsStatus',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

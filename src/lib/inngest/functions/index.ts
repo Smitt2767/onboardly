@@ -1,5 +1,3 @@
-// Register all Inngest functions here
-// Example:
-// export { myFunction } from './my-function'
+import { documentProcess } from './document-process'
 
-export const functions: unknown[] = []
+export const functions = [documentProcess]

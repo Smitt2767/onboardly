@@ -11,9 +11,9 @@ const handler = serve({
 export const Route = createFileRoute('/api/inngest')({
   server: {
     handlers: {
-      GET: ({ request }: { request: Request }) => handler(request),
-      POST: ({ request }: { request: Request }) => handler(request),
-      PUT: ({ request }: { request: Request }) => handler(request),
+      GET: ({ request }) => handler(request),
+      POST: ({ request }) => handler(request),
+      PUT: ({ request }) => handler(request),
     },
   },
 })

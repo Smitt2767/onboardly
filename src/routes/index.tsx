@@ -1,3 +1,6 @@
+import type { DocumentStatus } from '@/features/documents/functions/get-documents-status'
+import { getDocumentsStatusFn } from '@/features/documents/functions/get-documents-status'
+import { uploadDocumentFn } from '@/features/documents/functions/upload-document'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
 import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept-provider-keys-status'
@@ -8,7 +11,7 @@ import { DEPARTMENT_TYPES, EMBEDDING_MODELS, GENERATION_MODELS, PROVIDERS } from
 import type { DepartmentType, EmbeddingModel, GenerationModel } from '@/lib/constants/enums'
 import { createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 export const Route = createFileRoute('/')({ component: App })
 
@@ -366,6 +369,162 @@ function TestProviderKeyForm() {
   )
 }
 
+function DocumentUploadSection() {
+  const uploadDocument = useServerFn(uploadDocumentFn)
+  const getDocumentsStatus = useServerFn(getDocumentsStatusFn)
+
+  const [documents, setDocuments] = useState<DocumentStatus[]>([])
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const fetchStatus = useCallback(async () => {
+    try {
+      const res = await getDocumentsStatus()
+      setDocuments(res.data)
+    } catch (err) {
+      console.error('Poll error:', err)
+    }
+  }, [getDocumentsStatus])
+
+  useEffect(() => {
+    fetchStatus()
+    pollRef.current = setInterval(fetchStatus, 3000)
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current)
+    }
+  }, [fetchStatus])
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? [])
+    if (files.length === 0) return
+
+    setUploading(true)
+    setError(null)
+
+    try {
+      await Promise.all(
+        files.map(async (file) => {
+          const arrayBuffer = await file.arrayBuffer()
+          const bytes = new Uint8Array(arrayBuffer)
+          let binary = ''
+          for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i])
+          const fileBase64 = btoa(binary)
+
+          const mimeType = file.name.endsWith('.md') ? 'text/markdown' : 'text/plain'
+          await uploadDocument({ data: { fileName: file.name, mimeType, fileBase64 } })
+        }),
+      )
+      await fetchStatus()
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setUploading(false)
+      if (fileInputRef.current) fileInputRef.current.value = ''
+    }
+  }
+
+  return (
+    <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, marginTop: 24 }}>
+      <h2>Document Upload</h2>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".md,.txt"
+          multiple
+          disabled={uploading}
+          onChange={handleFileChange}
+        />
+        {uploading && <span>Uploading...</span>}
+      </div>
+
+      {error && <div style={{ color: 'red', marginBottom: 12 }}>{error}</div>}
+
+      {documents.length === 0 ? (
+        <div style={{ color: '#888', fontSize: 14 }}>No documents uploaded yet.</div>
+      ) : (
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+          <thead>
+            <tr style={{ background: '#f1f5f9' }}>
+              {['Name', 'Status', 'Step', 'Progress', 'Chunks'].map((h) => (
+                <th key={h} style={{ textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid #ddd' }}>
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {documents.map((doc) => (
+              <tr key={doc.id} style={{ borderBottom: '1px solid #eee' }}>
+                <td style={{ padding: '6px 8px', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {doc.name}
+                </td>
+                <td style={{ padding: '6px 8px' }}>
+                  <span
+                    style={{
+                      padding: '2px 8px',
+                      borderRadius: 12,
+                      fontSize: 11,
+                      fontWeight: 600,
+                      background:
+                        doc.status === 'ready'
+                          ? '#dcfce7'
+                          : doc.status === 'failed'
+                            ? '#fee2e2'
+                            : '#fef9c3',
+                      color:
+                        doc.status === 'ready'
+                          ? '#166534'
+                          : doc.status === 'failed'
+                            ? '#991b1b'
+                            : '#854d0e',
+                    }}
+                  >
+                    {doc.status}
+                  </span>
+                </td>
+                <td style={{ padding: '6px 8px', color: '#555' }}>{doc.processStep ?? '—'}</td>
+                <td style={{ padding: '6px 8px' }}>
+                  {doc.processProgress != null ? (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <div
+                        style={{
+                          width: 80,
+                          height: 6,
+                          background: '#e5e7eb',
+                          borderRadius: 3,
+                          overflow: 'hidden',
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: `${doc.processProgress}%`,
+                            height: '100%',
+                            background: doc.status === 'ready' ? '#16a34a' : '#3b82f6',
+                            borderRadius: 3,
+                            transition: 'width 0.3s',
+                          }}
+                        />
+                      </div>
+                      <span style={{ fontSize: 11 }}>{doc.processProgress}%</span>
+                    </div>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+                <td style={{ padding: '6px 8px' }}>{doc.chunkCount ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  )
+}
+
 function App() {
   const { data: session } = useSession()
 
@@ -389,6 +548,8 @@ function App() {
       {session && <ProviderKeysStatus />}
 
       {session && <TestProviderKeyForm />}
+
+      {session && <DocumentUploadSection />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
