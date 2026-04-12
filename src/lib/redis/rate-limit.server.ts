@@ -36,6 +36,11 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(60, '1m'),
     prefix: 'rl:getDocumentsStatus',
   }),
+  getActiveCohort: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:getActiveCohort',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

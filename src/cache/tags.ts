@@ -7,4 +7,8 @@ export const CacheTags = {
     providerKeysStatus: (departmentId: string) =>
       generateCacheTag('department', departmentId, 'provider-keys-status'),
   },
+  cohort: {
+    all: () => generateCacheTag('cohort'),
+    byDepartmentId: (departmentId: string) => generateCacheTag('cohort', departmentId),
+  },
 } as const
