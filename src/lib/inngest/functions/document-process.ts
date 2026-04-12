@@ -50,7 +50,7 @@ export const documentProcessFailure = inngest.createFunction(
     id: 'document-process-failure',
     triggers: [{ event: 'inngest/function.failed' }],
   },
-  async ({ event, step }: { event: any; step: any }) => {
+  async ({ event, step }) => {
     const fnId = event.data.function_id as string
     if (!fnId?.includes('document-process')) return
 
@@ -69,17 +69,8 @@ export const documentProcessFailure = inngest.createFunction(
 
 export const documentProcess = inngest.createFunction(
   { id: 'document-process', retries: 3, triggers: [{ event: 'document/process' }] },
-  async ({
-    event,
-    step,
-  }: {
-    event: { data: { documentId: string; departmentId: string } }
-    step: any
-  }) => {
-    const { documentId, departmentId } = event.data as {
-      documentId: string
-      departmentId: string
-    }
+  async ({ event, step }) => {
+    const { documentId, departmentId } = event.data
 
     // Step 1: Extract text from blob
     const text = await step.run('extract-text', async () => {
@@ -106,7 +97,7 @@ export const documentProcess = inngest.createFunction(
         processProgress: 40,
       })
 
-      return chunkText(text as string)
+      return chunkText(text)
     })
 
     // Step 3: Generate embeddings (batches of 50)
@@ -131,12 +122,11 @@ export const documentProcess = inngest.createFunction(
       const aiProvider = createAIProvider(provider, apiKey)
       if (!aiProvider.embed) throw new Error(`Provider ${provider} does not support embeddings`)
 
-      const typedChunks = chunks as string[]
       const BATCH_SIZE = 50
       const result: Array<{ text: string; embedding: number[]; position: number }> = []
 
-      for (let i = 0; i < typedChunks.length; i += BATCH_SIZE) {
-        const batch = typedChunks.slice(i, i + BATCH_SIZE)
+      for (let i = 0; i < chunks.length; i += BATCH_SIZE) {
+        const batch = chunks.slice(i, i + BATCH_SIZE)
         const embeddings = await Promise.all(
           batch.map((chunk) => aiProvider.embed!(chunk, embeddingModel)),
         )
@@ -155,10 +145,8 @@ export const documentProcess = inngest.createFunction(
         processProgress: 90,
       })
 
-      const typed = embeddedChunks as Array<{ text: string; embedding: number[]; position: number }>
-
       await insertDocumentChunks(
-        typed.map((chunk) => ({
+        embeddedChunks.map((chunk) => ({
           id: randomUUID(),
           documentId,
           departmentId,
@@ -172,12 +160,11 @@ export const documentProcess = inngest.createFunction(
 
     // Step 5: Mark document ready
     await step.run('mark-ready', async () => {
-      const typed = embeddedChunks as Array<{ text: string; embedding: number[]; position: number }>
       await updateDocumentProgress(documentId, {
         status: 'ready',
         processStep: 'Complete',
         processProgress: 100,
-        chunkCount: typed.length,
+        chunkCount: embeddedChunks.length,
         processedAt: new Date(),
       })
     })
