@@ -67,6 +67,10 @@ export async function updateDocumentProgress(
   await db.update(documents).set(data).where(eq(documents.id, id))
 }
 
+export async function deleteDocumentChunks(documentId: string) {
+  await db.delete(documentChunks).where(eq(documentChunks.documentId, documentId))
+}
+
 export async function insertDocumentChunks(
   chunks: Array<{
     id: string

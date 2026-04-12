@@ -9,6 +9,7 @@ import { createAIProvider } from '@/lib/ai/factory'
 import { getBlobStore } from '@/lib/blobs/client'
 import { MODEL_PROVIDER_MAP } from '@/lib/constants/enums'
 import { decrypt } from '@/lib/utils/crypto'
+import { NonRetriableError } from 'inngest'
 import { randomUUID } from 'node:crypto'
 import { inngest } from '../client'
 
@@ -44,6 +45,28 @@ function chunkText(text: string, maxTokens = 512, overlapTokens = 50): string[] 
   return chunks.filter((c) => c.length > 0)
 }
 
+export const documentProcessFailure = inngest.createFunction(
+  {
+    id: 'document-process-failure',
+    triggers: [{ event: 'inngest/function.failed' }],
+  },
+  async ({ event, step }: { event: any; step: any }) => {
+    const fnId = event.data.function_id as string
+    if (!fnId?.includes('document-process')) return
+
+    const originalEvent = event.data.event as { data: { documentId: string } }
+    const { documentId } = originalEvent.data
+    if (!documentId) return
+
+    await step.run('mark-failed', async () => {
+      await updateDocumentProgress(documentId, {
+        status: 'failed',
+        processStep: `Failed: ${(event.data.error as { message?: string })?.message ?? 'Unknown error'}`,
+      })
+    })
+  },
+)
+
 export const documentProcess = inngest.createFunction(
   { id: 'document-process', retries: 3, triggers: [{ event: 'document/process' }] },
   async ({
@@ -67,11 +90,11 @@ export const documentProcess = inngest.createFunction(
       })
 
       const document = await getDocumentById(documentId)
-      if (!document) throw new Error(`Document ${documentId} not found`)
+      if (!document) throw new NonRetriableError(`Document ${documentId} not found`)
 
       const store = getBlobStore('documents')
       const blob = await store.get(document.fileUrl, { type: 'text' })
-      if (blob === null) throw new Error(`Blob not found at ${document.fileUrl}`)
+      if (blob === null) throw new NonRetriableError(`Blob not found at ${document.fileUrl}`)
 
       return blob
     })

@@ -1,5 +1,6 @@
 import type { DocumentStatus } from '@/features/documents/functions/get-documents-status'
 import { getDocumentsStatusFn } from '@/features/documents/functions/get-documents-status'
+import { retryDocumentFn } from '@/features/documents/functions/retry-document'
 import { uploadDocumentFn } from '@/features/documents/functions/upload-document'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
@@ -384,9 +385,11 @@ function TestProviderKeyForm() {
 function DocumentUploadSection() {
   const uploadDocument = useServerFn(uploadDocumentFn)
   const getDocumentsStatus = useServerFn(getDocumentsStatusFn)
+  const retryDocument = useServerFn(retryDocumentFn)
 
   const [documents, setDocuments] = useState<DocumentStatus[]>([])
   const [uploading, setUploading] = useState(false)
+  const [retryingId, setRetryingId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -437,6 +440,19 @@ function DocumentUploadSection() {
     }
   }
 
+  const handleRetry = async (documentId: string) => {
+    setRetryingId(documentId)
+    setError(null)
+    try {
+      await retryDocument({ data: { documentId } })
+      await fetchStatus()
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setRetryingId(null)
+    }
+  }
+
   return (
     <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, marginTop: 24 }}>
       <h2>Document Upload</h2>
@@ -460,11 +476,11 @@ function DocumentUploadSection() {
       ) : (
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
           <thead>
-            <tr style={{ background: '#f1f5f9' }}>
-              {['Name', 'Status', 'Step', 'Progress', 'Chunks'].map((h) => (
+            <tr style={{ background: 'var(--color-muted, #f1f5f9)' }}>
+              {['Name', 'Status', 'Step', 'Progress', 'Chunks', ''].map((h) => (
                 <th
                   key={h}
-                  style={{ textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid #ddd' }}
+                  style={{ textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid var(--color-border, #ddd)', color: 'var(--color-muted-foreground, #64748b)' }}
                 >
                   {h}
                 </th>
@@ -473,7 +489,7 @@ function DocumentUploadSection() {
           </thead>
           <tbody>
             {documents.map((doc) => (
-              <tr key={doc.id} style={{ borderBottom: '1px solid #eee' }}>
+              <tr key={doc.id} style={{ borderBottom: '1px solid var(--color-border, #eee)' }}>
                 <td
                   style={{
                     padding: '6px 8px',
@@ -539,6 +555,17 @@ function DocumentUploadSection() {
                   )}
                 </td>
                 <td style={{ padding: '6px 8px' }}>{doc.chunkCount ?? '—'}</td>
+                <td style={{ padding: '6px 8px' }}>
+                  {doc.status === 'failed' && (
+                    <button
+                      onClick={() => handleRetry(doc.id)}
+                      disabled={retryingId === doc.id}
+                      style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+                    >
+                      {retryingId === doc.id ? 'Retrying...' : 'Retry'}
+                    </button>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

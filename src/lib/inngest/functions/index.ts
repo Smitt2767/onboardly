@@ -1,3 +1,3 @@
-import { documentProcess } from './document-process'
+import { documentProcess, documentProcessFailure } from './document-process'
 
-export const functions = [documentProcess]
+export const functions = [documentProcess, documentProcessFailure]
