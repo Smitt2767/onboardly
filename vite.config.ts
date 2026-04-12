@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 
 import netlify from '@netlify/vite-plugin-tanstack-start'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import { visualizer } from 'rollup-plugin-visualizer'
 import svgr from 'vite-plugin-svgr'
 
 import tailwindcss from '@tailwindcss/vite'
@@ -31,6 +32,13 @@ const config = defineConfig({
     }),
     viteReact(),
     netlify(),
+    process.env.ANALYZE === 'true' &&
+      visualizer({
+        open: true,
+        gzipSize: true,
+        brotliSize: true,
+        filename: 'bundle-stats.html',
+      }),
   ],
 })
 
