@@ -49,7 +49,7 @@ export const myFn = createServerFn()
 - **Validation:** `provider` must be in `['google', 'anthropic']`
 - **Action:**
   1. Make a cheap test call to verify the key works:
-     - Google: embed empty string with `text-embedding-004`
+     - Google: embed empty string with `gemini-embedding-001`
      - Anthropic: short `messages.create` call
   2. If test fails → return error. Nothing is saved.
   3. Encrypt the raw key with AES-256-GCM using `ENCRYPTION_SECRET`

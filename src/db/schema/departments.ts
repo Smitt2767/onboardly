@@ -26,7 +26,7 @@ export const departments = pgTable(
       .notNull()
       .references(() => users.id),
     generationModel: generationModelEnum().notNull().default('gemini-2.0-flash'),
-    embeddingModel: embeddingModelEnum().notNull().default('text-embedding-004'),
+    embeddingModel: embeddingModelEnum().notNull().default('gemini-embedding-001'),
     ...timestamps,
   },
   (t) => [index('departments_tl_id_idx').on(t.tlId)],

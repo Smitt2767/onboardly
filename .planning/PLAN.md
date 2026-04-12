@@ -76,7 +76,7 @@ type                text  NOT NULL       -- 'engineering' | 'design' | 'marketin
 description         text
 tlId                text  FK → users.id
 generationModel     text  DEFAULT 'gemini-2.0-flash'   -- chosen generation model (see Supported Models)
-embeddingModel      text  DEFAULT 'text-embedding-004'  -- chosen embedding model (see Supported Models)
+embeddingModel      text  DEFAULT 'gemini-embedding-001'  -- chosen embedding model (see Supported Models)
 createdAt           timestamp
 ```
 
@@ -810,9 +810,9 @@ The platform maintains an explicit server-side allowlist. These are the only val
 
 **Embedding models** (stored in `departments.embeddingModel`):
 
-| Provider | Model ID             | Display name       | Notes                                  |
-| -------- | -------------------- | ------------------ | -------------------------------------- |
-| Google   | `text-embedding-004` | Text Embedding 004 | **Default** — stable, widely supported |
+| Provider | Model ID               | Display name       | Notes                                  |
+| -------- | ---------------------- | ------------------ | -------------------------------------- |
+| Google   | `gemini-embedding-001` | Text Embedding 004 | **Default** — stable, widely supported |
 
 > Both lists are intentionally short. Add to the allowlist as new models prove stable.
 
@@ -833,7 +833,7 @@ const MODEL_PROVIDER_MAP: Record<string, 'google' | 'anthropic'> = {
   'claude-opus-4-6': 'anthropic',
   'claude-haiku-4-5': 'anthropic',
   // Embedding models
-  'text-embedding-004': 'google',
+  'gemini-embedding-001': 'google',
 }
 ```
 

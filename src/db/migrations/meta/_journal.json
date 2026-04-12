@@ -5,43 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1775920837841,
-      "tag": "0000_lethal_dust",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1775921419618,
-      "tag": "0001_uneven_silver_sable",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1775925104507,
-      "tag": "0002_free_oracle",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1775926948892,
-      "tag": "0003_curvy_mongoose",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1775927541983,
-      "tag": "0004_futuristic_spencer_smythe",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "7",
-      "when": 1775963377481,
-      "tag": "0005_handy_rictor",
+      "when": 1775978250464,
+      "tag": "0000_spooky_energizer",
       "breakpoints": true
     }
   ]

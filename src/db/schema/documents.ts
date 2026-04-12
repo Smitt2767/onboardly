@@ -60,9 +60,6 @@ export const documentChunks = pgTable(
   (t) => [
     index('document_chunks_document_id_idx').on(t.documentId),
     index('document_chunks_department_id_idx').on(t.departmentId),
-    index('document_chunks_embedding_hnsw_idx').using(
-      'hnsw',
-      t.embedding.op('vector_cosine_ops'),
-    ),
+    index('document_chunks_embedding_hnsw_idx').using('hnsw', t.embedding.op('vector_cosine_ops')),
   ],
 )

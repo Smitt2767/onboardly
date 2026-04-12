@@ -3,10 +3,42 @@ CREATE TYPE "public"."job_status" AS ENUM('pending', 'processing', 'complete', '
 CREATE TYPE "public"."lesson_status" AS ENUM('not_generated', 'generating', 'ready', 'failed');--> statement-breakpoint
 CREATE TYPE "public"."skill_progress_status" AS ENUM('not_started', 'lesson_not_generated', 'lesson_generating', 'lesson_ready', 'in_progress', 'pending_review', 'completed', 'stuck', 'overridden');--> statement-breakpoint
 CREATE TYPE "public"."department_type" AS ENUM('engineering', 'design', 'marketing', 'sales', 'hr', 'finance', 'product', 'other');--> statement-breakpoint
+CREATE TYPE "public"."embedding_model" AS ENUM('gemini-embedding-001');--> statement-breakpoint
+CREATE TYPE "public"."generation_model" AS ENUM('gemini-3.1-pro-preview', 'gemini-3-pro-preview', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite-preview', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-preview-09-2025', 'gemini-2.5-flash-lite', 'gemini-2.5-flash-lite-preview-09-2025', 'gemini-2.0-flash', 'gemini-2.0-flash-lite');--> statement-breakpoint
 CREATE TYPE "public"."key_status" AS ENUM('pending', 'active', 'invalid', 'quota_exceeded');--> statement-breakpoint
-CREATE TYPE "public"."provider" AS ENUM('google', 'anthropic');--> statement-breakpoint
+CREATE TYPE "public"."provider" AS ENUM('google');--> statement-breakpoint
 CREATE TYPE "public"."document_status" AS ENUM('pending', 'processing', 'ready', 'failed');--> statement-breakpoint
 CREATE TYPE "public"."completion_type" AS ENUM('quiz', 'code', 'written', 'demo', 'self_mark');--> statement-breakpoint
+CREATE TYPE "public"."role" AS ENUM('admin', 'team_lead', 'intern');--> statement-breakpoint
+CREATE TABLE "accounts" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"account_id" text NOT NULL,
+	"provider_id" text NOT NULL,
+	"user_id" uuid NOT NULL,
+	"access_token" text,
+	"refresh_token" text,
+	"id_token" text,
+	"access_token_expires_at" timestamp with time zone,
+	"refresh_token_expires_at" timestamp with time zone,
+	"scope" text,
+	"password" text,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "sessions" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"expires_at" timestamp with time zone NOT NULL,
+	"token" text NOT NULL,
+	"ip_address" text,
+	"user_agent" text,
+	"user_id" uuid NOT NULL,
+	"active_department_id" uuid,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "sessions_token_unique" UNIQUE("token")
+);
+--> statement-breakpoint
 CREATE TABLE "cohorts" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"department_id" uuid NOT NULL,
@@ -141,8 +173,8 @@ CREATE TABLE "departments" (
 	"type" "department_type" NOT NULL,
 	"description" text,
 	"tl_id" uuid NOT NULL,
-	"generation_model" text DEFAULT 'gemini-2.0-flash' NOT NULL,
-	"embedding_model" text DEFAULT 'text-embedding-004' NOT NULL,
+	"generation_model" "generation_model" DEFAULT 'gemini-2.0-flash' NOT NULL,
+	"embedding_model" "embedding_model" DEFAULT 'gemini-embedding-001' NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
@@ -384,6 +416,30 @@ CREATE TABLE "skills" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "users" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"name" varchar(100) NOT NULL,
+	"email" varchar(255) NOT NULL,
+	"email_verified" boolean DEFAULT false NOT NULL,
+	"avatar_url" text,
+	"role" "role" DEFAULT 'intern' NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "users_email_unique" UNIQUE("email")
+);
+--> statement-breakpoint
+CREATE TABLE "verifications" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"identifier" text NOT NULL,
+	"value" text NOT NULL,
+	"expires_at" timestamp with time zone NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "accounts" ADD CONSTRAINT "accounts_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "sessions" ADD CONSTRAINT "sessions_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "sessions" ADD CONSTRAINT "sessions_active_department_id_departments_id_fk" FOREIGN KEY ("active_department_id") REFERENCES "public"."departments"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "cohorts" ADD CONSTRAINT "cohorts_department_id_departments_id_fk" FOREIGN KEY ("department_id") REFERENCES "public"."departments"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "department_members" ADD CONSTRAINT "department_members_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "department_members" ADD CONSTRAINT "department_members_department_id_departments_id_fk" FOREIGN KEY ("department_id") REFERENCES "public"."departments"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
@@ -446,4 +502,36 @@ ALTER TABLE "skill_categories" ADD CONSTRAINT "skill_categories_department_id_de
 ALTER TABLE "skill_chunks" ADD CONSTRAINT "skill_chunks_skill_id_skills_id_fk" FOREIGN KEY ("skill_id") REFERENCES "public"."skills"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "skill_chunks" ADD CONSTRAINT "skill_chunks_department_id_departments_id_fk" FOREIGN KEY ("department_id") REFERENCES "public"."departments"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "skills" ADD CONSTRAINT "skills_category_id_skill_categories_id_fk" FOREIGN KEY ("category_id") REFERENCES "public"."skill_categories"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "skills" ADD CONSTRAINT "skills_department_id_departments_id_fk" FOREIGN KEY ("department_id") REFERENCES "public"."departments"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "skills" ADD CONSTRAINT "skills_department_id_departments_id_fk" FOREIGN KEY ("department_id") REFERENCES "public"."departments"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "cohorts_department_id_idx" ON "cohorts" USING btree ("department_id");--> statement-breakpoint
+CREATE INDEX "department_members_user_id_idx" ON "department_members" USING btree ("user_id");--> statement-breakpoint
+CREATE INDEX "department_members_department_id_idx" ON "department_members" USING btree ("department_id");--> statement-breakpoint
+CREATE INDEX "department_members_cohort_id_idx" ON "department_members" USING btree ("cohort_id");--> statement-breakpoint
+CREATE INDEX "invite_tokens_department_id_idx" ON "invite_tokens" USING btree ("department_id");--> statement-breakpoint
+CREATE INDEX "announcements_department_cohort_idx" ON "announcements" USING btree ("department_id","cohort_id");--> statement-breakpoint
+CREATE INDEX "notifications_user_id_is_read_idx" ON "notifications" USING btree ("user_id","is_read");--> statement-breakpoint
+CREATE INDEX "intern_skill_progress_skill_id_idx" ON "intern_skill_progress" USING btree ("skill_id");--> statement-breakpoint
+CREATE INDEX "departments_tl_id_idx" ON "departments" USING btree ("tl_id");--> statement-breakpoint
+CREATE INDEX "document_chunks_document_id_idx" ON "document_chunks" USING btree ("document_id");--> statement-breakpoint
+CREATE INDEX "document_chunks_department_id_idx" ON "document_chunks" USING btree ("department_id");--> statement-breakpoint
+CREATE INDEX "document_chunks_embedding_hnsw_idx" ON "document_chunks" USING hnsw ("embedding" vector_cosine_ops);--> statement-breakpoint
+CREATE INDEX "documents_department_id_idx" ON "documents" USING btree ("department_id");--> statement-breakpoint
+CREATE INDEX "documents_status_idx" ON "documents" USING btree ("status");--> statement-breakpoint
+CREATE INDEX "lessons_intern_id_skill_id_idx" ON "lessons" USING btree ("intern_id","skill_id");--> statement-breakpoint
+CREATE INDEX "lessons_department_id_idx" ON "lessons" USING btree ("department_id");--> statement-breakpoint
+CREATE INDEX "quiz_attempts_intern_id_idx" ON "quiz_attempts" USING btree ("intern_id");--> statement-breakpoint
+CREATE INDEX "quiz_attempts_quiz_id_idx" ON "quiz_attempts" USING btree ("quiz_id");--> statement-breakpoint
+CREATE INDEX "quizzes_intern_id_skill_id_idx" ON "quizzes" USING btree ("intern_id","skill_id");--> statement-breakpoint
+CREATE INDEX "task_submissions_intern_id_skill_id_idx" ON "task_submissions" USING btree ("intern_id","skill_id");--> statement-breakpoint
+CREATE INDEX "task_submissions_status_idx" ON "task_submissions" USING btree ("status");--> statement-breakpoint
+CREATE INDEX "personal_notes_intern_id_idx" ON "personal_notes" USING btree ("intern_id");--> statement-breakpoint
+CREATE INDEX "skill_flags_intern_id_idx" ON "skill_flags" USING btree ("intern_id");--> statement-breakpoint
+CREATE INDEX "skill_flags_skill_id_idx" ON "skill_flags" USING btree ("skill_id");--> statement-breakpoint
+CREATE INDEX "tutor_messages_intern_department_idx" ON "tutor_messages" USING btree ("intern_id","department_id");--> statement-breakpoint
+CREATE INDEX "intern_scores_department_cohort_idx" ON "intern_scores" USING btree ("department_id","cohort_id");--> statement-breakpoint
+CREATE INDEX "skill_categories_department_id_idx" ON "skill_categories" USING btree ("department_id");--> statement-breakpoint
+CREATE INDEX "skill_chunks_skill_id_idx" ON "skill_chunks" USING btree ("skill_id");--> statement-breakpoint
+CREATE INDEX "skill_chunks_department_id_idx" ON "skill_chunks" USING btree ("department_id");--> statement-breakpoint
+CREATE INDEX "skill_chunks_embedding_hnsw_idx" ON "skill_chunks" USING hnsw ("embedding" vector_cosine_ops);--> statement-breakpoint
+CREATE INDEX "skills_department_id_idx" ON "skills" USING btree ("department_id");--> statement-breakpoint
+CREATE INDEX "skills_category_id_idx" ON "skills" USING btree ("category_id");

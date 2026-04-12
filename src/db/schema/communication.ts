@@ -1,4 +1,13 @@
-import { boolean, index, pgTable, text, timestamp, unique, uuid, varchar } from 'drizzle-orm/pg-core'
+import {
+  boolean,
+  index,
+  pgTable,
+  text,
+  timestamp,
+  unique,
+  uuid,
+  varchar,
+} from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 import { cohorts } from './cohorts'
 import { departments } from './departments'

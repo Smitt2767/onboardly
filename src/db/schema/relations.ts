@@ -77,7 +77,6 @@ export const departmentsRelations = relations(departments, ({ one, many }) => ({
   lessons: many(lessons),
   quizzes: many(quizzes),
   announcements: many(announcements),
-  skillFlags: many(skillFlags),
   tlInternNotes: many(tlInternNotes),
   tutorMessages: many(tutorMessages),
   internScores: many(internScores),

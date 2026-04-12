@@ -1,5 +1,15 @@
 import { COMPLETION_TYPES } from '@/lib/constants/enums'
-import { index, integer, numeric, pgEnum, pgTable, text, uuid, varchar, vector } from 'drizzle-orm/pg-core'
+import {
+  index,
+  integer,
+  numeric,
+  pgEnum,
+  pgTable,
+  text,
+  uuid,
+  varchar,
+  vector,
+} from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 import { departments } from './departments'
 
@@ -61,9 +71,6 @@ export const skillChunks = pgTable(
   (t) => [
     index('skill_chunks_skill_id_idx').on(t.skillId),
     index('skill_chunks_department_id_idx').on(t.departmentId),
-    index('skill_chunks_embedding_hnsw_idx').using(
-      'hnsw',
-      t.embedding.op('vector_cosine_ops'),
-    ),
+    index('skill_chunks_embedding_hnsw_idx').using('hnsw', t.embedding.op('vector_cosine_ops')),
   ],
 )

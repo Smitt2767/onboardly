@@ -44,7 +44,7 @@ Notice the first two sentences produce very similar numbers. The third produces 
 
 **Texts that mean similar things produce vectors that are close to each other in space.**
 
-The AI model we use (Gemini `text-embedding-004`) always produces vectors with exactly 768 numbers. Every piece of text — one word or one thousand words — becomes 768 numbers. This fixed size is what makes them storable and comparable.
+The AI model we use (Gemini `gemini-embedding-001`) always produces vectors with exactly 768 numbers. Every piece of text — one word or one thousand words — becomes 768 numbers. This fixed size is what makes them storable and comparable.
 
 ---
 
@@ -104,7 +104,7 @@ export const documentChunks = pgTable('document_chunks', {
 })
 ```
 
-The `768` here matches exactly what `text-embedding-004` produces. If you use a different model that produces 1536 numbers, you would write `dimensions: 1536`. They must match or the insert will fail.
+The `768` here matches exactly what `gemini-embedding-001` produces. If you use a different model that produces 1536 numbers, you would write `dimensions: 1536`. They must match or the insert will fail.
 
 ---
 
@@ -144,7 +144,7 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!)
 
 export async function embedText(text: string): Promise<number[]> {
   const model = genAI.getGenerativeModel({
-    model: process.env.GEMINI_EMBEDDING_MODEL!, // 'text-embedding-004'
+    model: process.env.GEMINI_EMBEDDING_MODEL!, // 'gemini-embedding-001'
   })
 
   const result = await model.embedContent(text)
@@ -295,7 +295,7 @@ Simple but effective. Drop anything below 0.80 — it's noise. Keep only the top
 You cannot embed an entire document as one unit. Here is why:
 
 **Problem 1: Context window limits**
-Embedding models have a maximum input size. `text-embedding-004` handles up to around 2,048 tokens. A 5,000-word document won't fit.
+Embedding models have a maximum input size. `gemini-embedding-001` handles up to around 2,048 tokens. A 5,000-word document won't fit.
 
 **Problem 2: Retrieval precision**
 If you embed the entire `git-workflow.md` as one vector, it represents everything — branching, commits, PRs, hotfixes, all at once. When someone asks about hotfixes, that single vector is "diluted" by all the other content and won't rank highly against a focused question.

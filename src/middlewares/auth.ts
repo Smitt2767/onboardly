@@ -44,7 +44,7 @@ export function requireDepartmentMiddleware(opts?: { withData?: boolean }) {
       let department
 
       if (opts?.withData) {
-        const data = await getDepartmentByIdFn(departmentId)
+        const { data } = await getDepartmentByIdFn(departmentId)
 
         if (!data) {
           throw AppError.notFound('Department not found.')

@@ -5,7 +5,7 @@
 Multi-provider. Each department chooses its own generation and embedding models. The server resolves the correct SDK and API key at call time — no global AI config.
 
 - Generation: Gemini or Claude (one per department at a time)
-- Embedding: `text-embedding-004` (Google only for now)
+- Embedding: `gemini-embedding-001` (Google only for now)
 - JSON mode on all structured calls — Zod-validated before storage
 - Streaming on tutor only — SSE via TanStack AI adapter
 - Retry once on Zod parse failure; throw on second failure
@@ -27,9 +27,9 @@ Multi-provider. Each department chooses its own generation and embedding models.
 
 ### Embedding Models
 
-| Provider | Model ID             | Notes                                        |
-| -------- | -------------------- | -------------------------------------------- |
-| `google` | `text-embedding-004` | **Default** — only supported embedding model |
+| Provider | Model ID               | Notes                                        |
+| -------- | ---------------------- | -------------------------------------------- |
+| `google` | `gemini-embedding-001` | **Default** — only supported embedding model |
 
 ---
 
@@ -45,7 +45,7 @@ export const MODEL_PROVIDER_MAP: Record<string, 'google' | 'anthropic'> = {
   'claude-sonnet-4-6': 'anthropic',
   'claude-opus-4-6': 'anthropic',
   'claude-haiku-4-5': 'anthropic',
-  'text-embedding-004': 'google',
+  'gemini-embedding-001': 'google',
 }
 
 export const GENERATION_MODEL_ALLOWLIST = new Set([
@@ -57,7 +57,7 @@ export const GENERATION_MODEL_ALLOWLIST = new Set([
   'claude-haiku-4-5',
 ])
 
-export const EMBEDDING_MODEL_ALLOWLIST = new Set(['text-embedding-004'])
+export const EMBEDDING_MODEL_ALLOWLIST = new Set(['gemini-embedding-001'])
 ```
 
 ---

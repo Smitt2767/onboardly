@@ -16,13 +16,14 @@ export class GoogleAIProvider implements IAIProvider {
   getChatAdapter(model: GenerationModel) {
     return createGeminiChat(model, this.apiKey)
   }
-
   async embed(text: string, model: EmbeddingModel): Promise<number[]> {
     const result = await this.genai.models.embedContent({
       model,
       contents: text,
+      config: { outputDimensionality: 768 },
     })
-    return result.embeddings?.[0]?.values ?? []
+
+    return result.embeddings?.[0].values ?? []
   }
 
   async test(model: GenerationModel): Promise<AITestResult> {

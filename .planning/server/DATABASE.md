@@ -125,7 +125,7 @@ export const departments = pgTable('departments', {
     .references(() => users.id)
     .notNull(),
   generationModel: text('generation_model').default('gemini-2.0-flash'),
-  embeddingModel: text('embedding_model').default('text-embedding-004'),
+  embeddingModel: text('embedding_model').default('gemini-embedding-001'),
   createdAt: timestamp('created_at').defaultNow(),
 })
 

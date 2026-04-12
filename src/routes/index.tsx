@@ -7,8 +7,13 @@ import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept
 import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
 import { testProviderKeyFn } from '@/features/setup/functions/test-provider-key'
 import { signIn, signOut, signUp, useSession } from '@/lib/auth/auth-client'
-import { DEPARTMENT_TYPES, EMBEDDING_MODELS, GENERATION_MODELS, PROVIDERS } from '@/lib/constants/enums'
 import type { DepartmentType, EmbeddingModel, GenerationModel } from '@/lib/constants/enums'
+import {
+  DEPARTMENT_TYPES,
+  EMBEDDING_MODELS,
+  GENERATION_MODELS,
+  PROVIDERS,
+} from '@/lib/constants/enums'
 import { createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -268,7 +273,9 @@ function DepartmentInfo() {
         <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: '4px 12px' }}>
           {Object.entries(data).map(([key, value]) => (
             <>
-              <span key={`${key}-label`} style={{ fontWeight: 600 }}>{key}</span>
+              <span key={`${key}-label`} style={{ fontWeight: 600 }}>
+                {key}
+              </span>
               <span key={`${key}-value`}>{String(value)}</span>
             </>
           ))}
@@ -341,9 +348,14 @@ function TestProviderKeyForm() {
     <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, marginTop: 24 }}>
       <h2>Test Provider Key</h2>
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <select value={provider} onChange={(e) => setProvider(e.target.value as (typeof PROVIDERS)[number])}>
+        <select
+          value={provider}
+          onChange={(e) => setProvider(e.target.value as (typeof PROVIDERS)[number])}
+        >
           {PROVIDERS.map((p) => (
-            <option key={p} value={p}>{p}</option>
+            <option key={p} value={p}>
+              {p}
+            </option>
           ))}
         </select>
         <button type="submit" disabled={loading}>
@@ -450,7 +462,10 @@ function DocumentUploadSection() {
           <thead>
             <tr style={{ background: '#f1f5f9' }}>
               {['Name', 'Status', 'Step', 'Progress', 'Chunks'].map((h) => (
-                <th key={h} style={{ textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid #ddd' }}>
+                <th
+                  key={h}
+                  style={{ textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid #ddd' }}
+                >
                   {h}
                 </th>
               ))}
@@ -459,7 +474,15 @@ function DocumentUploadSection() {
           <tbody>
             {documents.map((doc) => (
               <tr key={doc.id} style={{ borderBottom: '1px solid #eee' }}>
-                <td style={{ padding: '6px 8px', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <td
+                  style={{
+                    padding: '6px 8px',
+                    maxWidth: 200,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
                   {doc.name}
                 </td>
                 <td style={{ padding: '6px 8px' }}>
