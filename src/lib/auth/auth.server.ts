@@ -53,7 +53,7 @@ export const auth = betterAuth({
         type: 'string',
         required: false,
         defaultValue: null,
-        input: true,
+        input: false,
       },
     },
   },

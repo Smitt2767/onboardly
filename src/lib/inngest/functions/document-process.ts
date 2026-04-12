@@ -97,7 +97,16 @@ export const documentProcess = inngest.createFunction(
         processProgress: 40,
       })
 
-      return chunkText(text)
+      const chunks = chunkText(text)
+
+      const MAX_CHUNKS = 100
+      if (chunks.length > MAX_CHUNKS) {
+        throw new NonRetriableError(
+          `Document produced ${chunks.length} chunks, exceeds limit of ${MAX_CHUNKS}`,
+        )
+      }
+
+      return chunks
     })
 
     // Step 3: Generate embeddings (batches of 50)

@@ -16,15 +16,13 @@ export const saveDeptProviderKeyFn = createServerFn({ method: 'POST' })
   ])
   .inputValidator(saveProviderKeySchema)
   .handler(
-    async ({ data, context }): Promise<ApiSuccess<{ keyStatus: 'active'; maskedKey: string }>> => {
+    async ({ data, context }): Promise<ApiSuccess<{ keyStatus: 'pending'; maskedKey: string }>> => {
       const { provider, apiKey } = data
       const { departmentId } = context
-
-      // TODO: validate the API key against the provider before saving
 
       const encryptedApiKey = encrypt(apiKey)
       await upsertProviderKey(departmentId, { provider, encryptedApiKey, keyStatus: 'pending' })
 
-      return ok({ keyStatus: 'active', maskedKey: maskKey(apiKey) })
+      return ok({ keyStatus: 'pending', maskedKey: maskKey(apiKey) })
     },
   )

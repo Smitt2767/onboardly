@@ -20,11 +20,11 @@ export const saveDepartmentFn = createServerFn({ method: 'POST' })
       (data.generationModel && data.generationModel !== department!.generationModel) ||
       (data.embeddingModel && data.embeddingModel !== department!.embeddingModel)
 
-    const updated = await updateDepartment(departmentId, data)
-
     if (modelChanged) {
       await deleteProviderKeysByDepartment(departmentId)
     }
+
+    const updated = await updateDepartment(departmentId, data)
 
     return ok({ id: updated.id, name: updated.name })
   })
