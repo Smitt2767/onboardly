@@ -61,7 +61,7 @@ export const uploadDocumentFn = createServerFn({ method: 'POST' })
         buffer.buffer.slice(
           buffer.byteOffset,
           buffer.byteOffset + buffer.byteLength,
-        ) as ArrayBuffer,
+        ),
       )
 
       // Create DB row
