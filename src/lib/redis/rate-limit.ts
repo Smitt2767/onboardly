@@ -62,6 +62,11 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(10, '1m'),
     prefix: 'rl:retrySkillEmbed',
   }),
+  saveIntakeFormSchema: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(20, '1m'),
+    prefix: 'rl:saveIntakeFormSchema',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

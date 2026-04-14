@@ -8,6 +8,7 @@ import { getDepartmentFn } from '@/features/setup/functions/get-department'
 import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept-provider-keys-status'
 import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
 import { testProviderKeyFn } from '@/features/setup/functions/test-provider-key'
+import { saveIntakeFormSchemaFn } from '@/features/setup/functions/save-intake-form-schema'
 import type { SkillEmbedStatus } from '@/features/skills/functions/get-skill-tree-status'
 import { getSkillTreeStatusFn } from '@/features/skills/functions/get-skill-tree-status'
 import { retrySkillEmbedFn } from '@/features/skills/functions/retry-skill-embed'
@@ -821,6 +822,81 @@ function SkillTreeView() {
   )
 }
 
+function IntakeFormSchemaSave() {
+  const [result, setResult] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const save = useServerFn(saveIntakeFormSchemaFn)
+
+  const handleSave = async () => {
+    setLoading(true)
+    try {
+      const res = await save({
+        data: {
+          fields: [
+            {
+              id: 'react-experience',
+              type: 'radio',
+              label: 'What is your experience with React?',
+              required: true,
+              options: ['Never used it', 'Tried it briefly', 'Used it on projects', '2+ years experience'],
+              aiHint: 'Compress React skills for advanced, expand and simplify for none.',
+            },
+            {
+              id: 'hours-per-day',
+              type: 'radio',
+              label: 'How many hours per day can you dedicate to learning?',
+              required: true,
+              options: ['1h', '2h', '3h', '4h', '5h', '6h'],
+              schedulingRole: 'hours_per_day',
+            },
+            {
+              id: 'tools',
+              type: 'checkbox',
+              label: 'Which tools are you already comfortable with?',
+              required: false,
+              options: ['Git', 'TypeScript', 'Tailwind CSS', 'SQL', 'Testing frameworks'],
+              aiHint: 'Skip or compress skills covering tools the intern already knows.',
+            },
+            {
+              id: 'goal',
+              type: 'long_text',
+              label: 'What do you most want to achieve by the end of onboarding?',
+              required: true,
+              aiHint: 'Reflect this goal in encouragement messages throughout the curriculum.',
+            },
+            {
+              id: 'worries',
+              type: 'long_text',
+              label: 'Is there anything you\'re worried or nervous about?',
+              required: false,
+              aiHint: 'Acknowledge these worries in week encouragement messages — don\'t ignore them.',
+            },
+          ],
+        },
+      })
+      setResult(JSON.stringify(res, null, 2))
+    } catch (e) {
+      setResult(String(e))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
+      <h2>Intake Form Schema — Save</h2>
+      <button
+        onClick={handleSave}
+        disabled={loading}
+        style={{ padding: '6px 16px', cursor: 'pointer' }}
+      >
+        {loading ? 'Saving...' : 'Save demo schema (5 fields)'}
+      </button>
+      {result && <pre style={{ fontSize: 12, marginTop: 8, overflow: 'auto' }}>{result}</pre>}
+    </div>
+  )
+}
+
 function App() {
   const { data: session } = useSession()
 
@@ -852,6 +928,8 @@ function App() {
       {session && <SkillTreeSave />}
 
       {session && <SkillTreeView />}
+
+      {session && <IntakeFormSchemaSave />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
