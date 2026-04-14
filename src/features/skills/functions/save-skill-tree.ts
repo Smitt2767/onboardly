@@ -6,11 +6,7 @@ import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middleware
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import { ok } from '@/types/api'
 import { createServerFn } from '@tanstack/react-start'
-import {
-  deleteSkillCategoriesForDepartment,
-  insertSkill,
-  insertSkillCategory,
-} from '../dal/skills'
+import { deleteSkillCategoriesForDepartment, insertSkill, insertSkillCategory } from '../dal/skills'
 import { saveSkillTreeSchema } from '../schema/save-skill-tree'
 
 export const saveSkillTreeFn = createServerFn({ method: 'POST' })

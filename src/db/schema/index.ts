@@ -1,4 +1,5 @@
-import "@tanstack/react-start/server"
+import '@tanstack/react-start/server'
+
 export * from './accounts'
 export * from './sessions'
 export * from './cohorts'

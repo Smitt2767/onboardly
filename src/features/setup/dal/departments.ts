@@ -1,10 +1,10 @@
-import "@tanstack/react-start/server"
+import '@tanstack/react-start/server'
 import { cacheable } from '@/cache/cachable'
 import { Cache } from '@/cache/cache'
 import { CacheKeys } from '@/cache/keys'
 import { CacheTags } from '@/cache/tags'
-import { db  } from '@/db/index'
-import type {DbOrTx} from '@/db/index';
+import { db } from '@/db/index'
+import type { DbOrTx } from '@/db/index'
 import { departments } from '@/db/schema/departments'
 import { eq } from 'drizzle-orm'
 import type { CreateDepartmentInput } from '../schema/create-department'
