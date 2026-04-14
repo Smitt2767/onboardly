@@ -4,7 +4,7 @@ import { createServerFn } from '@tanstack/react-start'
 
 export const getDepartmentFn = createServerFn({ method: 'GET' })
   .middleware([
-    requireRoleMiddleware('admin', 'team_lead'),
+    requireRoleMiddleware('admin', 'team_lead', 'intern'),
     requireDepartmentMiddleware({ withData: true }),
   ])
   .handler(async ({ context }) => {

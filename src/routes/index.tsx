@@ -4,12 +4,12 @@ import { getDocumentsStatusFn } from '@/features/documents/functions/get-documen
 import { retryDocumentFn } from '@/features/documents/functions/retry-document'
 import { uploadDocumentFn } from '@/features/documents/functions/upload-document'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
+import { generateInviteLinkFn } from '@/features/setup/functions/generate-invite-link'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
 import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept-provider-keys-status'
+import { saveIntakeFormSchemaFn } from '@/features/setup/functions/save-intake-form-schema'
 import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
 import { testProviderKeyFn } from '@/features/setup/functions/test-provider-key'
-import { saveIntakeFormSchemaFn } from '@/features/setup/functions/save-intake-form-schema'
-import { generateInviteLinkFn } from '@/features/setup/functions/generate-invite-link'
 import type { SkillEmbedStatus } from '@/features/skills/functions/get-skill-tree-status'
 import { getSkillTreeStatusFn } from '@/features/skills/functions/get-skill-tree-status'
 import { retrySkillEmbedFn } from '@/features/skills/functions/retry-skill-embed'
@@ -37,7 +37,9 @@ function SignUpForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    signUp.email({ name, email, password, ...(inviteToken ? { inviteToken } : {}) } as any).catch(console.error)
+    signUp
+      .email({ name, email, password, ...(inviteToken ? { inviteToken } : {}) } as any)
+      .catch(console.error)
   }
 
   return (
@@ -846,7 +848,12 @@ function IntakeFormSchemaSave() {
               type: 'radio',
               label: 'What is your experience with React?',
               required: true,
-              options: ['Never used it', 'Tried it briefly', 'Used it on projects', '2+ years experience'],
+              options: [
+                'Never used it',
+                'Tried it briefly',
+                'Used it on projects',
+                '2+ years experience',
+              ],
               aiHint: 'Compress React skills for advanced, expand and simplify for none.',
             },
             {
@@ -875,9 +882,10 @@ function IntakeFormSchemaSave() {
             {
               id: 'worries',
               type: 'long_text',
-              label: 'Is there anything you\'re worried or nervous about?',
+              label: "Is there anything you're worried or nervous about?",
               required: false,
-              aiHint: 'Acknowledge these worries in week encouragement messages — don\'t ignore them.',
+              aiHint:
+                "Acknowledge these worries in week encouragement messages — don't ignore them.",
             },
           ],
         },
@@ -938,7 +946,6 @@ function GenerateInviteLink() {
   )
 }
 
-
 function App() {
   const { data: session } = useSession()
   const isTeamLead = (session?.user as any)?.role === 'team_lead'
@@ -958,9 +965,9 @@ function App() {
 
       {isTeamLead && <SaveProviderKeyForm />}
 
-      {isTeamLead && <DepartmentInfo />}
+      <DepartmentInfo />
 
-      {isTeamLead && <ActiveCohortSection />}
+      <ActiveCohortSection />
 
       {isTeamLead && <ProviderKeysStatus />}
 

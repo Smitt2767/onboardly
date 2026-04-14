@@ -7,7 +7,7 @@ import { getSkillTree } from '../dal/skills'
 export const getSkillTreeFn = createServerFn({ method: 'GET' })
   .middleware([
     rateLimitMiddleware('getSkillTree'),
-    requireRoleMiddleware('admin', 'team_lead'),
+    requireRoleMiddleware('admin', 'team_lead', 'intern'),
     requireDepartmentMiddleware(),
   ])
   .handler(async ({ context }) => {

@@ -8,7 +8,7 @@ import { getActiveCohortByDepartmentId } from '../dal/cohorts'
 export const getActiveCohortFn = createServerFn({ method: 'GET' })
   .middleware([
     rateLimitMiddleware('getActiveCohort'),
-    requireRoleMiddleware('admin', 'team_lead'),
+    requireRoleMiddleware('admin', 'team_lead', 'intern'),
     requireDepartmentMiddleware(),
   ])
   .handler(async ({ context }): Promise<ApiResponse<{ id: string; name: string } | null>> => {

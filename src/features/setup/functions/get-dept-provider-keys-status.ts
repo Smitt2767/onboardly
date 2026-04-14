@@ -5,7 +5,10 @@ import { createServerFn } from '@tanstack/react-start'
 import { getProviderKeysStatus } from '../dal/provider-keys'
 
 export const getDeptProviderKeysStatusFn = createServerFn({ method: 'GET' })
-  .middleware([requireRoleMiddleware('team_lead'), requireDepartmentMiddleware()])
+  .middleware([
+    requireRoleMiddleware('admin', 'team_lead', 'intern'),
+    requireDepartmentMiddleware(),
+  ])
   .handler(async ({ context }) => {
     const { departmentId } = context
     const { data } = await getProviderKeysStatus(departmentId)
