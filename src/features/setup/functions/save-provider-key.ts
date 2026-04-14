@@ -5,7 +5,7 @@ import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import type { ApiSuccess } from '@/types/api'
 import { ok } from '@/types/api'
 import { createServerFn } from '@tanstack/react-start'
-import { upsertProviderKey } from '../dal/provider-keys.server'
+import { upsertProviderKey } from '../dal/provider-keys'
 import { saveProviderKeySchema } from '../schema/save-provider-key'
 
 export const saveDeptProviderKeyFn = createServerFn({ method: 'POST' })

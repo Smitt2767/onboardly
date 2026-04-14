@@ -1,7 +1,8 @@
 import { env } from '@/lib/env/server'
 import { Pool } from '@neondatabase/serverless'
+import '@tanstack/react-start/server'
 import { drizzle } from 'drizzle-orm/neon-serverless'
-import * as schema from './schema/index.server'
+import * as schema from './schema/index'
 
 const pool = new Pool({ connectionString: env.DATABASE_URL })
 

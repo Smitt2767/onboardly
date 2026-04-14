@@ -2,7 +2,7 @@ import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middleware
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import { ok } from '@/types/api'
 import { createServerFn } from '@tanstack/react-start'
-import { getSkillTree } from '../dal/skills.server'
+import { getSkillTree } from '../dal/skills'
 
 export const getSkillTreeFn = createServerFn({ method: 'GET' })
   .middleware([

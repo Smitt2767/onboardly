@@ -5,7 +5,7 @@ import {
 } from '@/features/documents/dal/documents.dal'
 import { uploadDocumentSchema } from '@/features/documents/schema/upload-document.schema'
 import { getBlobStore } from '@/lib/blobs/client'
-import { inngest } from '@/lib/inngest/client.server'
+import { inngest } from '@/lib/inngest/client'
 import { AppError } from '@/lib/utils/error'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'

@@ -1,7 +1,7 @@
 import { Cache } from '@/cache/cache'
 import { CacheTags } from '@/cache/tags'
-import { db } from '@/db/index.server'
-import { inngest } from '@/lib/inngest/client.server'
+import { db } from '@/db/index'
+import { inngest } from '@/lib/inngest/client'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import { ok } from '@/types/api'
@@ -10,7 +10,7 @@ import {
   deleteSkillCategoriesForDepartment,
   insertSkill,
   insertSkillCategory,
-} from '../dal/skills.server'
+} from '../dal/skills'
 import { saveSkillTreeSchema } from '../schema/save-skill-tree'
 
 export const saveSkillTreeFn = createServerFn({ method: 'POST' })

@@ -1,3 +1,4 @@
+import "@tanstack/react-start/server"
 import { AppError } from '@/lib/utils/error'
 import type { ApiSuccess } from '@/types/api'
 import { ok } from '@/types/api'

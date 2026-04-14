@@ -1,10 +1,11 @@
+import "@tanstack/react-start/server"
 import { cacheable } from '@/cache/cachable'
 import { Cache } from '@/cache/cache'
 import { CacheKeys } from '@/cache/keys'
 import { CacheTags } from '@/cache/tags'
-import { db } from '@/db/index.server'
+import { db } from '@/db/index'
 import { departmentProviderKeys } from '@/db/schema/departments'
-import { getDepartmentById } from '@/features/setup/dal/departments.server'
+import { getDepartmentById } from '@/features/setup/dal/departments'
 import type { KeyStatus, Provider } from '@/lib/constants/enums'
 import { MODEL_PROVIDER_MAP } from '@/lib/constants/enums'
 import { decrypt } from '@/lib/utils/crypto'

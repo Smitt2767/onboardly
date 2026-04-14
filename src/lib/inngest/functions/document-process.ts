@@ -3,15 +3,15 @@ import {
   insertDocumentChunks,
   updateDocumentProgress,
 } from '@/features/documents/dal/documents.dal'
-import { getDepartmentById } from '@/features/setup/dal/departments.server'
-import { getProviderKey } from '@/features/setup/dal/provider-keys.server'
+import { getDepartmentById } from '@/features/setup/dal/departments'
+import { getProviderKey } from '@/features/setup/dal/provider-keys'
 import { createAIProvider } from '@/lib/ai/factory'
 import { getBlobStore } from '@/lib/blobs/client'
 import { MODEL_PROVIDER_MAP } from '@/lib/constants/enums'
 import { decrypt } from '@/lib/utils/crypto'
 import { NonRetriableError } from 'inngest'
 import { randomUUID } from 'node:crypto'
-import { inngest } from '../client.server'
+import { inngest } from '../client'
 
 function approxTokens(text: string) {
   return Math.ceil(text.length / 4)

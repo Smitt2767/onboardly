@@ -1,4 +1,4 @@
-import { getSkillsWithEmbedStatus } from '@/features/skills/dal/skills.server'
+import { getSkillsWithEmbedStatus } from '@/features/skills/dal/skills'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import type { ApiSuccess } from '@/types/api'

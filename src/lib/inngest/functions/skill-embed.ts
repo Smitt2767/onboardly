@@ -1,18 +1,18 @@
-import { db } from '@/db/index.server'
-import { getDepartmentById } from '@/features/setup/dal/departments.server'
-import { getProviderKey } from '@/features/setup/dal/provider-keys.server'
+import { db } from '@/db/index'
+import { getDepartmentById } from '@/features/setup/dal/departments'
+import { getProviderKey } from '@/features/setup/dal/provider-keys'
 import {
   deleteSkillChunksBySkillId,
   getSkillById,
   insertSkillChunk,
   updateSkillEmbedStatus,
-} from '@/features/skills/dal/skills.server'
+} from '@/features/skills/dal/skills'
 import { createAIProvider } from '@/lib/ai/factory'
 import { MODEL_PROVIDER_MAP } from '@/lib/constants/enums'
 import { decrypt } from '@/lib/utils/crypto'
 import { NonRetriableError } from 'inngest'
 import { randomUUID } from 'node:crypto'
-import { inngest } from '../client.server'
+import { inngest } from '../client'
 
 export const skillEmbedFailure = inngest.createFunction(
   {

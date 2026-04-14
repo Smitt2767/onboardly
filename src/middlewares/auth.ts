@@ -1,5 +1,5 @@
-import { getDepartmentByIdFn, getSessionFn } from '@/lib/auth/auth-helpers.server'
-import type { auth } from '@/lib/auth/auth.server'
+import { getDepartmentByIdFn, getSessionFn } from '@/lib/auth/auth-helpers'
+import type { auth } from '@/lib/auth/auth'
 import { AppError } from '@/lib/utils/error'
 import { createMiddleware } from '@tanstack/react-start'
 

@@ -1,12 +1,12 @@
 import { Cache } from '@/cache/cache'
 import { CacheTags } from '@/cache/tags'
-import { db } from '@/db/index.server'
+import { db } from '@/db/index'
 import {
   deleteSkillChunksBySkillId,
   getSkillById,
   updateSkillEmbedStatus,
-} from '@/features/skills/dal/skills.server'
-import { inngest } from '@/lib/inngest/client.server'
+} from '@/features/skills/dal/skills'
+import { inngest } from '@/lib/inngest/client'
 import { AppError } from '@/lib/utils/error'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'

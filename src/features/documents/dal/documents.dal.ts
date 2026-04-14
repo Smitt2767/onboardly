@@ -1,4 +1,4 @@
-import { db } from '@/db/index.server'
+import { db } from '@/db/index'
 import { documentChunks, documents } from '@/db/schema/documents'
 import type { DocumentStatus } from '@/lib/constants/enums'
 import { count, eq } from 'drizzle-orm'

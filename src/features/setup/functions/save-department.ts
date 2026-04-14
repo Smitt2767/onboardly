@@ -2,8 +2,8 @@ import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middleware
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import { ok } from '@/types/api'
 import { createServerFn } from '@tanstack/react-start'
-import { updateDepartment } from '../dal/departments.server'
-import { deleteProviderKeysByDepartment } from '../dal/provider-keys.server'
+import { updateDepartment } from '../dal/departments'
+import { deleteProviderKeysByDepartment } from '../dal/provider-keys'
 import { saveDepartmentSchema } from '../schema/save-department'
 
 export const saveDepartmentFn = createServerFn({ method: 'POST' })

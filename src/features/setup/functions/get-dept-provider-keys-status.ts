@@ -2,7 +2,7 @@ import { AppError } from '@/lib/utils/error'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { ok } from '@/types/api'
 import { createServerFn } from '@tanstack/react-start'
-import { getProviderKeysStatus } from '../dal/provider-keys.server'
+import { getProviderKeysStatus } from '../dal/provider-keys'
 
 export const getDeptProviderKeysStatusFn = createServerFn({ method: 'GET' })
   .middleware([requireRoleMiddleware('team_lead'), requireDepartmentMiddleware()])

@@ -1,4 +1,5 @@
-import { db } from '@/db/index.server'
+import "@tanstack/react-start/server"
+import { db } from '@/db/index'
 import { env as clientEnv } from '@/lib/env/client'
 import { env } from '@/lib/env/server'
 import { redis } from '@/lib/redis/client'

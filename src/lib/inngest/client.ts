@@ -1,3 +1,4 @@
+import "@tanstack/react-start/server"
 import { env } from '@/lib/env/server'
 import { Inngest } from 'inngest'
 
