@@ -9,6 +9,7 @@ import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept
 import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
 import { testProviderKeyFn } from '@/features/setup/functions/test-provider-key'
 import { saveIntakeFormSchemaFn } from '@/features/setup/functions/save-intake-form-schema'
+import { generateInviteLinkFn } from '@/features/setup/functions/generate-invite-link'
 import type { SkillEmbedStatus } from '@/features/skills/functions/get-skill-tree-status'
 import { getSkillTreeStatusFn } from '@/features/skills/functions/get-skill-tree-status'
 import { retrySkillEmbedFn } from '@/features/skills/functions/retry-skill-embed'
@@ -897,6 +898,39 @@ function IntakeFormSchemaSave() {
   )
 }
 
+function GenerateInviteLink() {
+  const [result, setResult] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const generateInviteLink = useServerFn(generateInviteLinkFn)
+
+  async function handleGenerate() {
+    setLoading(true)
+    setResult(null)
+    try {
+      const res = await generateInviteLink({ data: { maxUses: 10 } })
+      setResult(JSON.stringify(res, null, 2))
+    } catch (err) {
+      setResult(err instanceof Error ? err.message : String(err))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
+      <h2>Invite Link — Generate</h2>
+      <button
+        onClick={handleGenerate}
+        disabled={loading}
+        style={{ padding: '6px 16px', cursor: 'pointer' }}
+      >
+        {loading ? 'Generating...' : 'Generate invite link (maxUses: 10)'}
+      </button>
+      {result && <pre style={{ fontSize: 12, marginTop: 8, overflow: 'auto' }}>{result}</pre>}
+    </div>
+  )
+}
+
 function App() {
   const { data: session } = useSession()
 
@@ -930,6 +964,8 @@ function App() {
       {session && <SkillTreeView />}
 
       {session && <IntakeFormSchemaSave />}
+
+      {session && <GenerateInviteLink />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>

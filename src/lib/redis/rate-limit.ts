@@ -67,6 +67,11 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(20, '1m'),
     prefix: 'rl:saveIntakeFormSchema',
   }),
+  generateInviteLink: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:generateInviteLink',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters
