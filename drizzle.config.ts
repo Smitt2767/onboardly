@@ -2,7 +2,7 @@ import { env } from '@/lib/env/server'
 import { defineConfig } from 'drizzle-kit'
 
 export default defineConfig({
-  schema: './src/db/schema/index.server.ts',
+  schema: './src/db/schema/index.ts',
   out: './src/db/migrations',
   dialect: 'postgresql',
   casing: 'snake_case',

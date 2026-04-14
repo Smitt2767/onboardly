@@ -18,7 +18,7 @@ export const retryDocumentFn = createServerFn({ method: 'POST' })
     requireRoleMiddleware('admin', 'team_lead'),
     requireDepartmentMiddleware(),
   ])
-  .inputValidator(z.object({ documentId: z.string().uuid() }))
+  .inputValidator(z.object({ documentId: z.uuid() }))
   .handler(async ({ data, context }): Promise<ApiSuccess<{ documentId: string }>> => {
     const { documentId } = data
     const { departmentId } = context

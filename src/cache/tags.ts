@@ -15,4 +15,8 @@ export const CacheTags = {
     all: () => generateCacheTag('skill-tree'),
     byDepartmentId: (departmentId: string) => generateCacheTag('skill-tree', departmentId),
   },
+  intakeFormSchema: {
+    byDepartmentId: (departmentId: string) =>
+      generateCacheTag('intake-form-schema', departmentId),
+  },
 } as const

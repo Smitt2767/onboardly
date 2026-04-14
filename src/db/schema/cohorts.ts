@@ -1,5 +1,5 @@
 import { COHORT_STATUSES } from '@/lib/constants/enums'
-import { index, integer, pgEnum, pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
+import { index, pgEnum, pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
 import { id, timestamps } from '../helpers'
 import { departments } from './departments'
 import { users } from './users'
@@ -55,9 +55,6 @@ export const inviteTokens = pgTable(
     cohortId: uuid()
       .notNull()
       .references(() => cohorts.id, { onDelete: 'cascade' }),
-    role: varchar({ length: 20 }).notNull().default('intern'),
-    maxUses: integer().notNull().default(10),
-    usesCount: integer().notNull().default(0),
     expiresAt: timestamp({ withTimezone: true }),
     createdBy: uuid()
       .notNull()

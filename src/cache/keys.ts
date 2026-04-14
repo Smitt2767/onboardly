@@ -13,4 +13,8 @@ export const CacheKeys = {
   skillTree: {
     byDepartmentId: (departmentId: string) => generateCacheKey('skill-tree', departmentId),
   },
+  intakeFormSchema: {
+    byDepartmentId: (departmentId: string) =>
+      generateCacheKey('intake-form-schema', departmentId),
+  },
 } as const

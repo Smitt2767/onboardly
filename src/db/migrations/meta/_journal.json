@@ -15,6 +15,20 @@
       "when": 1776003696809,
       "tag": "0001_round_patriot",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1776003700000,
+      "tag": "0002_remove_invite_token_uses",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1776006000000,
+      "tag": "0003_remove_invite_token_role",
+      "breakpoints": true
     }
   ]
 }

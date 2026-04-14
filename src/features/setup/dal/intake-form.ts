@@ -1,7 +1,11 @@
-import '@tanstack/react-start/server'
 import { db } from '@/db/index'
 import { intakeFormSchemas } from '@/db/schema/forms'
+import '@tanstack/react-start/server'
 import { eq } from 'drizzle-orm'
+import { cacheable } from '@/cache/cachable'
+import { Cache } from '@/cache/cache'
+import { CacheKeys } from '@/cache/keys'
+import { CacheTags } from '@/cache/tags'
 import type { IntakeField } from '../schema/save-intake-form-schema'
 
 export async function upsertIntakeFormSchema(departmentId: string, fields: IntakeField[]) {
@@ -14,11 +18,20 @@ export async function upsertIntakeFormSchema(departmentId: string, fields: Intak
     })
     .returning({ id: intakeFormSchemas.id })
 
+  await Cache.invalidateByTag(CacheTags.intakeFormSchema.byDepartmentId(departmentId))
+
   return row
 }
 
-export async function getIntakeFormSchemaByDepartment(departmentId: string) {
-  return db.query.intakeFormSchemas.findFirst({
-    where: eq(intakeFormSchemas.departmentId, departmentId),
-  })
-}
+export const getIntakeFormSchemaByDepartment = cacheable(
+  {
+    key: CacheKeys.intakeFormSchema.byDepartmentId,
+    tags: [CacheTags.intakeFormSchema.byDepartmentId],
+    ttl: 'oneDay',
+  },
+  async (departmentId: string) => {
+    return db.query.intakeFormSchemas.findFirst({
+      where: eq(intakeFormSchemas.departmentId, departmentId),
+    })
+  },
+)

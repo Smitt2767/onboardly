@@ -56,11 +56,11 @@ export const uploadDocumentSchema = z.object({
 })
 
 export const deleteDocumentSchema = z.object({
-  documentId: z.string().uuid(),
+  documentId: z.uuid(),
 })
 
 export const getDocumentContentSchema = z.object({
-  documentId: z.string().uuid(),
+  documentId: z.uuid(),
 })
 ```
 

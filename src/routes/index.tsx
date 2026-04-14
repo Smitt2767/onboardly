@@ -931,8 +931,10 @@ function GenerateInviteLink() {
   )
 }
 
+
 function App() {
   const { data: session } = useSession()
+  const isTeamLead = (session?.user as any)?.role === 'team_lead'
 
   return (
     <div style={{ maxWidth: 800, margin: '40px auto', padding: '0 16px' }}>
@@ -945,27 +947,27 @@ function App() {
 
       <SessionInfo />
 
-      {session && <CreateDepartmentForm />}
+      {isTeamLead && <CreateDepartmentForm />}
 
-      {session && <SaveProviderKeyForm />}
+      {isTeamLead && <SaveProviderKeyForm />}
 
-      {session && <DepartmentInfo />}
+      {isTeamLead && <DepartmentInfo />}
 
-      {session && <ActiveCohortSection />}
+      {isTeamLead && <ActiveCohortSection />}
 
-      {session && <ProviderKeysStatus />}
+      {isTeamLead && <ProviderKeysStatus />}
 
-      {session && <TestProviderKeyForm />}
+      {isTeamLead && <TestProviderKeyForm />}
 
-      {session && <DocumentUploadSection />}
+      {isTeamLead && <DocumentUploadSection />}
 
-      {session && <SkillTreeSave />}
+      {isTeamLead && <SkillTreeSave />}
 
-      {session && <SkillTreeView />}
+      {isTeamLead && <SkillTreeView />}
 
-      {session && <IntakeFormSchemaSave />}
+      {isTeamLead && <IntakeFormSchemaSave />}
 
-      {session && <GenerateInviteLink />}
+      {isTeamLead && <GenerateInviteLink />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
