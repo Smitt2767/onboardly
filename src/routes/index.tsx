@@ -32,10 +32,12 @@ function SignUpForm() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [inviteToken, setInviteToken] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    signUp.email({ name, email, password }).catch(console.error)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    signUp.email({ name, email, password, ...(inviteToken ? { inviteToken } : {}) } as any).catch(console.error)
   }
 
   return (
@@ -54,6 +56,11 @@ function SignUpForm() {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+        />
+        <input
+          placeholder="Invite token (optional)"
+          value={inviteToken}
+          onChange={(e) => setInviteToken(e.target.value)}
         />
         <button type="submit">Sign Up</button>
       </form>
@@ -907,7 +914,7 @@ function GenerateInviteLink() {
     setLoading(true)
     setResult(null)
     try {
-      const res = await generateInviteLink({ data: { maxUses: 10 } })
+      const res = await generateInviteLink({ data: {} })
       setResult(JSON.stringify(res, null, 2))
     } catch (err) {
       setResult(err instanceof Error ? err.message : String(err))
@@ -924,7 +931,7 @@ function GenerateInviteLink() {
         disabled={loading}
         style={{ padding: '6px 16px', cursor: 'pointer' }}
       >
-        {loading ? 'Generating...' : 'Generate invite link (maxUses: 10)'}
+        {loading ? 'Generating...' : 'Generate invite link'}
       </button>
       {result && <pre style={{ fontSize: 12, marginTop: 8, overflow: 'auto' }}>{result}</pre>}
     </div>

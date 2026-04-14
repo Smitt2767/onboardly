@@ -10,6 +10,6 @@ export const users = pgTable('users', {
   email: varchar({ length: 255 }).notNull().unique(),
   emailVerified: boolean().notNull().default(false),
   avatarUrl: text(),
-  role: roleEnum().notNull().default('intern'),
+  role: roleEnum().notNull().default('team_lead'),
   ...timestamps,
 })

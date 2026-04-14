@@ -87,6 +87,11 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(5, '1m'),
     prefix: 'rl:submitIntakeForm',
   }),
+  signupIntern: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, '1m'),
+    prefix: 'rl:signupIntern',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

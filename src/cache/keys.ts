@@ -17,4 +17,7 @@ export const CacheKeys = {
     byDepartmentId: (departmentId: string) =>
       generateCacheKey('intake-form-schema', departmentId),
   },
+  signup: {
+    deptByEmail: (email: string) => generateCacheKey('signup', 'dept', email),
+  },
 } as const
