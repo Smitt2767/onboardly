@@ -1,4 +1,6 @@
 import { getActiveCohortFn } from '@/features/cohort/functions/get-active-cohort'
+import { getIntakeFormSchemaFn } from '@/features/setup/functions/get-intake-form-schema'
+import { submitIntakeFormFn } from '@/features/setup/functions/submit-intake-form'
 import type { DocumentStatus } from '@/features/documents/functions/get-documents-status'
 import { getDocumentsStatusFn } from '@/features/documents/functions/get-documents-status'
 import { retryDocumentFn } from '@/features/documents/functions/retry-document'
@@ -946,6 +948,84 @@ function GenerateInviteLink() {
   )
 }
 
+function IntakeFormSection() {
+  const getSchema = useServerFn(getIntakeFormSchemaFn)
+  const submitForm = useServerFn(submitIntakeFormFn)
+  const [schema, setSchema] = useState<{ schemaId: string; fields: unknown[] } | null>(null)
+  const [answers, setAnswers] = useState<Record<string, string>>({})
+  const [timezone, setTimezone] = useState('Asia/Kolkata')
+  const [loading, setLoading] = useState(false)
+  const [result, setResult] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  const handleLoadSchema = async () => {
+    setError(null)
+    setResult(null)
+    try {
+      const res = await getSchema()
+      setSchema(res.data as { schemaId: string; fields: unknown[] })
+    } catch (err) {
+      setError(String(err))
+    }
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setError(null)
+    setResult(null)
+    try {
+      const res = await submitForm({ data: { answers, timezone } })
+      setResult(JSON.stringify(res, null, 2))
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
+      <h2>Intake Form (Intern)</h2>
+      <button onClick={handleLoadSchema} style={{ marginBottom: 12, padding: '4px 12px' }}>
+        Load Schema
+      </button>
+      {schema && (
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {(schema.fields as Array<{ id: string; label: string; type: string }>).map((field) => (
+            <div key={field.id}>
+              <label style={{ display: 'block', fontWeight: 600, marginBottom: 2 }}>
+                {field.label}
+              </label>
+              <input
+                placeholder={`Answer for ${field.id}`}
+                value={answers[field.id] ?? ''}
+                onChange={(e) => setAnswers((prev) => ({ ...prev, [field.id]: e.target.value }))}
+                style={{ width: '100%' }}
+              />
+            </div>
+          ))}
+          <div>
+            <label style={{ display: 'block', fontWeight: 600, marginBottom: 2 }}>Timezone</label>
+            <input
+              value={timezone}
+              onChange={(e) => setTimezone(e.target.value)}
+              style={{ width: '100%' }}
+            />
+          </div>
+          <button type="submit" disabled={loading} style={{ padding: '6px 16px' }}>
+            {loading ? 'Submitting...' : 'Submit Intake Form'}
+          </button>
+        </form>
+      )}
+      {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
+      {result && (
+        <pre style={{ fontSize: 12, marginTop: 8, overflow: 'auto' }}>{result}</pre>
+      )}
+    </div>
+  )
+}
+
 function App() {
   const { data: session } = useSession()
   const isTeamLead = (session?.user as any)?.role === 'team_lead'
@@ -982,6 +1062,8 @@ function App() {
       {isTeamLead && <IntakeFormSchemaSave />}
 
       {isTeamLead && <GenerateInviteLink />}
+
+      {!isTeamLead && session && <IntakeFormSection />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>

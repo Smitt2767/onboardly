@@ -1,7 +1,8 @@
+import type { DbOrTx } from '@/db/index'
 import { db } from '@/db/index'
-import { intakeFormSchemas } from '@/db/schema/forms'
+import { internProfiles, intakeFormSchemas } from '@/db/schema/forms'
 import '@tanstack/react-start/server'
-import { eq } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 import { cacheable } from '@/cache/cachable'
 import { Cache } from '@/cache/cache'
 import { CacheKeys } from '@/cache/keys'
@@ -35,3 +36,35 @@ export const getIntakeFormSchemaByDepartment = cacheable(
     })
   },
 )
+
+export async function insertInternProfile(
+  data: {
+    userId: string
+    departmentId: string
+    cohortId: string
+    schemaId: string
+    answers: Record<string, string | string[]>
+    timezone?: string
+  },
+  tx: DbOrTx = db,
+) {
+  const [row] = await tx
+    .insert(internProfiles)
+    .values({
+      userId: data.userId,
+      departmentId: data.departmentId,
+      cohortId: data.cohortId,
+      schemaId: data.schemaId,
+      answers: data.answers,
+      timezone: data.timezone ?? 'Asia/Kolkata',
+    })
+    .returning({ id: internProfiles.id })
+
+  return row
+}
+
+export async function getInternProfileByUserAndDept(userId: string, departmentId: string) {
+  return db.query.internProfiles.findFirst({
+    where: and(eq(internProfiles.userId, userId), eq(internProfiles.departmentId, departmentId)),
+  })
+}

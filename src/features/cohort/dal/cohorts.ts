@@ -45,6 +45,12 @@ export async function insertDepartmentMember(
   return member
 }
 
+export async function getDepartmentMemberByUserAndDept(userId: string, departmentId: string) {
+  return db.query.departmentMembers.findFirst({
+    where: and(eq(departmentMembers.userId, userId), eq(departmentMembers.departmentId, departmentId)),
+  })
+}
+
 export const getActiveCohortByDepartmentId = cacheable(
   {
     key: CacheKeys.cohort.activeByDepartmentId,
