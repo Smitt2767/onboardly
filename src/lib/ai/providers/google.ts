@@ -33,15 +33,25 @@ export class GoogleAIProvider implements IAIProvider {
     model,
     outputSchema,
   }: GenerateParams<TSchema>): Promise<TSchema extends SchemaInput ? unknown : string> {
-    const adapter = this.getChatAdapter(model)
-    const result = await chat({
-      adapter,
-      messages: [{ role: 'user', content: userPrompt }],
-      systemPrompts: [systemPrompt],
-      ...(outputSchema ? { outputSchema } : {}),
-      stream: false,
+    if (outputSchema) {
+      const adapter = this.getChatAdapter(model)
+      const result = await chat({
+        adapter,
+        messages: [{ role: 'user', content: userPrompt }],
+        systemPrompts: [systemPrompt],
+        outputSchema,
+        stream: false,
+      })
+      return result as TSchema extends SchemaInput ? unknown : string
+    }
+
+    const result = await this.genai.models.generateContent({
+      model,
+      contents: userPrompt,
+      config: { systemInstruction: systemPrompt },
     })
-    return result as TSchema extends SchemaInput ? unknown : string
+
+    return (result.text ?? '') as TSchema extends SchemaInput ? unknown : string
   }
 
   async test(model: GenerationModel): Promise<AITestResult> {

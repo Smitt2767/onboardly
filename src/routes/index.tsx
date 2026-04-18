@@ -7,6 +7,9 @@ import type { DocumentStatus } from '@/features/documents/functions/get-document
 import { getDocumentsStatusFn } from '@/features/documents/functions/get-documents-status'
 import { retryDocumentFn } from '@/features/documents/functions/retry-document'
 import { uploadDocumentFn } from '@/features/documents/functions/upload-document'
+import { generateLessonFn } from '@/features/learning/functions/generate-lesson'
+import type { LessonStatusEntry } from '@/features/learning/functions/get-lesson-status'
+import { getLessonStatusFn } from '@/features/learning/functions/get-lesson-status'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
 import { generateInviteLinkFn } from '@/features/setup/functions/generate-invite-link'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
@@ -1249,7 +1252,73 @@ function IntakeFormSection({ onSubmitted }: { onSubmitted: () => void }) {
   )
 }
 
-function CurriculumOutlineView({ outline }: { outline: Record<string, unknown> }) {
+function LessonStatusBadge({
+  skillId,
+  lessonStatuses,
+  onGenerate,
+  generating,
+}: {
+  skillId: string
+  lessonStatuses: LessonStatusEntry[]
+  onGenerate: (skillId: string) => void
+  generating: string | null
+}) {
+  const entry = lessonStatuses.find((s) => s.skillId === skillId)
+  const status = entry?.lessonStatus ?? 'not_generated'
+  const isGenerating = generating === skillId || status === 'generating'
+
+  if (isGenerating) {
+    return (
+      <span style={{ fontSize: 11, color: '#1e40af', fontStyle: 'italic' }}>Generating...</span>
+    )
+  }
+  if (status === 'ready') {
+    return (
+      <span
+        style={{
+          padding: '1px 8px',
+          borderRadius: 10,
+          fontSize: 11,
+          fontWeight: 600,
+          background: '#dcfce7',
+          color: '#166534',
+        }}
+      >
+        Ready
+      </span>
+    )
+  }
+  if (status === 'failed') {
+    return (
+      <button
+        onClick={() => onGenerate(skillId)}
+        style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer', color: '#991b1b' }}
+      >
+        Retry
+      </button>
+    )
+  }
+  return (
+    <button
+      onClick={() => onGenerate(skillId)}
+      style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+    >
+      Generate
+    </button>
+  )
+}
+
+function CurriculumOutlineView({
+  outline,
+  lessonStatuses,
+  onGenerateLesson,
+  generatingSkillId,
+}: {
+  outline: Record<string, unknown>
+  lessonStatuses: LessonStatusEntry[]
+  onGenerateLesson: (skillId: string) => void
+  generatingSkillId: string | null
+}) {
   type Week = {
     weekNumber: number
     theme: string
@@ -1393,7 +1462,7 @@ function CurriculumOutlineView({ outline }: { outline: Record<string, unknown> }
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
                       <thead>
                         <tr>
-                          {['Skill', 'Priority', 'Hours', 'Type', 'Note'].map((h) => (
+                          {['Skill', 'Priority', 'Hours', 'Type', 'Note', 'Lesson'].map((h) => (
                             <th
                               key={h}
                               style={{
@@ -1450,6 +1519,14 @@ function CurriculumOutlineView({ outline }: { outline: Record<string, unknown> }
                               }}
                             >
                               {skill.personalizedNote}
+                            </td>
+                            <td style={{ padding: '4px 8px' }}>
+                              <LessonStatusBadge
+                                skillId={skill.skillId}
+                                lessonStatuses={lessonStatuses}
+                                onGenerate={onGenerateLesson}
+                                generating={generatingSkillId}
+                              />
                             </td>
                           </tr>
                         ))}
@@ -1509,6 +1586,8 @@ function CurriculumSection() {
   const getJobStatus = useServerFn(getCurriculumJobStatusFn)
   const getCurriculum = useServerFn(getCurriculumFn)
   const triggerGeneration = useServerFn(triggerCurriculumGenerationFn)
+  const getLessonStatus = useServerFn(getLessonStatusFn)
+  const generateLesson = useServerFn(generateLessonFn)
 
   const [submitted, setSubmitted] = useState<boolean | null>(null)
   const [job, setJob] = useState<JobStatus>(null)
@@ -1517,9 +1596,21 @@ function CurriculumSection() {
     outline: Record<string, unknown>
     generatedAt: string
   } | null>(null)
+  const [lessonStatuses, setLessonStatuses] = useState<LessonStatusEntry[]>([])
+  const [generatingSkillId, setGeneratingSkillId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [triggering, setTriggering] = useState(false)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const lessonPollRef = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  const fetchLessonStatuses = useCallback(async () => {
+    try {
+      const res = await getLessonStatus()
+      setLessonStatuses(res.data)
+    } catch {
+      // non-critical, swallow
+    }
+  }, [getLessonStatus])
 
   const fetchStatus = useCallback(async () => {
     try {
@@ -1543,19 +1634,34 @@ function CurriculumSection() {
           clearInterval(pollRef.current)
           pollRef.current = null
         }
+        await fetchLessonStatuses()
+        lessonPollRef.current = setInterval(fetchLessonStatuses, 5000)
       }
     } catch (err) {
       setError(String(err))
     }
-  }, [getJobStatus, getCurriculum])
+  }, [getJobStatus, getCurriculum, fetchLessonStatuses])
 
   useEffect(() => {
     fetchStatus()
     pollRef.current = setInterval(fetchStatus, 3000)
     return () => {
       if (pollRef.current) clearInterval(pollRef.current)
+      if (lessonPollRef.current) clearInterval(lessonPollRef.current)
     }
   }, [fetchStatus])
+
+  const handleGenerateLesson = async (skillId: string) => {
+    setGeneratingSkillId(skillId)
+    try {
+      await generateLesson({ data: { skillId } })
+      await fetchLessonStatuses()
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setGeneratingSkillId(null)
+    }
+  }
 
   const handleTrigger = async () => {
     setTriggering(true)
@@ -1696,7 +1802,12 @@ function CurriculumSection() {
               {new Date(curriculum.generatedAt as string).toLocaleString()}
             </span>
           </div>
-          <CurriculumOutlineView outline={curriculum.outline} />
+          <CurriculumOutlineView
+            outline={curriculum.outline}
+            lessonStatuses={lessonStatuses}
+            onGenerateLesson={handleGenerateLesson}
+            generatingSkillId={generatingSkillId}
+          />
         </div>
       )}
     </div>

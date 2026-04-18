@@ -43,6 +43,13 @@
       "when": 1776182400000,
       "tag": "0005_remove_demo_completion_type",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1776502499160,
+      "tag": "0006_glorious_ricochet",
+      "breakpoints": true
     }
   ]
 }

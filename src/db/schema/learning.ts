@@ -27,7 +27,7 @@ export const lessons = pgTable(
     departmentId: uuid()
       .notNull()
       .references(() => departments.id, { onDelete: 'cascade' }),
-    content: jsonb().notNull(),
+    content: text().notNull(),
     version: integer().notNull().default(1),
     isRegenerate: boolean().notNull().default(false),
     regenerateNote: text(),

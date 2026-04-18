@@ -107,6 +107,16 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(3, '1m'),
     prefix: 'rl:triggerCurriculumGeneration',
   }),
+  generateLesson: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:generateLesson',
+  }),
+  getLessonStatus: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getLessonStatus',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters
