@@ -1,8 +1,9 @@
 import type { EmbeddingModel, GenerationModel } from '@/lib/constants/enums'
 import { GoogleGenAI } from '@google/genai'
 import { chat } from '@tanstack/ai'
+import type { SchemaInput } from '@tanstack/ai'
 import { createGeminiChat } from '@tanstack/ai-gemini'
-import type { AITestResult, IAIProvider } from '../types'
+import type { AITestResult, GenerateParams, IAIProvider } from '../types'
 
 export class GoogleAIProvider implements IAIProvider {
   private readonly apiKey: string
@@ -24,6 +25,23 @@ export class GoogleAIProvider implements IAIProvider {
     })
 
     return result.embeddings?.[0].values ?? []
+  }
+
+  async generate<TSchema extends SchemaInput | undefined = undefined>({
+    systemPrompt,
+    userPrompt,
+    model,
+    outputSchema,
+  }: GenerateParams<TSchema>): Promise<TSchema extends SchemaInput ? unknown : string> {
+    const adapter = this.getChatAdapter(model)
+    const result = await chat({
+      adapter,
+      messages: [{ role: 'user', content: userPrompt }],
+      systemPrompts: [systemPrompt],
+      ...(outputSchema ? { outputSchema } : {}),
+      stream: false,
+    })
+    return result as TSchema extends SchemaInput ? unknown : string
   }
 
   async test(model: GenerationModel): Promise<AITestResult> {

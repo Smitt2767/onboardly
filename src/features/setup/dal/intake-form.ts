@@ -68,3 +68,15 @@ export async function getInternProfileByUserAndDept(userId: string, departmentId
     where: and(eq(internProfiles.userId, userId), eq(internProfiles.departmentId, departmentId)),
   })
 }
+
+export async function getInternProfileByCohort(userId: string, cohortId: string) {
+  return db.query.internProfiles.findFirst({
+    where: and(eq(internProfiles.userId, userId), eq(internProfiles.cohortId, cohortId)),
+  })
+}
+
+export async function getIntakeFormSchemaById(schemaId: string) {
+  return db.query.intakeFormSchemas.findFirst({
+    where: eq(intakeFormSchemas.id, schemaId),
+  })
+}

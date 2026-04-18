@@ -1,4 +1,8 @@
 import { getActiveCohortFn } from '@/features/cohort/functions/get-active-cohort'
+import type { CurriculumResult } from '@/features/curriculum/functions/get-curriculum'
+import { getCurriculumFn } from '@/features/curriculum/functions/get-curriculum'
+import { getCurriculumJobStatusFn } from '@/features/curriculum/functions/get-curriculum-job-status'
+import { triggerCurriculumGenerationFn } from '@/features/curriculum/functions/trigger-curriculum-generation'
 import { getIntakeFormSchemaFn } from '@/features/setup/functions/get-intake-form-schema'
 import { submitIntakeFormFn } from '@/features/setup/functions/submit-intake-form'
 import type { DocumentStatus } from '@/features/documents/functions/get-documents-status'
@@ -948,19 +952,25 @@ function GenerateInviteLink() {
   )
 }
 
-function IntakeFormSection() {
+type JobStatus = {
+  id: string
+  status: 'pending' | 'processing' | 'complete' | 'failed'
+  step: string | null
+  progress: number
+  errorMessage: string | null
+} | null
+
+function IntakeFormSection({ onSubmitted }: { onSubmitted: () => void }) {
   const getSchema = useServerFn(getIntakeFormSchemaFn)
   const submitForm = useServerFn(submitIntakeFormFn)
   const [schema, setSchema] = useState<{ schemaId: string; fields: unknown[] } | null>(null)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [timezone, setTimezone] = useState('Asia/Kolkata')
   const [loading, setLoading] = useState(false)
-  const [result, setResult] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const handleLoadSchema = async () => {
     setError(null)
-    setResult(null)
     try {
       const res = await getSchema()
       setSchema(res.data as { schemaId: string; fields: unknown[] })
@@ -973,10 +983,9 @@ function IntakeFormSection() {
     e.preventDefault()
     setLoading(true)
     setError(null)
-    setResult(null)
     try {
-      const res = await submitForm({ data: { answers, timezone } })
-      setResult(JSON.stringify(res, null, 2))
+      await submitForm({ data: { answers, timezone } })
+      onSubmitted()
     } catch (err) {
       setError(String(err))
     } finally {
@@ -985,8 +994,7 @@ function IntakeFormSection() {
   }
 
   return (
-    <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
-      <h2>Intake Form (Intern)</h2>
+    <div>
       <button onClick={handleLoadSchema} style={{ marginBottom: 12, padding: '4px 12px' }}>
         Load Schema
       </button>
@@ -1019,8 +1027,396 @@ function IntakeFormSection() {
         </form>
       )}
       {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
-      {result && (
-        <pre style={{ fontSize: 12, marginTop: 8, overflow: 'auto' }}>{result}</pre>
+    </div>
+  )
+}
+
+function CurriculumOutlineView({ outline }: { outline: Record<string, unknown> }) {
+  type Week = {
+    weekNumber: number
+    theme: string
+    weeklyGoal: string
+    totalHoursThisWeek: number
+    encouragement: string
+    skills: Array<{
+      skillId: string
+      skillName: string
+      priority: string
+      adjustedHours: number
+      completionType: string
+      personalizedNote: string
+      dailyBreakdown: Array<{ day: string; task: string; durationMinutes: number }>
+    }>
+  }
+  type Outline = {
+    totalAvailableHours: number
+    totalSkillHours: number
+    pacingNote: string
+    weeks: Week[]
+    deferredSkills: Array<{ skillName: string; reason: string }>
+  }
+
+  const data = outline as Outline
+  const [expandedWeek, setExpandedWeek] = useState<number | null>(null)
+
+  return (
+    <div style={{ marginTop: 12 }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: 8,
+          marginBottom: 12,
+          fontSize: 13,
+        }}
+      >
+        {[
+          { label: 'AVAILABLE HOURS', value: `${data.totalAvailableHours}h` },
+          { label: 'SKILL HOURS', value: `${data.totalSkillHours}h` },
+          { label: 'WEEKS', value: String(data.weeks.length) },
+        ].map((stat) => (
+          <div key={stat.label} style={{ background: 'var(--color-muted)', padding: 8, borderRadius: 6, border: '1px solid var(--color-border)' }}>
+            <div style={{ color: 'var(--color-muted-foreground)', fontSize: 11, fontWeight: 600 }}>{stat.label}</div>
+            <div style={{ fontWeight: 700, fontSize: 18 }}>{stat.value}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ fontSize: 12, color: 'var(--color-muted-foreground)', marginBottom: 12, fontStyle: 'italic' }}>
+        {data.pacingNote}
+      </div>
+
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, marginBottom: 12 }}>
+        <thead>
+          <tr style={{ background: 'var(--color-muted)' }}>
+            {['Week', 'Theme', 'Goal', 'Hours', 'Skills', ''].map((h) => (
+              <th
+                key={h}
+                style={{
+                  textAlign: 'left',
+                  padding: '6px 8px',
+                  borderBottom: '1px solid var(--color-border)',
+                  color: 'var(--color-muted-foreground)',
+                  fontWeight: 600,
+                  fontSize: 11,
+                }}
+              >
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {data.weeks.map((week) => (
+            <>
+              <tr
+                key={week.weekNumber}
+                style={{ borderBottom: '1px solid var(--color-border)', cursor: 'pointer' }}
+                onClick={() =>
+                  setExpandedWeek(expandedWeek === week.weekNumber ? null : week.weekNumber)
+                }
+              >
+                <td style={{ padding: '6px 8px', fontWeight: 700 }}>W{week.weekNumber}</td>
+                <td style={{ padding: '6px 8px' }}>{week.theme}</td>
+                <td
+                  style={{
+                    padding: '6px 8px',
+                    maxWidth: 200,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {week.weeklyGoal}
+                </td>
+                <td style={{ padding: '6px 8px' }}>{week.totalHoursThisWeek}h</td>
+                <td style={{ padding: '6px 8px' }}>{week.skills.length}</td>
+                <td style={{ padding: '6px 8px', color: '#3b82f6', fontSize: 11 }}>
+                  {expandedWeek === week.weekNumber ? 'collapse' : 'expand'}
+                </td>
+              </tr>
+              {expandedWeek === week.weekNumber && (
+                <tr key={`${week.weekNumber}-detail`}>
+                  <td
+                    colSpan={6}
+                    style={{ padding: '8px 16px', background: 'var(--color-muted)', borderBottom: '1px solid var(--color-border)' }}
+                  >
+                    <div style={{ fontSize: 12, color: 'var(--color-muted-foreground)', marginBottom: 8, fontStyle: 'italic' }}>
+                      {week.encouragement}
+                    </div>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+                      <thead>
+                        <tr>
+                          {['Skill', 'Priority', 'Hours', 'Type', 'Note'].map((h) => (
+                            <th
+                              key={h}
+                              style={{
+                                textAlign: 'left',
+                                padding: '4px 8px',
+                                borderBottom: '1px solid var(--color-border)',
+                                color: 'var(--color-muted-foreground)',
+                                fontSize: 10,
+                                fontWeight: 600,
+                              }}
+                            >
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {week.skills.map((skill) => (
+                          <tr key={skill.skillId} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                            <td style={{ padding: '4px 8px', fontWeight: 600 }}>{skill.skillName}</td>
+                            <td style={{ padding: '4px 8px' }}>
+                              <span
+                                style={{
+                                  padding: '1px 6px',
+                                  borderRadius: 10,
+                                  fontSize: 10,
+                                  fontWeight: 600,
+                                  background: skill.priority === 'core' ? '#1e3a5f' : '#3d2e00',
+                                  color: skill.priority === 'core' ? '#93c5fd' : '#fcd34d',
+                                }}
+                              >
+                                {skill.priority}
+                              </span>
+                            </td>
+                            <td style={{ padding: '4px 8px' }}>{skill.adjustedHours}h</td>
+                            <td style={{ padding: '4px 8px', color: 'var(--color-muted-foreground)' }}>{skill.completionType}</td>
+                            <td
+                              style={{
+                                padding: '4px 8px',
+                                color: 'var(--color-muted-foreground)',
+                                maxWidth: 260,
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              {skill.personalizedNote}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              )}
+            </>
+          ))}
+        </tbody>
+      </table>
+
+      {data.deferredSkills.length > 0 && (
+        <div>
+          <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 4 }}>
+            Deferred Skills ({data.deferredSkills.length})
+          </div>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+            <thead>
+              <tr style={{ background: 'var(--color-muted)' }}>
+                {['Skill', 'Reason'].map((h) => (
+                  <th
+                    key={h}
+                    style={{
+                      textAlign: 'left',
+                      padding: '4px 8px',
+                      borderBottom: '1px solid var(--color-border)',
+                      color: 'var(--color-muted-foreground)',
+                      fontSize: 10,
+                      fontWeight: 600,
+                    }}
+                  >
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {data.deferredSkills.map((s) => (
+                <tr key={s.skillName} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                  <td style={{ padding: '4px 8px', fontWeight: 600 }}>{s.skillName}</td>
+                  <td style={{ padding: '4px 8px', color: 'var(--color-muted-foreground)' }}>{s.reason}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function CurriculumSection() {
+  const getJobStatus = useServerFn(getCurriculumJobStatusFn)
+  const getCurriculum = useServerFn(getCurriculumFn)
+  const triggerGeneration = useServerFn(triggerCurriculumGenerationFn)
+
+  const [submitted, setSubmitted] = useState<boolean | null>(null)
+  const [job, setJob] = useState<JobStatus>(null)
+  const [curriculum, setCurriculum] = useState<{ id: string; outline: Record<string, unknown>; generatedAt: string } | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [triggering, setTriggering] = useState(false)
+  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  const fetchStatus = useCallback(async () => {
+    try {
+      const res = await getJobStatus()
+      setSubmitted(res.data.submitted)
+      setJob(res.data.job as JobStatus)
+
+      if ((res.data.job as JobStatus)?.status === 'complete') {
+        const curr = await getCurriculum() as { data: CurriculumResult }
+        const raw = curr.data.curriculum
+        setCurriculum(raw ? { id: raw.id, outline: JSON.parse(raw.outlineJson) as Record<string, unknown>, generatedAt: raw.generatedAt } : null)
+        if (pollRef.current) {
+          clearInterval(pollRef.current)
+          pollRef.current = null
+        }
+      }
+    } catch (err) {
+      setError(String(err))
+    }
+  }, [getJobStatus, getCurriculum])
+
+  useEffect(() => {
+    fetchStatus()
+    pollRef.current = setInterval(fetchStatus, 3000)
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current)
+    }
+  }, [fetchStatus])
+
+  const handleTrigger = async () => {
+    setTriggering(true)
+    setError(null)
+    try {
+      await triggerGeneration({ data: undefined })
+      await fetchStatus()
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setTriggering(false)
+    }
+  }
+
+  const statusColor = (s: string) => {
+    if (s === 'complete') return { bg: '#dcfce7', text: '#166534' }
+    if (s === 'failed') return { bg: '#fee2e2', text: '#991b1b' }
+    if (s === 'processing') return { bg: '#dbeafe', text: '#1e40af' }
+    return { bg: '#fef9c3', text: '#854d0e' }
+  }
+
+  return (
+    <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>
+      <h2>Curriculum (Intern)</h2>
+
+      {error && <div style={{ color: 'red', marginBottom: 8 }}>{error}</div>}
+
+      {submitted === null && <div style={{ color: '#888', fontSize: 14 }}>Loading...</div>}
+
+      {submitted === false && (
+        <IntakeFormSection onSubmitted={() => { setSubmitted(true); fetchStatus() }} />
+      )}
+
+      {submitted === true && job && (
+        <div style={{ marginBottom: 16 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+            <thead>
+              <tr style={{ background: 'var(--color-muted)' }}>
+                {['Status', 'Current Step', 'Progress'].map((h) => (
+                  <th
+                    key={h}
+                    style={{
+                      textAlign: 'left',
+                      padding: '6px 8px',
+                      borderBottom: '1px solid var(--color-border)',
+                      color: 'var(--color-muted-foreground)',
+                      fontWeight: 600,
+                      fontSize: 11,
+                    }}
+                  >
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style={{ padding: '8px 8px' }}>
+                  <span
+                    style={{
+                      padding: '2px 8px',
+                      borderRadius: 12,
+                      fontSize: 11,
+                      fontWeight: 600,
+                      background: statusColor(job.status).bg,
+                      color: statusColor(job.status).text,
+                    }}
+                  >
+                    {job.status}
+                  </span>
+                </td>
+                <td style={{ padding: '8px 8px', color: 'var(--color-muted-foreground)' }}>{job.step ?? '—'}</td>
+                <td style={{ padding: '8px 8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <div
+                      style={{
+                        width: 120,
+                        height: 8,
+                        background: '#e5e7eb',
+                        borderRadius: 4,
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: `${job.progress}%`,
+                          height: '100%',
+                          background: job.status === 'complete' ? '#16a34a' : job.status === 'failed' ? '#ef4444' : '#3b82f6',
+                          borderRadius: 4,
+                          transition: 'width 0.3s',
+                        }}
+                      />
+                    </div>
+                    <span style={{ fontSize: 11 }}>{job.progress}%</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          {job.errorMessage && (
+            <div style={{ color: '#991b1b', fontSize: 12, marginTop: 8 }}>{job.errorMessage}</div>
+          )}
+        </div>
+      )}
+
+      {submitted === true && !job && (
+        <div>
+          <div style={{ color: '#888', fontSize: 14, marginBottom: 12 }}>
+            Intake form submitted. Ready to generate your curriculum.
+          </div>
+          <button
+            onClick={handleTrigger}
+            disabled={triggering}
+            style={{ padding: '6px 16px', cursor: 'pointer' }}
+          >
+            {triggering ? 'Starting...' : 'Generate Curriculum'}
+          </button>
+        </div>
+      )}
+
+      {curriculum && (
+        <div>
+          <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 4 }}>
+            Generated Curriculum
+            <span style={{ color: '#888', fontWeight: 400, marginLeft: 8, fontSize: 11 }}>
+              {new Date(curriculum.generatedAt as string).toLocaleString()}
+            </span>
+          </div>
+          <CurriculumOutlineView outline={curriculum.outline} />
+        </div>
       )}
     </div>
   )
@@ -1063,7 +1459,7 @@ function App() {
 
       {isTeamLead && <GenerateInviteLink />}
 
-      {!isTeamLead && session && <IntakeFormSection />}
+      {!isTeamLead && session && <CurriculumSection />}
 
       {session && (
         <div style={{ marginTop: 24, border: '1px solid #ccc', padding: 16, borderRadius: 8 }}>

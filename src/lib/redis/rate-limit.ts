@@ -92,6 +92,21 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(5, '1m'),
     prefix: 'rl:signupIntern',
   }),
+  getCurriculumJobStatus: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getCurriculumJobStatus',
+  }),
+  getCurriculum: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(20, '1m'),
+    prefix: 'rl:getCurriculum',
+  }),
+  triggerCurriculumGeneration: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(3, '1m'),
+    prefix: 'rl:triggerCurriculumGeneration',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters
