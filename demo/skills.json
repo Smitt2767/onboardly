@@ -15,37 +15,49 @@
           "id": "html-document-structure",
           "name": "Document Structure",
           "description": "Write valid HTML5 documents with correct DOCTYPE, head, and body",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 2
         },
         {
           "id": "html-semantic-tags",
           "name": "Semantic Tags",
           "description": "Use header, nav, main, article, section, aside, footer appropriately",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "quiz",
+          "estimatedHours": 2
         },
         {
           "id": "html-text-elements",
           "name": "Text & Inline Elements",
           "description": "Use headings, paragraphs, strong, em, links, and lists correctly",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 1
         },
         {
           "id": "html-images",
           "name": "Images & Media",
           "description": "Embed images with proper src, alt, and sizing attributes",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 1
         },
         {
           "id": "html-forms",
           "name": "Forms & Inputs",
           "description": "Build accessible forms using input types, labels, fieldsets, and validation attributes",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 3
         },
         {
           "id": "html-accessibility",
           "name": "Accessibility Basics",
           "description": "Write HTML that works with screen readers using ARIA attributes and semantic structure",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "written",
+          "estimatedHours": 3
         }
       ]
     },
@@ -62,43 +74,57 @@
           "id": "css-selectors",
           "name": "Selectors & Specificity",
           "description": "Target elements with element, class, ID, pseudo-class, and attribute selectors",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "quiz",
+          "estimatedHours": 2
         },
         {
           "id": "css-box-model",
           "name": "Box Model",
           "description": "Understand and control margin, border, padding, width, and box-sizing",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 2
         },
         {
           "id": "css-typography",
           "name": "Typography",
           "description": "Control font-family, size, weight, line-height, and color using rem units",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 1
         },
         {
           "id": "css-colors-backgrounds",
           "name": "Colors & Backgrounds",
           "description": "Apply colors using hex, rgb, hsl; use background images and gradients",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 1
         },
         {
           "id": "css-flexbox",
           "name": "Flexbox",
           "description": "Build one-dimensional layouts using flex-direction, justify-content, align-items, and flex grow",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 3
         },
         {
           "id": "css-grid",
           "name": "CSS Grid",
           "description": "Create two-dimensional layouts using grid-template-columns, grid-template-areas, and the fr unit",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 3
         },
         {
           "id": "css-responsive",
           "name": "Responsive Design",
           "description": "Apply mobile-first styling with media queries and fluid sizing",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 3
         }
       ]
     },
@@ -115,43 +141,57 @@
           "id": "js-variables-types",
           "name": "Variables & Data Types",
           "description": "Use const/let, understand strings, numbers, booleans, arrays, and objects",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "quiz",
+          "estimatedHours": 2
         },
         {
           "id": "js-operators-conditionals",
           "name": "Operators & Conditionals",
           "description": "Use comparison operators (===), logical operators, if/else, and ternary expressions",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 2
         },
         {
           "id": "js-functions",
           "name": "Functions & Arrow Functions",
           "description": "Declare and invoke functions, use parameters, return values, and arrow syntax",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "code",
+          "estimatedHours": 2
         },
         {
           "id": "js-arrays",
           "name": "Array Methods",
           "description": "Use map, filter, reduce, find, includes; understand immutability and spread",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 3
         },
         {
           "id": "js-objects",
           "name": "Objects & Destructuring",
           "description": "Create and access objects, use spread, destructuring, and Object methods",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "self_mark",
+          "estimatedHours": 3
         },
         {
           "id": "js-dom",
           "name": "DOM Manipulation",
           "description": "Select, read, modify, create, and remove elements using querySelector and classList",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 3
         },
         {
           "id": "js-events",
           "name": "Event Handling",
           "description": "Attach event listeners for click, submit, input; use event delegation and preventDefault",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 3
         }
       ]
     },
@@ -168,37 +208,49 @@
           "id": "react-jsx",
           "name": "JSX",
           "description": "Write JSX with expressions, conditional rendering, and correct attribute names",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "written",
+          "estimatedHours": 2
         },
         {
           "id": "react-components",
           "name": "Functional Components",
           "description": "Create reusable components that return JSX and compose them in a tree",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "code",
+          "estimatedHours": 2
         },
         {
           "id": "react-props",
           "name": "Props",
           "description": "Pass data into components via props, use default props, and pass children",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "code",
+          "estimatedHours": 2
         },
         {
           "id": "react-state",
           "name": "useState",
           "description": "Manage local component state, update it with setter functions, avoid direct mutation",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 3
         },
         {
           "id": "react-lists",
           "name": "Rendering Lists",
           "description": "Map arrays to JSX elements with unique key props",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 2
         },
         {
           "id": "react-effects",
           "name": "useEffect",
           "description": "Fetch data and run side effects after render with correct dependency arrays",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "code",
+          "estimatedHours": 3
         }
       ]
     },
@@ -215,37 +267,49 @@
           "id": "git-core-commands",
           "name": "Core Commands",
           "description": "Use git init, add, commit, status, log, and diff for everyday version control",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 2
         },
         {
           "id": "git-branching",
           "name": "Branching",
           "description": "Create, switch, and delete branches; understand when and why to branch",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 2
         },
         {
           "id": "git-remote",
           "name": "Remote Workflow",
           "description": "Clone repos, push branches, pull updates, and work with origin",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "self_mark",
+          "estimatedHours": 2
         },
         {
           "id": "git-pull-requests",
           "name": "Pull Requests",
           "description": "Open PRs on GitHub, write descriptions, respond to review feedback",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "written",
+          "estimatedHours": 2
         },
         {
           "id": "git-merge-conflicts",
           "name": "Merge Conflicts",
           "description": "Identify, understand, and resolve merge conflicts manually",
-          "level": "intermediate"
+          "level": "intermediate",
+          "completionType": "self_mark",
+          "estimatedHours": 3
         },
         {
           "id": "git-gitignore",
           "name": ".gitignore",
           "description": "Exclude secrets, build artifacts, and OS files from version control",
-          "level": "beginner"
+          "level": "beginner",
+          "completionType": "written",
+          "estimatedHours": 1
         }
       ]
     }

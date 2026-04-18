@@ -293,18 +293,6 @@ export const curriculumGenerate = inngest.createFunction(
       const profileBlock = buildProfilePromptBlock(fetchedData.profile.answers, fetchedData.fields)
       const skillTreeBlock = buildSkillTreePromptBlock(fetchedData.skillTree)
 
-      console.log({
-        systemPrompt: buildSystemPrompt(),
-        userPrompt: buildUserPrompt({
-          profileBlock,
-          skillTreeBlock,
-          totalAvailableHours: scheduleParams.totalAvailableHours,
-          totalSkillHours: scheduleParams.totalSkillHours,
-          hoursPerDay: scheduleParams.hoursPerDay,
-          onboardingWeeks: scheduleParams.onboardingWeeks,
-        }),
-      })
-
       const parsed = (await aiProvider.generate({
         systemPrompt: buildSystemPrompt(),
         userPrompt: buildUserPrompt({
@@ -337,12 +325,18 @@ export const curriculumGenerate = inngest.createFunction(
         skillTreeSnapshot: fetchedData.skillTree,
       })
 
+      const validSkillIds = new Set(
+        fetchedData.skillTree.flatMap((cat) => cat.skills.map((s) => s.id)),
+      )
+
       const progressRows = outline.weeks.flatMap((week) =>
-        week.skills.map((skill) => ({
-          internId,
-          skillId: skill.skillId,
-          weekNumber: week.weekNumber,
-        })),
+        week.skills
+          .filter((skill) => validSkillIds.has(skill.skillId))
+          .map((skill) => ({
+            internId,
+            skillId: skill.skillId,
+            weekNumber: week.weekNumber,
+          })),
       )
 
       await insertInternSkillProgressBatch(progressRows)

@@ -667,7 +667,7 @@ function SkillTreeSave() {
                   description:
                     'Use header, nav, main, article, section, aside, footer appropriately',
                   estimatedHours: 2,
-                  completionType: 'self_mark',
+                  completionType: 'quiz',
                   position: 1,
                 },
                 {
@@ -689,7 +689,7 @@ function SkillTreeSave() {
                   description:
                     'Build accessible forms using input types, labels, fieldsets, and validation attributes',
                   estimatedHours: 3,
-                  completionType: 'demo',
+                  completionType: 'code',
                   position: 4,
                 },
                 {
@@ -697,7 +697,7 @@ function SkillTreeSave() {
                   description:
                     'Write HTML that works with screen readers using ARIA attributes and semantic structure',
                   estimatedHours: 3,
-                  completionType: 'demo',
+                  completionType: 'written',
                   position: 5,
                 },
               ],
@@ -712,7 +712,7 @@ function SkillTreeSave() {
                   description:
                     'Target elements with element, class, ID, pseudo-class, and attribute selectors',
                   estimatedHours: 2,
-                  completionType: 'self_mark',
+                  completionType: 'quiz',
                   position: 0,
                 },
                 {
@@ -759,7 +759,7 @@ function SkillTreeSave() {
                   name: 'Responsive Design',
                   description: 'Apply mobile-first styling with media queries and fluid sizing',
                   estimatedHours: 3,
-                  completionType: 'demo',
+                  completionType: 'code',
                   position: 6,
                 },
               ],
@@ -774,7 +774,7 @@ function SkillTreeSave() {
                   description:
                     'Use const/let, understand strings, numbers, booleans, arrays, and objects',
                   estimatedHours: 2,
-                  completionType: 'self_mark',
+                  completionType: 'quiz',
                   position: 0,
                 },
                 {
@@ -837,7 +837,7 @@ function SkillTreeSave() {
                   description:
                     'Write JSX with expressions, conditional rendering, and correct attribute names',
                   estimatedHours: 2,
-                  completionType: 'self_mark',
+                  completionType: 'written',
                   position: 0,
                 },
                 {
@@ -899,28 +899,28 @@ function SkillTreeSave() {
                   description:
                     'Create, switch, and delete branches; understand when and why to branch',
                   estimatedHours: 2,
-                  completionType: 'demo',
+                  completionType: 'self_mark',
                   position: 1,
                 },
                 {
                   name: 'Remote Workflow',
                   description: 'Clone repos, push branches, pull updates, and work with origin',
                   estimatedHours: 2,
-                  completionType: 'demo',
+                  completionType: 'self_mark',
                   position: 2,
                 },
                 {
                   name: 'Pull Requests',
                   description: 'Open PRs on GitHub, write descriptions, respond to review feedback',
                   estimatedHours: 2,
-                  completionType: 'demo',
+                  completionType: 'written',
                   position: 3,
                 },
                 {
                   name: 'Merge Conflicts',
                   description: 'Identify, understand, and resolve merge conflicts manually',
                   estimatedHours: 3,
-                  completionType: 'demo',
+                  completionType: 'self_mark',
                   position: 4,
                 },
                 {
@@ -928,7 +928,7 @@ function SkillTreeSave() {
                   description:
                     'Exclude secrets, build artifacts, and OS files from version control',
                   estimatedHours: 1,
-                  completionType: 'self_mark',
+                  completionType: 'written',
                   position: 5,
                 },
               ],

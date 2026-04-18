@@ -61,7 +61,7 @@ export type CohortStatus = (typeof COHORT_STATUSES)[number]
 export const DOCUMENT_STATUSES = ['pending', 'processing', 'ready', 'failed'] as const
 export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number]
 
-export const COMPLETION_TYPES = ['quiz', 'code', 'written', 'demo', 'self_mark'] as const
+export const COMPLETION_TYPES = ['quiz', 'code', 'written', 'self_mark'] as const
 export type CompletionType = (typeof COMPLETION_TYPES)[number]
 
 export const JOB_STATUSES = ['pending', 'processing', 'complete', 'failed'] as const
