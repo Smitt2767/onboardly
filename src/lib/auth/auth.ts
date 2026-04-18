@@ -1,7 +1,6 @@
 import { Cache } from '@/cache/cache'
 import { CacheKeys } from '@/cache/keys'
 import { db } from '@/db/index'
-import { eq } from 'drizzle-orm'
 import { departmentMembers } from '@/db/schema/cohorts'
 import { users } from '@/db/schema/users'
 import { getValidInviteToken } from '@/features/setup/dal/invite-tokens'
@@ -13,6 +12,7 @@ import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { APIError, createAuthMiddleware } from 'better-auth/api'
 import { tanstackStartCookies } from 'better-auth/tanstack-start'
+import { eq } from 'drizzle-orm'
 
 type SignupDeptPayload = { departmentId: string; cohortId: string }
 
@@ -63,7 +63,7 @@ export const auth = betterAuth({
         type: 'string',
         required: false,
         defaultValue: null,
-        input: false,
+        input: true,
       },
     },
   },
@@ -98,7 +98,9 @@ export const auth = betterAuth({
     user: {
       create: {
         after: async (user) => {
-          const payload = await Cache.get<SignupDeptPayload>(CacheKeys.signup.deptByEmail(user.email))
+          const payload = await Cache.get<SignupDeptPayload>(
+            CacheKeys.signup.deptByEmail(user.email),
+          )
           if (!payload) return
 
           await Promise.all([

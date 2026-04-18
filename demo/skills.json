@@ -1,0 +1,339 @@
+{
+  "department": "Frontend",
+  "duration_weeks": 2,
+  "categories": [
+    {
+      "id": "html",
+      "name": "HTML",
+      "color": "#e34c26",
+      "week": 1,
+      "days": "1–2",
+      "description": "Structure and semantics of web pages",
+      "knowledgebase": ["01-html-basics.md", "02-html-forms.md"],
+      "skills": [
+        {
+          "id": "html-document-structure",
+          "name": "Document Structure",
+          "description": "Write valid HTML5 documents with correct DOCTYPE, head, and body",
+          "level": "beginner"
+        },
+        {
+          "id": "html-semantic-tags",
+          "name": "Semantic Tags",
+          "description": "Use header, nav, main, article, section, aside, footer appropriately",
+          "level": "beginner"
+        },
+        {
+          "id": "html-text-elements",
+          "name": "Text & Inline Elements",
+          "description": "Use headings, paragraphs, strong, em, links, and lists correctly",
+          "level": "beginner"
+        },
+        {
+          "id": "html-images",
+          "name": "Images & Media",
+          "description": "Embed images with proper src, alt, and sizing attributes",
+          "level": "beginner"
+        },
+        {
+          "id": "html-forms",
+          "name": "Forms & Inputs",
+          "description": "Build accessible forms using input types, labels, fieldsets, and validation attributes",
+          "level": "intermediate"
+        },
+        {
+          "id": "html-accessibility",
+          "name": "Accessibility Basics",
+          "description": "Write HTML that works with screen readers using ARIA attributes and semantic structure",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "color": "#264de4",
+      "week": 1,
+      "days": "3–5",
+      "description": "Styling, layout, and responsive design",
+      "knowledgebase": ["03-css-basics.md", "04-css-layout.md"],
+      "skills": [
+        {
+          "id": "css-selectors",
+          "name": "Selectors & Specificity",
+          "description": "Target elements with element, class, ID, pseudo-class, and attribute selectors",
+          "level": "beginner"
+        },
+        {
+          "id": "css-box-model",
+          "name": "Box Model",
+          "description": "Understand and control margin, border, padding, width, and box-sizing",
+          "level": "beginner"
+        },
+        {
+          "id": "css-typography",
+          "name": "Typography",
+          "description": "Control font-family, size, weight, line-height, and color using rem units",
+          "level": "beginner"
+        },
+        {
+          "id": "css-colors-backgrounds",
+          "name": "Colors & Backgrounds",
+          "description": "Apply colors using hex, rgb, hsl; use background images and gradients",
+          "level": "beginner"
+        },
+        {
+          "id": "css-flexbox",
+          "name": "Flexbox",
+          "description": "Build one-dimensional layouts using flex-direction, justify-content, align-items, and flex grow",
+          "level": "intermediate"
+        },
+        {
+          "id": "css-grid",
+          "name": "CSS Grid",
+          "description": "Create two-dimensional layouts using grid-template-columns, grid-template-areas, and the fr unit",
+          "level": "intermediate"
+        },
+        {
+          "id": "css-responsive",
+          "name": "Responsive Design",
+          "description": "Apply mobile-first styling with media queries and fluid sizing",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "color": "#f7df1e",
+      "week": 2,
+      "days": "1–3",
+      "description": "Core programming concepts and browser interaction",
+      "knowledgebase": ["05-javascript-basics.md", "06-javascript-dom.md"],
+      "skills": [
+        {
+          "id": "js-variables-types",
+          "name": "Variables & Data Types",
+          "description": "Use const/let, understand strings, numbers, booleans, arrays, and objects",
+          "level": "beginner"
+        },
+        {
+          "id": "js-operators-conditionals",
+          "name": "Operators & Conditionals",
+          "description": "Use comparison operators (===), logical operators, if/else, and ternary expressions",
+          "level": "beginner"
+        },
+        {
+          "id": "js-functions",
+          "name": "Functions & Arrow Functions",
+          "description": "Declare and invoke functions, use parameters, return values, and arrow syntax",
+          "level": "beginner"
+        },
+        {
+          "id": "js-arrays",
+          "name": "Array Methods",
+          "description": "Use map, filter, reduce, find, includes; understand immutability and spread",
+          "level": "intermediate"
+        },
+        {
+          "id": "js-objects",
+          "name": "Objects & Destructuring",
+          "description": "Create and access objects, use spread, destructuring, and Object methods",
+          "level": "intermediate"
+        },
+        {
+          "id": "js-dom",
+          "name": "DOM Manipulation",
+          "description": "Select, read, modify, create, and remove elements using querySelector and classList",
+          "level": "intermediate"
+        },
+        {
+          "id": "js-events",
+          "name": "Event Handling",
+          "description": "Attach event listeners for click, submit, input; use event delegation and preventDefault",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "color": "#61dafb",
+      "week": 2,
+      "days": "4",
+      "description": "Component-based UI development with React",
+      "knowledgebase": ["07-react-basics.md"],
+      "skills": [
+        {
+          "id": "react-jsx",
+          "name": "JSX",
+          "description": "Write JSX with expressions, conditional rendering, and correct attribute names",
+          "level": "beginner"
+        },
+        {
+          "id": "react-components",
+          "name": "Functional Components",
+          "description": "Create reusable components that return JSX and compose them in a tree",
+          "level": "beginner"
+        },
+        {
+          "id": "react-props",
+          "name": "Props",
+          "description": "Pass data into components via props, use default props, and pass children",
+          "level": "beginner"
+        },
+        {
+          "id": "react-state",
+          "name": "useState",
+          "description": "Manage local component state, update it with setter functions, avoid direct mutation",
+          "level": "intermediate"
+        },
+        {
+          "id": "react-lists",
+          "name": "Rendering Lists",
+          "description": "Map arrays to JSX elements with unique key props",
+          "level": "intermediate"
+        },
+        {
+          "id": "react-effects",
+          "name": "useEffect",
+          "description": "Fetch data and run side effects after render with correct dependency arrays",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git & GitHub",
+      "color": "#f05032",
+      "week": 2,
+      "days": "5",
+      "description": "Version control and collaborative development workflow",
+      "knowledgebase": ["08-git-github.md"],
+      "skills": [
+        {
+          "id": "git-core-commands",
+          "name": "Core Commands",
+          "description": "Use git init, add, commit, status, log, and diff for everyday version control",
+          "level": "beginner"
+        },
+        {
+          "id": "git-branching",
+          "name": "Branching",
+          "description": "Create, switch, and delete branches; understand when and why to branch",
+          "level": "beginner"
+        },
+        {
+          "id": "git-remote",
+          "name": "Remote Workflow",
+          "description": "Clone repos, push branches, pull updates, and work with origin",
+          "level": "beginner"
+        },
+        {
+          "id": "git-pull-requests",
+          "name": "Pull Requests",
+          "description": "Open PRs on GitHub, write descriptions, respond to review feedback",
+          "level": "intermediate"
+        },
+        {
+          "id": "git-merge-conflicts",
+          "name": "Merge Conflicts",
+          "description": "Identify, understand, and resolve merge conflicts manually",
+          "level": "intermediate"
+        },
+        {
+          "id": "git-gitignore",
+          "name": ".gitignore",
+          "description": "Exclude secrets, build artifacts, and OS files from version control",
+          "level": "beginner"
+        }
+      ]
+    }
+  ],
+  "curriculum_weeks": [
+    {
+      "week": 1,
+      "title": "Web Foundations: HTML & CSS",
+      "goal": "Build static, well-structured, and styled web pages from scratch",
+      "days": [
+        {
+          "day": 1,
+          "title": "HTML Structure & Semantics",
+          "topics": ["Document structure", "Semantic tags", "Text elements", "Links & images"],
+          "knowledgebase": "01-html-basics.md",
+          "deliverable": "Build a personal profile page using only HTML"
+        },
+        {
+          "day": 2,
+          "title": "HTML Forms",
+          "topics": ["Input types", "Labels & accessibility", "Validation attributes", "Fieldsets"],
+          "knowledgebase": "02-html-forms.md",
+          "deliverable": "Build an intern intake form with proper validation"
+        },
+        {
+          "day": 3,
+          "title": "CSS Fundamentals",
+          "topics": ["Selectors", "Box model", "Typography", "Colors & backgrounds"],
+          "knowledgebase": "03-css-basics.md",
+          "deliverable": "Style the profile page from Day 1 using an external stylesheet"
+        },
+        {
+          "day": 4,
+          "title": "Flexbox",
+          "topics": ["Flex container & items", "justify-content", "align-items", "flex-wrap", "gap"],
+          "knowledgebase": "04-css-layout.md",
+          "deliverable": "Build a responsive navigation bar and card row using Flexbox"
+        },
+        {
+          "day": 5,
+          "title": "CSS Grid & Responsive Design",
+          "topics": ["Grid columns & rows", "Template areas", "fr unit", "Media queries", "Mobile-first"],
+          "knowledgebase": "04-css-layout.md",
+          "deliverable": "Build a full dashboard layout using CSS Grid with a sidebar, main area, and header"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "JavaScript, React & Git",
+      "goal": "Add interactivity to pages, build React components, and collaborate using Git",
+      "days": [
+        {
+          "day": 1,
+          "title": "JavaScript Fundamentals",
+          "topics": ["Variables & data types", "Operators", "Conditionals", "Functions"],
+          "knowledgebase": "05-javascript-basics.md",
+          "deliverable": "Write a function that validates an email and returns feedback"
+        },
+        {
+          "day": 2,
+          "title": "Arrays & Objects",
+          "topics": ["Array methods: map, filter, reduce", "Destructuring", "Spread operator", "Loops"],
+          "knowledgebase": "05-javascript-basics.md",
+          "deliverable": "Build a script that processes a list of intern profiles and generates a summary"
+        },
+        {
+          "day": 3,
+          "title": "DOM & Events",
+          "topics": ["querySelector", "textContent & innerHTML", "classList", "Event listeners", "Event delegation"],
+          "knowledgebase": "06-javascript-dom.md",
+          "deliverable": "Build an interactive task list with add, toggle, and delete using vanilla JS"
+        },
+        {
+          "day": 4,
+          "title": "React Basics",
+          "topics": ["JSX", "Components & props", "useState", "Rendering lists", "useEffect"],
+          "knowledgebase": "07-react-basics.md",
+          "deliverable": "Rebuild the task list from Day 3 as a React app with components and state"
+        },
+        {
+          "day": 5,
+          "title": "Git & GitHub Workflow",
+          "topics": ["Core git commands", "Branching", "Pull requests", "Merge conflicts", ".gitignore"],
+          "knowledgebase": "08-git-github.md",
+          "deliverable": "Push the React task list to GitHub on a feature branch and open a pull request"
+        }
+      ]
+    }
+  ]
+}

@@ -3,8 +3,6 @@ import type { CurriculumResult } from '@/features/curriculum/functions/get-curri
 import { getCurriculumFn } from '@/features/curriculum/functions/get-curriculum'
 import { getCurriculumJobStatusFn } from '@/features/curriculum/functions/get-curriculum-job-status'
 import { triggerCurriculumGenerationFn } from '@/features/curriculum/functions/trigger-curriculum-generation'
-import { getIntakeFormSchemaFn } from '@/features/setup/functions/get-intake-form-schema'
-import { submitIntakeFormFn } from '@/features/setup/functions/submit-intake-form'
 import type { DocumentStatus } from '@/features/documents/functions/get-documents-status'
 import { getDocumentsStatusFn } from '@/features/documents/functions/get-documents-status'
 import { retryDocumentFn } from '@/features/documents/functions/retry-document'
@@ -13,8 +11,10 @@ import { createDepartmentFn } from '@/features/setup/functions/create-department
 import { generateInviteLinkFn } from '@/features/setup/functions/generate-invite-link'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
 import { getDeptProviderKeysStatusFn } from '@/features/setup/functions/get-dept-provider-keys-status'
+import { getIntakeFormSchemaFn } from '@/features/setup/functions/get-intake-form-schema'
 import { saveIntakeFormSchemaFn } from '@/features/setup/functions/save-intake-form-schema'
 import { saveDeptProviderKeyFn } from '@/features/setup/functions/save-provider-key'
+import { submitIntakeFormFn } from '@/features/setup/functions/submit-intake-form'
 import { testProviderKeyFn } from '@/features/setup/functions/test-provider-key'
 import type { SkillEmbedStatus } from '@/features/skills/functions/get-skill-tree-status'
 import { getSkillTreeStatusFn } from '@/features/skills/functions/get-skill-tree-status'
@@ -31,6 +31,9 @@ import {
 import { createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import demoIntakeForm from '../../demo/intake-form.json'
+import demoPrefillBeginner from '../../demo/intake-prefill-beginner.json'
+import demoPrefillIntermediate from '../../demo/intake-prefill-intermediate.json'
 
 export const Route = createFileRoute('/')({ component: App })
 
@@ -648,38 +651,285 @@ function SkillTreeSave() {
         data: {
           categories: [
             {
-              name: 'Week 1 — Team Foundations',
-              colour: '#4f46e5',
+              name: 'HTML',
+              colour: '#e34c26',
               position: 0,
               skills: [
                 {
-                  name: 'Understand team mission',
-                  description: 'Read the team charter and mission doc.',
-                  estimatedHours: 1,
+                  name: 'Document Structure',
+                  description: 'Write valid HTML5 documents with correct DOCTYPE, head, and body',
+                  estimatedHours: 2,
                   completionType: 'self_mark',
                   position: 0,
                 },
                 {
-                  name: 'Meet your team lead',
-                  description: 'Schedule and complete 1:1 intro with TL.',
-                  estimatedHours: 0.5,
-                  completionType: 'demo',
-                  tlNote: 'Confirm intern has met all team members.',
+                  name: 'Semantic Tags',
+                  description:
+                    'Use header, nav, main, article, section, aside, footer appropriately',
+                  estimatedHours: 2,
+                  completionType: 'self_mark',
                   position: 1,
+                },
+                {
+                  name: 'Text & Inline Elements',
+                  description: 'Use headings, paragraphs, strong, em, links, and lists correctly',
+                  estimatedHours: 1,
+                  completionType: 'self_mark',
+                  position: 2,
+                },
+                {
+                  name: 'Images & Media',
+                  description: 'Embed images with proper src, alt, and sizing attributes',
+                  estimatedHours: 1,
+                  completionType: 'self_mark',
+                  position: 3,
+                },
+                {
+                  name: 'Forms & Inputs',
+                  description:
+                    'Build accessible forms using input types, labels, fieldsets, and validation attributes',
+                  estimatedHours: 3,
+                  completionType: 'demo',
+                  position: 4,
+                },
+                {
+                  name: 'Accessibility Basics',
+                  description:
+                    'Write HTML that works with screen readers using ARIA attributes and semantic structure',
+                  estimatedHours: 3,
+                  completionType: 'demo',
+                  position: 5,
                 },
               ],
             },
             {
-              name: 'Week 2 — Technical Onboarding',
-              colour: '#0891b2',
+              name: 'CSS',
+              colour: '#264de4',
               position: 1,
               skills: [
                 {
-                  name: 'Set up local dev environment',
-                  description: 'Follow the setup guide in the repo README.',
+                  name: 'Selectors & Specificity',
+                  description:
+                    'Target elements with element, class, ID, pseudo-class, and attribute selectors',
+                  estimatedHours: 2,
+                  completionType: 'self_mark',
+                  position: 0,
+                },
+                {
+                  name: 'Box Model',
+                  description:
+                    'Understand and control margin, border, padding, width, and box-sizing',
+                  estimatedHours: 2,
+                  completionType: 'self_mark',
+                  position: 1,
+                },
+                {
+                  name: 'Typography',
+                  description:
+                    'Control font-family, size, weight, line-height, and color using rem units',
+                  estimatedHours: 1,
+                  completionType: 'self_mark',
+                  position: 2,
+                },
+                {
+                  name: 'Colors & Backgrounds',
+                  description:
+                    'Apply colors using hex, rgb, hsl; use background images and gradients',
+                  estimatedHours: 1,
+                  completionType: 'self_mark',
+                  position: 3,
+                },
+                {
+                  name: 'Flexbox',
+                  description:
+                    'Build one-dimensional layouts using flex-direction, justify-content, align-items, and flex grow',
+                  estimatedHours: 3,
+                  completionType: 'code',
+                  position: 4,
+                },
+                {
+                  name: 'CSS Grid',
+                  description:
+                    'Create two-dimensional layouts using grid-template-columns, grid-template-areas, and the fr unit',
+                  estimatedHours: 3,
+                  completionType: 'code',
+                  position: 5,
+                },
+                {
+                  name: 'Responsive Design',
+                  description: 'Apply mobile-first styling with media queries and fluid sizing',
+                  estimatedHours: 3,
+                  completionType: 'demo',
+                  position: 6,
+                },
+              ],
+            },
+            {
+              name: 'JavaScript',
+              colour: '#f7df1e',
+              position: 2,
+              skills: [
+                {
+                  name: 'Variables & Data Types',
+                  description:
+                    'Use const/let, understand strings, numbers, booleans, arrays, and objects',
+                  estimatedHours: 2,
+                  completionType: 'self_mark',
+                  position: 0,
+                },
+                {
+                  name: 'Operators & Conditionals',
+                  description:
+                    'Use comparison operators (===), logical operators, if/else, and ternary expressions',
+                  estimatedHours: 2,
+                  completionType: 'self_mark',
+                  position: 1,
+                },
+                {
+                  name: 'Functions & Arrow Functions',
+                  description:
+                    'Declare and invoke functions, use parameters, return values, and arrow syntax',
                   estimatedHours: 2,
                   completionType: 'code',
+                  position: 2,
+                },
+                {
+                  name: 'Array Methods',
+                  description:
+                    'Use map, filter, reduce, find, includes; understand immutability and spread',
+                  estimatedHours: 3,
+                  completionType: 'code',
+                  position: 3,
+                },
+                {
+                  name: 'Objects & Destructuring',
+                  description:
+                    'Create and access objects, use spread, destructuring, and Object methods',
+                  estimatedHours: 3,
+                  completionType: 'self_mark',
+                  position: 4,
+                },
+                {
+                  name: 'DOM Manipulation',
+                  description:
+                    'Select, read, modify, create, and remove elements using querySelector and classList',
+                  estimatedHours: 3,
+                  completionType: 'code',
+                  position: 5,
+                },
+                {
+                  name: 'Event Handling',
+                  description:
+                    'Attach event listeners for click, submit, input; use event delegation and preventDefault',
+                  estimatedHours: 3,
+                  completionType: 'code',
+                  position: 6,
+                },
+              ],
+            },
+            {
+              name: 'React',
+              colour: '#61dafb',
+              position: 3,
+              skills: [
+                {
+                  name: 'JSX',
+                  description:
+                    'Write JSX with expressions, conditional rendering, and correct attribute names',
+                  estimatedHours: 2,
+                  completionType: 'self_mark',
                   position: 0,
+                },
+                {
+                  name: 'Functional Components',
+                  description:
+                    'Create reusable components that return JSX and compose them in a tree',
+                  estimatedHours: 2,
+                  completionType: 'code',
+                  position: 1,
+                },
+                {
+                  name: 'Props',
+                  description:
+                    'Pass data into components via props, use default props, and pass children',
+                  estimatedHours: 2,
+                  completionType: 'code',
+                  position: 2,
+                },
+                {
+                  name: 'useState',
+                  description:
+                    'Manage local component state, update it with setter functions, avoid direct mutation',
+                  estimatedHours: 3,
+                  completionType: 'code',
+                  position: 3,
+                },
+                {
+                  name: 'Rendering Lists',
+                  description: 'Map arrays to JSX elements with unique key props',
+                  estimatedHours: 2,
+                  completionType: 'code',
+                  position: 4,
+                },
+                {
+                  name: 'useEffect',
+                  description:
+                    'Fetch data and run side effects after render with correct dependency arrays',
+                  estimatedHours: 3,
+                  completionType: 'code',
+                  position: 5,
+                },
+              ],
+            },
+            {
+              name: 'Git & GitHub',
+              colour: '#f05032',
+              position: 4,
+              skills: [
+                {
+                  name: 'Core Commands',
+                  description:
+                    'Use git init, add, commit, status, log, and diff for everyday version control',
+                  estimatedHours: 2,
+                  completionType: 'self_mark',
+                  position: 0,
+                },
+                {
+                  name: 'Branching',
+                  description:
+                    'Create, switch, and delete branches; understand when and why to branch',
+                  estimatedHours: 2,
+                  completionType: 'demo',
+                  position: 1,
+                },
+                {
+                  name: 'Remote Workflow',
+                  description: 'Clone repos, push branches, pull updates, and work with origin',
+                  estimatedHours: 2,
+                  completionType: 'demo',
+                  position: 2,
+                },
+                {
+                  name: 'Pull Requests',
+                  description: 'Open PRs on GitHub, write descriptions, respond to review feedback',
+                  estimatedHours: 2,
+                  completionType: 'demo',
+                  position: 3,
+                },
+                {
+                  name: 'Merge Conflicts',
+                  description: 'Identify, understand, and resolve merge conflicts manually',
+                  estimatedHours: 3,
+                  completionType: 'demo',
+                  position: 4,
+                },
+                {
+                  name: '.gitignore',
+                  description:
+                    'Exclude secrets, build artifacts, and OS files from version control',
+                  estimatedHours: 1,
+                  completionType: 'self_mark',
+                  position: 5,
                 },
               ],
             },
@@ -702,7 +952,7 @@ function SkillTreeSave() {
         disabled={loading}
         style={{ padding: '6px 16px', cursor: 'pointer' }}
       >
-        {loading ? 'Saving...' : 'Save demo tree (2 categories, 3 skills)'}
+        {loading ? 'Saving...' : 'Save demo tree (5 categories, 32 skills)'}
       </button>
       {result && <pre style={{ fontSize: 12, marginTop: 8, overflow: 'auto' }}>{result}</pre>}
     </div>
@@ -846,56 +1096,8 @@ function IntakeFormSchemaSave() {
   const handleSave = async () => {
     setLoading(true)
     try {
-      const res = await save({
-        data: {
-          fields: [
-            {
-              id: 'react-experience',
-              type: 'radio',
-              label: 'What is your experience with React?',
-              required: true,
-              options: [
-                'Never used it',
-                'Tried it briefly',
-                'Used it on projects',
-                '2+ years experience',
-              ],
-              aiHint: 'Compress React skills for advanced, expand and simplify for none.',
-            },
-            {
-              id: 'hours-per-day',
-              type: 'radio',
-              label: 'How many hours per day can you dedicate to learning?',
-              required: true,
-              options: ['1h', '2h', '3h', '4h', '5h', '6h'],
-              schedulingRole: 'hours_per_day',
-            },
-            {
-              id: 'tools',
-              type: 'checkbox',
-              label: 'Which tools are you already comfortable with?',
-              required: false,
-              options: ['Git', 'TypeScript', 'Tailwind CSS', 'SQL', 'Testing frameworks'],
-              aiHint: 'Skip or compress skills covering tools the intern already knows.',
-            },
-            {
-              id: 'goal',
-              type: 'long_text',
-              label: 'What do you most want to achieve by the end of onboarding?',
-              required: true,
-              aiHint: 'Reflect this goal in encouragement messages throughout the curriculum.',
-            },
-            {
-              id: 'worries',
-              type: 'long_text',
-              label: "Is there anything you're worried or nervous about?",
-              required: false,
-              aiHint:
-                "Acknowledge these worries in week encouragement messages — don't ignore them.",
-            },
-          ],
-        },
-      })
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const res = await save({ data: demoIntakeForm as any })
       setResult(JSON.stringify(res, null, 2))
     } catch (e) {
       setResult(String(e))
@@ -912,7 +1114,7 @@ function IntakeFormSchemaSave() {
         disabled={loading}
         style={{ padding: '6px 16px', cursor: 'pointer' }}
       >
-        {loading ? 'Saving...' : 'Save demo schema (5 fields)'}
+        {loading ? 'Saving...' : `Save demo schema (${demoIntakeForm.fields.length} fields)`}
       </button>
       {result && <pre style={{ fontSize: 12, marginTop: 8, overflow: 'auto' }}>{result}</pre>}
     </div>
@@ -1021,9 +1223,25 @@ function IntakeFormSection({ onSubmitted }: { onSubmitted: () => void }) {
               style={{ width: '100%' }}
             />
           </div>
-          <button type="submit" disabled={loading} style={{ padding: '6px 16px' }}>
-            {loading ? 'Submitting...' : 'Submit Intake Form'}
-          </button>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => setAnswers(demoPrefillBeginner.answers)}
+              style={{ padding: '6px 14px', opacity: 0.7 }}
+            >
+              Autofill: {demoPrefillBeginner.label}
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnswers(demoPrefillIntermediate.answers)}
+              style={{ padding: '6px 14px', opacity: 0.7 }}
+            >
+              Autofill: {demoPrefillIntermediate.label}
+            </button>
+            <button type="submit" disabled={loading} style={{ padding: '6px 16px', marginLeft: 'auto' }}>
+              {loading ? 'Submitting...' : 'Submit Intake Form'}
+            </button>
+          </div>
         </form>
       )}
       {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
@@ -1075,14 +1293,31 @@ function CurriculumOutlineView({ outline }: { outline: Record<string, unknown> }
           { label: 'SKILL HOURS', value: `${data.totalSkillHours}h` },
           { label: 'WEEKS', value: String(data.weeks.length) },
         ].map((stat) => (
-          <div key={stat.label} style={{ background: 'var(--color-muted)', padding: 8, borderRadius: 6, border: '1px solid var(--color-border)' }}>
-            <div style={{ color: 'var(--color-muted-foreground)', fontSize: 11, fontWeight: 600 }}>{stat.label}</div>
+          <div
+            key={stat.label}
+            style={{
+              background: 'var(--color-muted)',
+              padding: 8,
+              borderRadius: 6,
+              border: '1px solid var(--color-border)',
+            }}
+          >
+            <div style={{ color: 'var(--color-muted-foreground)', fontSize: 11, fontWeight: 600 }}>
+              {stat.label}
+            </div>
             <div style={{ fontWeight: 700, fontSize: 18 }}>{stat.value}</div>
           </div>
         ))}
       </div>
 
-      <div style={{ fontSize: 12, color: 'var(--color-muted-foreground)', marginBottom: 12, fontStyle: 'italic' }}>
+      <div
+        style={{
+          fontSize: 12,
+          color: 'var(--color-muted-foreground)',
+          marginBottom: 12,
+          fontStyle: 'italic',
+        }}
+      >
         {data.pacingNote}
       </div>
 
@@ -1139,9 +1374,20 @@ function CurriculumOutlineView({ outline }: { outline: Record<string, unknown> }
                 <tr key={`${week.weekNumber}-detail`}>
                   <td
                     colSpan={6}
-                    style={{ padding: '8px 16px', background: 'var(--color-muted)', borderBottom: '1px solid var(--color-border)' }}
+                    style={{
+                      padding: '8px 16px',
+                      background: 'var(--color-muted)',
+                      borderBottom: '1px solid var(--color-border)',
+                    }}
                   >
-                    <div style={{ fontSize: 12, color: 'var(--color-muted-foreground)', marginBottom: 8, fontStyle: 'italic' }}>
+                    <div
+                      style={{
+                        fontSize: 12,
+                        color: 'var(--color-muted-foreground)',
+                        marginBottom: 8,
+                        fontStyle: 'italic',
+                      }}
+                    >
                       {week.encouragement}
                     </div>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
@@ -1166,8 +1412,13 @@ function CurriculumOutlineView({ outline }: { outline: Record<string, unknown> }
                       </thead>
                       <tbody>
                         {week.skills.map((skill) => (
-                          <tr key={skill.skillId} style={{ borderBottom: '1px solid var(--color-border)' }}>
-                            <td style={{ padding: '4px 8px', fontWeight: 600 }}>{skill.skillName}</td>
+                          <tr
+                            key={skill.skillId}
+                            style={{ borderBottom: '1px solid var(--color-border)' }}
+                          >
+                            <td style={{ padding: '4px 8px', fontWeight: 600 }}>
+                              {skill.skillName}
+                            </td>
                             <td style={{ padding: '4px 8px' }}>
                               <span
                                 style={{
@@ -1183,7 +1434,11 @@ function CurriculumOutlineView({ outline }: { outline: Record<string, unknown> }
                               </span>
                             </td>
                             <td style={{ padding: '4px 8px' }}>{skill.adjustedHours}h</td>
-                            <td style={{ padding: '4px 8px', color: 'var(--color-muted-foreground)' }}>{skill.completionType}</td>
+                            <td
+                              style={{ padding: '4px 8px', color: 'var(--color-muted-foreground)' }}
+                            >
+                              {skill.completionType}
+                            </td>
                             <td
                               style={{
                                 padding: '4px 8px',
@@ -1237,7 +1492,9 @@ function CurriculumOutlineView({ outline }: { outline: Record<string, unknown> }
               {data.deferredSkills.map((s) => (
                 <tr key={s.skillName} style={{ borderBottom: '1px solid var(--color-border)' }}>
                   <td style={{ padding: '4px 8px', fontWeight: 600 }}>{s.skillName}</td>
-                  <td style={{ padding: '4px 8px', color: 'var(--color-muted-foreground)' }}>{s.reason}</td>
+                  <td style={{ padding: '4px 8px', color: 'var(--color-muted-foreground)' }}>
+                    {s.reason}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -1255,7 +1512,11 @@ function CurriculumSection() {
 
   const [submitted, setSubmitted] = useState<boolean | null>(null)
   const [job, setJob] = useState<JobStatus>(null)
-  const [curriculum, setCurriculum] = useState<{ id: string; outline: Record<string, unknown>; generatedAt: string } | null>(null)
+  const [curriculum, setCurriculum] = useState<{
+    id: string
+    outline: Record<string, unknown>
+    generatedAt: string
+  } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [triggering, setTriggering] = useState(false)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -1267,9 +1528,17 @@ function CurriculumSection() {
       setJob(res.data.job as JobStatus)
 
       if ((res.data.job as JobStatus)?.status === 'complete') {
-        const curr = await getCurriculum() as { data: CurriculumResult }
+        const curr = (await getCurriculum()) as { data: CurriculumResult }
         const raw = curr.data.curriculum
-        setCurriculum(raw ? { id: raw.id, outline: JSON.parse(raw.outlineJson) as Record<string, unknown>, generatedAt: raw.generatedAt } : null)
+        setCurriculum(
+          raw
+            ? {
+                id: raw.id,
+                outline: JSON.parse(raw.outlineJson) as Record<string, unknown>,
+                generatedAt: raw.generatedAt,
+              }
+            : null,
+        )
         if (pollRef.current) {
           clearInterval(pollRef.current)
           pollRef.current = null
@@ -1317,7 +1586,12 @@ function CurriculumSection() {
       {submitted === null && <div style={{ color: '#888', fontSize: 14 }}>Loading...</div>}
 
       {submitted === false && (
-        <IntakeFormSection onSubmitted={() => { setSubmitted(true); fetchStatus() }} />
+        <IntakeFormSection
+          onSubmitted={() => {
+            setSubmitted(true)
+            fetchStatus()
+          }}
+        />
       )}
 
       {submitted === true && job && (
@@ -1358,7 +1632,9 @@ function CurriculumSection() {
                     {job.status}
                   </span>
                 </td>
-                <td style={{ padding: '8px 8px', color: 'var(--color-muted-foreground)' }}>{job.step ?? '—'}</td>
+                <td style={{ padding: '8px 8px', color: 'var(--color-muted-foreground)' }}>
+                  {job.step ?? '—'}
+                </td>
                 <td style={{ padding: '8px 8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <div
@@ -1374,7 +1650,12 @@ function CurriculumSection() {
                         style={{
                           width: `${job.progress}%`,
                           height: '100%',
-                          background: job.status === 'complete' ? '#16a34a' : job.status === 'failed' ? '#ef4444' : '#3b82f6',
+                          background:
+                            job.status === 'complete'
+                              ? '#16a34a'
+                              : job.status === 'failed'
+                                ? '#ef4444'
+                                : '#3b82f6',
                           borderRadius: 4,
                           transition: 'width 0.3s',
                         }}

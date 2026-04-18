@@ -1,8 +1,8 @@
-import '@tanstack/react-start/server'
 import { AppError } from '@/lib/utils/error'
 import type { ApiSuccess } from '@/types/api'
 import { ok } from '@/types/api'
 import { createServerOnlyFn } from '@tanstack/react-start'
+import '@tanstack/react-start/server'
 import { Ratelimit } from '@upstash/ratelimit'
 import { redis } from './client'
 
@@ -29,7 +29,7 @@ export const rateLimiters = {
   }),
   uploadDocument: new Ratelimit({
     redis,
-    limiter: Ratelimit.slidingWindow(5, '1m'),
+    limiter: Ratelimit.slidingWindow(30, '1m'),
     prefix: 'rl:uploadDocument',
   }),
   getDocumentsStatus: new Ratelimit({

@@ -1,0 +1,13 @@
+{
+  "label": "Basic Knowledge",
+  "answers": {
+    "html-css-experience": "Built a few static pages",
+    "javascript-experience": "Know the basics (variables, functions)",
+    "react-experience": "Never used it",
+    "tools": "Git",
+    "hours-per-day": "6h",
+    "learning-style": "Hands-on coding and experimentation",
+    "goal": "I want to get comfortable with React and modern JavaScript so I can contribute to real frontend features on the team.",
+    "worries": "I understand the basics but I'm not confident with React or how everything fits together in a real project."
+  }
+}

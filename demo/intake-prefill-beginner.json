@@ -1,0 +1,13 @@
+{
+  "label": "Zero Knowledge",
+  "answers": {
+    "html-css-experience": "Never written HTML or CSS",
+    "javascript-experience": "Never used it",
+    "react-experience": "Never used it",
+    "tools": "",
+    "hours-per-day": "6h",
+    "learning-style": "Hands-on coding and experimentation",
+    "goal": "I want to build my first real web page and understand how modern frontend development works from scratch.",
+    "worries": "I'm worried that I'm too far behind everyone else and won't be able to keep up with the pace."
+  }
+}

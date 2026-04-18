@@ -1,0 +1,86 @@
+{
+  "fields": [
+    {
+      "id": "html-css-experience",
+      "type": "radio",
+      "label": "What is your experience with HTML & CSS?",
+      "required": true,
+      "options": [
+        "Never written HTML or CSS",
+        "Tried a tutorial or two",
+        "Built a few static pages",
+        "Comfortable with layouts and styling"
+      ],
+      "aiHint": "Compress HTML/CSS basics for experienced learners, expand and slow down for beginners."
+    },
+    {
+      "id": "javascript-experience",
+      "type": "radio",
+      "label": "How comfortable are you with JavaScript?",
+      "required": true,
+      "options": [
+        "Never used it",
+        "Know the basics (variables, functions)",
+        "Used it for DOM manipulation",
+        "Familiar with ES6+ and async patterns"
+      ],
+      "aiHint": "Skip introductory JS concepts for experienced learners; spend extra time on fundamentals for beginners."
+    },
+    {
+      "id": "react-experience",
+      "type": "radio",
+      "label": "What is your experience with React?",
+      "required": true,
+      "options": [
+        "Never used it",
+        "Tried it briefly",
+        "Used it on projects",
+        "2+ years experience"
+      ],
+      "aiHint": "Compress React skills for advanced learners, expand and simplify for those with no experience."
+    },
+    {
+      "id": "tools",
+      "type": "checkbox",
+      "label": "Which tools are you already comfortable with?",
+      "required": false,
+      "options": ["Git", "VS Code", "npm / Node.js", "TypeScript", "Tailwind CSS"],
+      "aiHint": "Skip or compress skills covering tools the intern already knows."
+    },
+    {
+      "id": "hours-per-day",
+      "type": "radio",
+      "label": "How many hours per day can you dedicate to learning?",
+      "required": true,
+      "options": ["1h", "2h", "3h", "4h", "5h", "6h"],
+      "schedulingRole": "hours_per_day"
+    },
+    {
+      "id": "learning-style",
+      "type": "radio",
+      "label": "How do you learn best?",
+      "required": true,
+      "options": [
+        "Reading documentation and articles",
+        "Watching video tutorials",
+        "Hands-on coding and experimentation",
+        "Working through guided exercises"
+      ],
+      "aiHint": "Tailor the tone of deliverable instructions to match the intern's preferred learning style."
+    },
+    {
+      "id": "goal",
+      "type": "long_text",
+      "label": "What do you most want to achieve by the end of onboarding?",
+      "required": true,
+      "aiHint": "Reflect this goal in encouragement messages and frame deliverables around it throughout the curriculum."
+    },
+    {
+      "id": "worries",
+      "type": "long_text",
+      "label": "Is there anything you're worried or nervous about?",
+      "required": false,
+      "aiHint": "Acknowledge these worries in week encouragement messages — don't ignore them."
+    }
+  ]
+}
