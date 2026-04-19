@@ -117,6 +117,31 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(60, '1m'),
     prefix: 'rl:getLessonStatus',
   }),
+  getLessonContent: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getLessonContent',
+  }),
+  generateQuiz: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:generateQuiz',
+  }),
+  getQuizStatuses: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getQuizStatuses',
+  }),
+  getQuizStatus: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getQuizStatus',
+  }),
+  submitQuiz: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:submitQuiz',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

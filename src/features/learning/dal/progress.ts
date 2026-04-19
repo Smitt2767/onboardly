@@ -14,6 +14,17 @@ export async function getLessonStatusesForIntern(
   return rows.map((r) => ({ skillId: r.skillId, lessonStatus: r.lessonStatus }))
 }
 
+export async function getQuizStatusesForIntern(
+  internId: string,
+): Promise<Array<{ skillId: string; quizStatus: string | null; status: string }>> {
+  const rows = await db.query.internSkillProgress.findMany({
+    where: eq(internSkillProgress.internId, internId),
+    columns: { skillId: true, quizStatus: true, status: true },
+  })
+
+  return rows.map((r) => ({ skillId: r.skillId, quizStatus: r.quizStatus, status: r.status }))
+}
+
 export async function getInternSkillProgress(internId: string, skillId: string) {
   return db.query.internSkillProgress.findFirst({
     where: and(eq(internSkillProgress.internId, internId), eq(internSkillProgress.skillId, skillId)),
@@ -33,6 +44,28 @@ export async function updateLessonStatus(
     .set({
       lessonStatus: data.lessonStatus,
       ...(data.status ? { status: data.status } : {}),
+      updatedAt: new Date(),
+    })
+    .where(and(eq(internSkillProgress.internId, internId), eq(internSkillProgress.skillId, skillId)))
+}
+
+export async function updateQuizStatus(
+  internId: string,
+  skillId: string,
+  data: {
+    quizStatus: LessonStatus
+    status?: SkillProgressStatus
+    score?: number
+    completedAt?: Date
+  },
+) {
+  await db
+    .update(internSkillProgress)
+    .set({
+      quizStatus: data.quizStatus,
+      ...(data.status ? { status: data.status } : {}),
+      ...(data.score !== undefined ? { score: data.score } : {}),
+      ...(data.completedAt ? { completedAt: data.completedAt } : {}),
       updatedAt: new Date(),
     })
     .where(and(eq(internSkillProgress.internId, internId), eq(internSkillProgress.skillId, skillId)))

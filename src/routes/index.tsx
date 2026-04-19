@@ -7,9 +7,16 @@ import type { DocumentStatus } from '@/features/documents/functions/get-document
 import { getDocumentsStatusFn } from '@/features/documents/functions/get-documents-status'
 import { retryDocumentFn } from '@/features/documents/functions/retry-document'
 import { uploadDocumentFn } from '@/features/documents/functions/upload-document'
+import type { ClientQuizQuestion } from '@/features/learning/dal/quizzes'
 import { generateLessonFn } from '@/features/learning/functions/generate-lesson'
+import { getLessonContentFn } from '@/features/learning/functions/get-lesson-content'
 import type { LessonStatusEntry } from '@/features/learning/functions/get-lesson-status'
 import { getLessonStatusFn } from '@/features/learning/functions/get-lesson-status'
+import { generateQuizFn } from '@/features/learning/functions/generate-quiz'
+import type { QuizStatusEntry } from '@/features/learning/functions/get-quiz-statuses'
+import { getQuizStatusesFn } from '@/features/learning/functions/get-quiz-statuses'
+import { getQuizStatusFn } from '@/features/learning/functions/get-quiz-status'
+import { submitQuizFn } from '@/features/learning/functions/submit-quiz'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
 import { generateInviteLinkFn } from '@/features/setup/functions/generate-invite-link'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
@@ -1257,11 +1264,13 @@ function LessonStatusBadge({
   lessonStatuses,
   onGenerate,
   generating,
+  onView,
 }: {
   skillId: string
   lessonStatuses: LessonStatusEntry[]
   onGenerate: (skillId: string) => void
   generating: string | null
+  onView: (skillId: string) => void
 }) {
   const entry = lessonStatuses.find((s) => s.skillId === skillId)
   const status = entry?.lessonStatus ?? 'not_generated'
@@ -1274,18 +1283,26 @@ function LessonStatusBadge({
   }
   if (status === 'ready') {
     return (
-      <span
-        style={{
-          padding: '1px 8px',
-          borderRadius: 10,
-          fontSize: 11,
-          fontWeight: 600,
-          background: '#dcfce7',
-          color: '#166534',
-        }}
-      >
-        Ready
-      </span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <span
+          style={{
+            padding: '1px 8px',
+            borderRadius: 10,
+            fontSize: 11,
+            fontWeight: 600,
+            background: '#dcfce7',
+            color: '#166534',
+          }}
+        >
+          Ready
+        </span>
+        <button
+          onClick={() => onView(skillId)}
+          style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+        >
+          View
+        </button>
+      </div>
     )
   }
   if (status === 'failed') {
@@ -1308,16 +1325,99 @@ function LessonStatusBadge({
   )
 }
 
+function QuizStatusBadge({
+  skillId,
+  completionType,
+  quizStatuses,
+  onGenerate,
+  generating,
+  onTake,
+}: {
+  skillId: string
+  completionType: string
+  quizStatuses: QuizStatusEntry[]
+  onGenerate: (skillId: string) => void
+  generating: string | null
+  onTake: (skillId: string) => void
+}) {
+  if (completionType !== 'quiz') return null
+
+  const entry = quizStatuses.find((s) => s.skillId === skillId)
+  const status = entry?.quizStatus ?? 'not_generated'
+  const isCompleted = entry?.status === 'completed'
+  const isGenerating = generating === skillId || status === 'generating'
+
+  if (isCompleted) {
+    return (
+      <span
+        style={{
+          padding: '1px 8px',
+          borderRadius: 10,
+          fontSize: 11,
+          fontWeight: 600,
+          background: '#dcfce7',
+          color: '#166534',
+        }}
+      >
+        Passed
+      </span>
+    )
+  }
+  if (isGenerating) {
+    return (
+      <span style={{ fontSize: 11, color: '#1e40af', fontStyle: 'italic' }}>Generating...</span>
+    )
+  }
+  if (status === 'ready') {
+    return (
+      <button
+        onClick={() => onTake(skillId)}
+        style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+      >
+        Take Quiz
+      </button>
+    )
+  }
+  if (status === 'failed') {
+    return (
+      <button
+        onClick={() => onGenerate(skillId)}
+        style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer', color: '#991b1b' }}
+      >
+        Retry Quiz
+      </button>
+    )
+  }
+  return (
+    <button
+      onClick={() => onGenerate(skillId)}
+      style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+    >
+      Start Quiz
+    </button>
+  )
+}
+
 function CurriculumOutlineView({
   outline,
   lessonStatuses,
   onGenerateLesson,
   generatingSkillId,
+  onViewLesson,
+  quizStatuses,
+  onGenerateQuiz,
+  generatingQuizSkillId,
+  onTakeQuiz,
 }: {
   outline: Record<string, unknown>
   lessonStatuses: LessonStatusEntry[]
   onGenerateLesson: (skillId: string) => void
   generatingSkillId: string | null
+  onViewLesson: (skillId: string) => void
+  quizStatuses: QuizStatusEntry[]
+  onGenerateQuiz: (skillId: string) => void
+  generatingQuizSkillId: string | null
+  onTakeQuiz: (skillId: string) => void
 }) {
   type Week = {
     weekNumber: number
@@ -1462,21 +1562,23 @@ function CurriculumOutlineView({
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
                       <thead>
                         <tr>
-                          {['Skill', 'Priority', 'Hours', 'Type', 'Note', 'Lesson'].map((h) => (
-                            <th
-                              key={h}
-                              style={{
-                                textAlign: 'left',
-                                padding: '4px 8px',
-                                borderBottom: '1px solid var(--color-border)',
-                                color: 'var(--color-muted-foreground)',
-                                fontSize: 10,
-                                fontWeight: 600,
-                              }}
-                            >
-                              {h}
-                            </th>
-                          ))}
+                          {['Skill', 'Priority', 'Hours', 'Type', 'Note', 'Lesson', 'Quiz'].map(
+                            (h) => (
+                              <th
+                                key={h}
+                                style={{
+                                  textAlign: 'left',
+                                  padding: '4px 8px',
+                                  borderBottom: '1px solid var(--color-border)',
+                                  color: 'var(--color-muted-foreground)',
+                                  fontSize: 10,
+                                  fontWeight: 600,
+                                }}
+                              >
+                                {h}
+                              </th>
+                            ),
+                          )}
                         </tr>
                       </thead>
                       <tbody>
@@ -1512,7 +1614,7 @@ function CurriculumOutlineView({
                               style={{
                                 padding: '4px 8px',
                                 color: 'var(--color-muted-foreground)',
-                                maxWidth: 260,
+                                maxWidth: 200,
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis',
                                 whiteSpace: 'nowrap',
@@ -1526,6 +1628,17 @@ function CurriculumOutlineView({
                                 lessonStatuses={lessonStatuses}
                                 onGenerate={onGenerateLesson}
                                 generating={generatingSkillId}
+                                onView={onViewLesson}
+                              />
+                            </td>
+                            <td style={{ padding: '4px 8px' }}>
+                              <QuizStatusBadge
+                                skillId={skill.skillId}
+                                completionType={skill.completionType}
+                                quizStatuses={quizStatuses}
+                                onGenerate={onGenerateQuiz}
+                                generating={generatingQuizSkillId}
+                                onTake={onTakeQuiz}
                               />
                             </td>
                           </tr>
@@ -1582,12 +1695,38 @@ function CurriculumOutlineView({
   )
 }
 
+type ActiveQuiz = {
+  skillId: string
+  skillName: string
+  quizId: string
+  questions: ClientQuizQuestion[]
+}
+
+type QuizResult = {
+  passed: boolean
+  score: number
+  percentage: number
+  weakAreas: string[]
+  feedback: Array<{
+    question: string
+    yourAnswerText: string
+    correctAnswerText: string
+    explanation: string
+    correct: boolean
+  }>
+}
+
 function CurriculumSection() {
   const getJobStatus = useServerFn(getCurriculumJobStatusFn)
   const getCurriculum = useServerFn(getCurriculumFn)
   const triggerGeneration = useServerFn(triggerCurriculumGenerationFn)
   const getLessonStatus = useServerFn(getLessonStatusFn)
   const generateLesson = useServerFn(generateLessonFn)
+  const getLessonContent = useServerFn(getLessonContentFn)
+  const getQuizStatuses = useServerFn(getQuizStatusesFn)
+  const generateQuiz = useServerFn(generateQuizFn)
+  const getQuizStatus = useServerFn(getQuizStatusFn)
+  const submitQuiz = useServerFn(submitQuizFn)
 
   const [submitted, setSubmitted] = useState<boolean | null>(null)
   const [job, setJob] = useState<JobStatus>(null)
@@ -1597,7 +1736,16 @@ function CurriculumSection() {
     generatedAt: string
   } | null>(null)
   const [lessonStatuses, setLessonStatuses] = useState<LessonStatusEntry[]>([])
+  const [quizStatuses, setQuizStatuses] = useState<QuizStatusEntry[]>([])
   const [generatingSkillId, setGeneratingSkillId] = useState<string | null>(null)
+  const [generatingQuizSkillId, setGeneratingQuizSkillId] = useState<string | null>(null)
+  const [viewingLesson, setViewingLesson] = useState<{ skillId: string; content: string } | null>(null)
+  const [lessonLoading, setLessonLoading] = useState(false)
+  const [activeQuiz, setActiveQuiz] = useState<ActiveQuiz | null>(null)
+  const [quizAnswers, setQuizAnswers] = useState<number[]>(Array(10).fill(-1))
+  const [quizResult, setQuizResult] = useState<QuizResult | null>(null)
+  const [quizLoading, setQuizLoading] = useState(false)
+  const [quizSubmitting, setQuizSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [triggering, setTriggering] = useState(false)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -1611,6 +1759,15 @@ function CurriculumSection() {
       // non-critical, swallow
     }
   }, [getLessonStatus])
+
+  const fetchQuizStatuses = useCallback(async () => {
+    try {
+      const res = await getQuizStatuses()
+      setQuizStatuses(res.data)
+    } catch {
+      // non-critical, swallow
+    }
+  }, [getQuizStatuses])
 
   const fetchStatus = useCallback(async () => {
     try {
@@ -1634,8 +1791,11 @@ function CurriculumSection() {
           clearInterval(pollRef.current)
           pollRef.current = null
         }
-        await fetchLessonStatuses()
-        lessonPollRef.current = setInterval(fetchLessonStatuses, 5000)
+        await Promise.all([fetchLessonStatuses(), fetchQuizStatuses()])
+        lessonPollRef.current = setInterval(
+          () => Promise.all([fetchLessonStatuses(), fetchQuizStatuses()]),
+          5000,
+        )
       }
     } catch (err) {
       setError(String(err))
@@ -1660,6 +1820,80 @@ function CurriculumSection() {
       setError(String(err))
     } finally {
       setGeneratingSkillId(null)
+    }
+  }
+
+  const handleViewLesson = async (skillId: string) => {
+    if (viewingLesson?.skillId === skillId) {
+      setViewingLesson(null)
+      return
+    }
+    setLessonLoading(true)
+    try {
+      const res = await getLessonContent({ data: { skillId } })
+      setViewingLesson({ skillId, content: res.data.content })
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setLessonLoading(false)
+    }
+  }
+
+  const handleGenerateQuiz = async (skillId: string) => {
+    setGeneratingQuizSkillId(skillId)
+    try {
+      await generateQuiz({ data: { skillId } })
+      await fetchQuizStatuses()
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setGeneratingQuizSkillId(null)
+    }
+  }
+
+  const handleTakeQuiz = async (skillId: string, skillName: string) => {
+    if (activeQuiz?.skillId === skillId) {
+      setActiveQuiz(null)
+      setQuizResult(null)
+      return
+    }
+    setQuizLoading(true)
+    setQuizResult(null)
+    try {
+      const res = await getQuizStatus({ data: { skillId } })
+      if (res.data.quizStatus === 'ready' && res.data.quiz) {
+        setActiveQuiz({
+          skillId,
+          skillName,
+          quizId: res.data.quiz.id,
+          questions: res.data.quiz.questions,
+        })
+        setQuizAnswers(Array(res.data.quiz.questions.length).fill(-1))
+      }
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setQuizLoading(false)
+    }
+  }
+
+  const handleSubmitQuiz = async () => {
+    if (!activeQuiz) return
+    setQuizSubmitting(true)
+    try {
+      const res = await submitQuiz({
+        data: {
+          skillId: activeQuiz.skillId,
+          quizId: activeQuiz.quizId,
+          answers: quizAnswers,
+        },
+      })
+      setQuizResult(res.data as QuizResult)
+      await fetchQuizStatuses()
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setQuizSubmitting(false)
     }
   }
 
@@ -1807,7 +2041,204 @@ function CurriculumSection() {
             lessonStatuses={lessonStatuses}
             onGenerateLesson={handleGenerateLesson}
             generatingSkillId={generatingSkillId}
+            onViewLesson={handleViewLesson}
+            quizStatuses={quizStatuses}
+            onGenerateQuiz={handleGenerateQuiz}
+            generatingQuizSkillId={generatingQuizSkillId}
+            onTakeQuiz={(skillId) => {
+              const allSkills = (curriculum.outline as any).weeks?.flatMap((w: any) => w.skills) ?? []
+              const skill = allSkills.find((s: any) => s.skillId === skillId)
+              handleTakeQuiz(skillId, skill?.skillName ?? skillId)
+            }}
           />
+          {quizLoading && (
+            <div style={{ color: '#888', fontSize: 13, marginTop: 12 }}>Loading quiz...</div>
+          )}
+          {activeQuiz && (
+            <div
+              style={{
+                marginTop: 16,
+                border: '1px solid var(--color-border, #ddd)',
+                borderRadius: 6,
+                padding: 16,
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: 12,
+                }}
+              >
+                <span style={{ fontWeight: 600, fontSize: 13 }}>
+                  Quiz — {activeQuiz.skillName}
+                  {!quizResult && (
+                    <span style={{ fontWeight: 400, color: '#888', marginLeft: 8, fontSize: 11 }}>
+                      {quizAnswers.filter((a) => a !== -1).length}/{activeQuiz.questions.length}{' '}
+                      answered
+                    </span>
+                  )}
+                </span>
+                <button
+                  onClick={() => {
+                    setActiveQuiz(null)
+                    setQuizResult(null)
+                  }}
+                  style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+                >
+                  Close
+                </button>
+              </div>
+
+              {quizResult ? (
+                <div>
+                  <div
+                    style={{
+                      marginBottom: 12,
+                      padding: 12,
+                      borderRadius: 6,
+                      background: quizResult.passed ? '#dcfce7' : '#fee2e2',
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontWeight: 700,
+                        fontSize: 15,
+                        color: quizResult.passed ? '#166534' : '#991b1b',
+                      }}
+                    >
+                      {quizResult.passed ? '✓ Passed!' : '✗ Failed'} — {quizResult.percentage}% (
+                      {quizResult.score}/{activeQuiz.questions.length})
+                    </div>
+                    {quizResult.weakAreas.length > 0 && (
+                      <div
+                        style={{ fontSize: 12, marginTop: 4, color: quizResult.passed ? '#166534' : '#991b1b' }}
+                      >
+                        Weak areas: {quizResult.weakAreas.join(', ')}
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {quizResult.feedback.map((f, i) => (
+                      <div
+                        key={i}
+                        style={{
+                          fontSize: 12,
+                          padding: 10,
+                          borderRadius: 4,
+                          background: f.correct ? '#f0fdf4' : '#fef2f2',
+                          border: `1px solid ${f.correct ? '#bbf7d0' : '#fecaca'}`,
+                        }}
+                      >
+                        <div style={{ fontWeight: 600, marginBottom: 4 }}>
+                          {i + 1}. {f.question}
+                        </div>
+                        <div>Your answer: {f.yourAnswerText}</div>
+                        {!f.correct && (
+                          <div style={{ color: '#166534' }}>Correct: {f.correctAnswerText}</div>
+                        )}
+                        <div style={{ color: '#555', marginTop: 4, fontStyle: 'italic' }}>
+                          {f.explanation}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  {activeQuiz.questions.map((q, qi) => (
+                    <div key={q.id} style={{ marginBottom: 16 }}>
+                      <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 6 }}>
+                        {qi + 1}. {q.question}
+                      </div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                        {q.options.map((opt, oi) => (
+                          <label
+                            key={oi}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'flex-start',
+                              gap: 6,
+                              cursor: 'pointer',
+                              fontSize: 13,
+                            }}
+                          >
+                            <input
+                              type="radio"
+                              name={`q-${q.id}`}
+                              checked={quizAnswers[qi] === oi}
+                              onChange={() =>
+                                setQuizAnswers((prev) => {
+                                  const next = [...prev]
+                                  next[qi] = oi
+                                  return next
+                                })
+                              }
+                              style={{ marginTop: 2 }}
+                            />
+                            {opt}
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                  <button
+                    onClick={handleSubmitQuiz}
+                    disabled={quizSubmitting || quizAnswers.some((a) => a === -1)}
+                    style={{ padding: '6px 16px', cursor: 'pointer', marginTop: 4 }}
+                  >
+                    {quizSubmitting
+                      ? 'Submitting...'
+                      : `Submit Quiz (${quizAnswers.filter((a) => a !== -1).length}/${activeQuiz.questions.length} answered)`}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {lessonLoading && (
+            <div style={{ color: '#888', fontSize: 13, marginTop: 12 }}>Loading lesson...</div>
+          )}
+          {viewingLesson && (
+            <div
+              style={{
+                marginTop: 16,
+                border: '1px solid var(--color-border, #ddd)',
+                borderRadius: 6,
+                padding: 16,
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: 12,
+                }}
+              >
+                <span style={{ fontWeight: 600, fontSize: 13 }}>Lesson Content</span>
+                <button
+                  onClick={() => setViewingLesson(null)}
+                  style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+                >
+                  Close
+                </button>
+              </div>
+              <pre
+                style={{
+                  margin: 0,
+                  fontSize: 12,
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
+                  fontFamily: 'inherit',
+                  lineHeight: 1.6,
+                }}
+              >
+                {viewingLesson.content}
+              </pre>
+            </div>
+          )}
         </div>
       )}
     </div>
