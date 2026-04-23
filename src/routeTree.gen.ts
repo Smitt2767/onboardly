@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as PocIndexRouteImport } from './routes/poc/index'
+import { Route as marketingIndexRouteImport } from './routes/(marketing)/index'
 import { Route as ApiInngestRouteImport } from './routes/api/inngest'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
+const PocIndexRoute = PocIndexRouteImport.update({
+  id: '/poc/',
+  path: '/poc/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const marketingIndexRoute = marketingIndexRouteImport.update({
+  id: '/(marketing)/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
@@ -30,42 +36,53 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/api/inngest': typeof ApiInngestRoute
+  '/': typeof marketingIndexRoute
+  '/poc/': typeof PocIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/api/inngest': typeof ApiInngestRoute
+  '/': typeof marketingIndexRoute
+  '/poc': typeof PocIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/api/inngest': typeof ApiInngestRoute
+  '/(marketing)/': typeof marketingIndexRoute
+  '/poc/': typeof PocIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/inngest' | '/api/auth/$'
+  fullPaths: '/api/inngest' | '/' | '/poc/' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/inngest' | '/api/auth/$'
-  id: '__root__' | '/' | '/api/inngest' | '/api/auth/$'
+  to: '/api/inngest' | '/' | '/poc' | '/api/auth/$'
+  id: '__root__' | '/api/inngest' | '/(marketing)/' | '/poc/' | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   ApiInngestRoute: typeof ApiInngestRoute
+  marketingIndexRoute: typeof marketingIndexRoute
+  PocIndexRoute: typeof PocIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/poc/': {
+      id: '/poc/'
+      path: '/poc'
+      fullPath: '/poc/'
+      preLoaderRoute: typeof PocIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(marketing)/': {
+      id: '/(marketing)/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof marketingIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/inngest': {
@@ -86,8 +103,9 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   ApiInngestRoute: ApiInngestRoute,
+  marketingIndexRoute: marketingIndexRoute,
+  PocIndexRoute: PocIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

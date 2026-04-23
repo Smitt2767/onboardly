@@ -9,16 +9,16 @@ import { retryDocumentFn } from '@/features/documents/functions/retry-document'
 import { uploadDocumentFn } from '@/features/documents/functions/upload-document'
 import type { ClientQuizQuestion } from '@/features/learning/dal/quizzes'
 import { generateLessonFn } from '@/features/learning/functions/generate-lesson'
+import { generateQuizFn } from '@/features/learning/functions/generate-quiz'
 import { getLessonContentFn } from '@/features/learning/functions/get-lesson-content'
 import type { LessonStatusEntry } from '@/features/learning/functions/get-lesson-status'
 import { getLessonStatusFn } from '@/features/learning/functions/get-lesson-status'
-import { generateQuizFn } from '@/features/learning/functions/generate-quiz'
+import { getQuizStatusFn } from '@/features/learning/functions/get-quiz-status'
 import type { QuizStatusEntry } from '@/features/learning/functions/get-quiz-statuses'
 import { getQuizStatusesFn } from '@/features/learning/functions/get-quiz-statuses'
-import { getQuizStatusFn } from '@/features/learning/functions/get-quiz-status'
+import { markSelfCompleteFn } from '@/features/learning/functions/mark-self-complete'
 import { submitQuizFn } from '@/features/learning/functions/submit-quiz'
 import { submitTaskFn } from '@/features/learning/functions/submit-task'
-import { markSelfCompleteFn } from '@/features/learning/functions/mark-self-complete'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
 import { generateInviteLinkFn } from '@/features/setup/functions/generate-invite-link'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
@@ -43,11 +43,11 @@ import {
 import { createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import demoIntakeForm from '../../demo/intake-form.json'
-import demoPrefillBeginner from '../../demo/intake-prefill-beginner.json'
-import demoPrefillIntermediate from '../../demo/intake-prefill-intermediate.json'
+import demoIntakeForm from '../../../demo/intake-form.json'
+import demoPrefillBeginner from '../../../demo/intake-prefill-beginner.json'
+import demoPrefillIntermediate from '../../../demo/intake-prefill-intermediate.json'
 
-export const Route = createFileRoute('/')({ component: App })
+export const Route = createFileRoute('/poc/')({ component: App })
 
 function SignUpForm() {
   const [name, setName] = useState('')
@@ -57,7 +57,7 @@ function SignUpForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-     
+
     signUp
       .email({ name, email, password, ...(inviteToken ? { inviteToken } : {}) } as any)
       .catch(console.error)
@@ -1108,7 +1108,6 @@ function IntakeFormSchemaSave() {
   const handleSave = async () => {
     setLoading(true)
     try {
-       
       const res = await save({ data: demoIntakeForm as any })
       setResult(JSON.stringify(res, null, 2))
     } catch (e) {
