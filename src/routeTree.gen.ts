@@ -9,11 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as PocIndexRouteImport } from './routes/poc/index'
 import { Route as marketingIndexRouteImport } from './routes/(marketing)/index'
 import { Route as ApiInngestRouteImport } from './routes/api/inngest'
+import { Route as authSignupIndexRouteImport } from './routes/(auth)/signup/index'
+import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
+const authRouteRoute = authRouteRouteImport.update({
+  id: '/(auth)',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PocIndexRoute = PocIndexRouteImport.update({
   id: '/poc/',
   path: '/poc/',
@@ -29,6 +36,16 @@ const ApiInngestRoute = ApiInngestRouteImport.update({
   path: '/api/inngest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const authSignupIndexRoute = authSignupIndexRouteImport.update({
+  id: '/signup/',
+  path: '/signup/',
+  getParentRoute: () => authRouteRoute,
+} as any)
+const authLoginIndexRoute = authLoginIndexRouteImport.update({
+  id: '/login/',
+  path: '/login/',
+  getParentRoute: () => authRouteRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -40,29 +57,51 @@ export interface FileRoutesByFullPath {
   '/': typeof marketingIndexRoute
   '/poc/': typeof PocIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/login/': typeof authLoginIndexRoute
+  '/signup/': typeof authSignupIndexRoute
 }
 export interface FileRoutesByTo {
   '/api/inngest': typeof ApiInngestRoute
   '/': typeof marketingIndexRoute
   '/poc': typeof PocIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/login': typeof authLoginIndexRoute
+  '/signup': typeof authSignupIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/(auth)': typeof authRouteRouteWithChildren
   '/api/inngest': typeof ApiInngestRoute
   '/(marketing)/': typeof marketingIndexRoute
   '/poc/': typeof PocIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/(auth)/login/': typeof authLoginIndexRoute
+  '/(auth)/signup/': typeof authSignupIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/api/inngest' | '/' | '/poc/' | '/api/auth/$'
+  fullPaths:
+    | '/api/inngest'
+    | '/'
+    | '/poc/'
+    | '/api/auth/$'
+    | '/login/'
+    | '/signup/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/api/inngest' | '/' | '/poc' | '/api/auth/$'
-  id: '__root__' | '/api/inngest' | '/(marketing)/' | '/poc/' | '/api/auth/$'
+  to: '/api/inngest' | '/' | '/poc' | '/api/auth/$' | '/login' | '/signup'
+  id:
+    | '__root__'
+    | '/(auth)'
+    | '/api/inngest'
+    | '/(marketing)/'
+    | '/poc/'
+    | '/api/auth/$'
+    | '/(auth)/login/'
+    | '/(auth)/signup/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  authRouteRoute: typeof authRouteRouteWithChildren
   ApiInngestRoute: typeof ApiInngestRoute
   marketingIndexRoute: typeof marketingIndexRoute
   PocIndexRoute: typeof PocIndexRoute
@@ -71,6 +110,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/(auth)': {
+      id: '/(auth)'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof authRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/poc/': {
       id: '/poc/'
       path: '/poc'
@@ -92,6 +138,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiInngestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(auth)/signup/': {
+      id: '/(auth)/signup/'
+      path: '/signup'
+      fullPath: '/signup/'
+      preLoaderRoute: typeof authSignupIndexRouteImport
+      parentRoute: typeof authRouteRoute
+    }
+    '/(auth)/login/': {
+      id: '/(auth)/login/'
+      path: '/login'
+      fullPath: '/login/'
+      preLoaderRoute: typeof authLoginIndexRouteImport
+      parentRoute: typeof authRouteRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -102,7 +162,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface authRouteRouteChildren {
+  authLoginIndexRoute: typeof authLoginIndexRoute
+  authSignupIndexRoute: typeof authSignupIndexRoute
+}
+
+const authRouteRouteChildren: authRouteRouteChildren = {
+  authLoginIndexRoute: authLoginIndexRoute,
+  authSignupIndexRoute: authSignupIndexRoute,
+}
+
+const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
+  authRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
+  authRouteRoute: authRouteRouteWithChildren,
   ApiInngestRoute: ApiInngestRoute,
   marketingIndexRoute: marketingIndexRoute,
   PocIndexRoute: PocIndexRoute,
