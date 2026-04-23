@@ -26,12 +26,12 @@ Make any element a flex container with `display: flex`. Its direct children beco
 
 ```css
 .container {
-  flex-direction: row;         /* default: left to right */
-  flex-direction: column;      /* top to bottom */
+  flex-direction: row; /* default: left to right */
+  flex-direction: column; /* top to bottom */
   flex-direction: row-reverse;
 
-  flex-wrap: nowrap;  /* default: all on one line */
-  flex-wrap: wrap;    /* items wrap to next line if needed */
+  flex-wrap: nowrap; /* default: all on one line */
+  flex-wrap: wrap; /* items wrap to next line if needed */
 }
 ```
 
@@ -42,7 +42,7 @@ Flexbox has a **main axis** (direction of flow) and a **cross axis** (perpendicu
 ```css
 .container {
   /* Main axis */
-  justify-content: flex-start;   /* default */
+  justify-content: flex-start; /* default */
   justify-content: center;
   justify-content: flex-end;
   justify-content: space-between; /* items spread out, no gaps at edges */
@@ -50,8 +50,8 @@ Flexbox has a **main axis** (direction of flow) and a **cross axis** (perpendicu
   justify-content: space-evenly;
 
   /* Cross axis */
-  align-items: stretch;   /* default: fill height */
-  align-items: center;    /* vertically centered */
+  align-items: stretch; /* default: fill height */
+  align-items: center; /* vertically centered */
   align-items: flex-start;
   align-items: flex-end;
   align-items: baseline;
@@ -59,6 +59,7 @@ Flexbox has a **main axis** (direction of flow) and a **cross axis** (perpendicu
 ```
 
 **Center anything:**
+
 ```css
 .center {
   display: flex;
@@ -71,7 +72,7 @@ Flexbox has a **main axis** (direction of flow) and a **cross axis** (perpendicu
 
 ```css
 .container {
-  gap: 16px;           /* all gaps */
+  gap: 16px; /* all gaps */
   row-gap: 16px;
   column-gap: 24px;
 }
@@ -81,12 +82,12 @@ Flexbox has a **main axis** (direction of flow) and a **cross axis** (perpendicu
 
 ```css
 .item {
-  flex: 1;      /* grow to fill available space equally */
-  flex: 2;      /* grow twice as much as flex: 1 siblings */
-  flex: none;   /* don't grow or shrink */
+  flex: 1; /* grow to fill available space equally */
+  flex: 2; /* grow twice as much as flex: 1 siblings */
+  flex: none; /* don't grow or shrink */
 
   align-self: center; /* override align-items for this item only */
-  order: -1;          /* reorder visually without changing HTML */
+  order: -1; /* reorder visually without changing HTML */
 }
 ```
 
@@ -153,8 +154,8 @@ By default, items fill left-to-right, top-to-bottom. You can override:
 
 ```css
 .hero {
-  grid-column: 1 / -1;  /* span all columns */
-  grid-row: 1 / 3;      /* span 2 rows */
+  grid-column: 1 / -1; /* span all columns */
+  grid-row: 1 / 3; /* span 2 rows */
 }
 
 .sidebar {
@@ -169,18 +170,26 @@ By default, items fill left-to-right, top-to-bottom. You can override:
 .layout {
   display: grid;
   grid-template-areas:
-    "header header"
-    "sidebar main"
-    "footer footer";
+    'header header'
+    'sidebar main'
+    'footer footer';
   grid-template-columns: 240px 1fr;
   grid-template-rows: 64px 1fr 48px;
   min-height: 100vh;
 }
 
-header  { grid-area: header; }
-aside   { grid-area: sidebar; }
-main    { grid-area: main; }
-footer  { grid-area: footer; }
+header {
+  grid-area: header;
+}
+aside {
+  grid-area: sidebar;
+}
+main {
+  grid-area: main;
+}
+footer {
+  grid-area: footer;
+}
 ```
 
 ---
@@ -188,7 +197,9 @@ footer  { grid-area: footer; }
 ## Responsive Design
 
 ### Viewport Meta Tag
+
 Always include in `<head>`:
+
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 ```
@@ -229,100 +240,120 @@ Always include in `<head>`:
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Layout</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Layout</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    body {
-      font-family: sans-serif;
-      background: #f8fafc;
-      color: #1a1a2e;
-    }
+      body {
+        font-family: sans-serif;
+        background: #f8fafc;
+        color: #1a1a2e;
+      }
 
-    .layout {
-      display: grid;
-      grid-template-areas:
-        "header header"
-        "sidebar main";
-      grid-template-columns: 200px 1fr;
-      grid-template-rows: 56px 1fr;
-      min-height: 100vh;
-    }
+      .layout {
+        display: grid;
+        grid-template-areas:
+          'header header'
+          'sidebar main';
+        grid-template-columns: 200px 1fr;
+        grid-template-rows: 56px 1fr;
+        min-height: 100vh;
+      }
 
-    header {
-      grid-area: header;
-      background: #1a1a2e;
-      color: white;
-      display: flex;
-      align-items: center;
-      padding: 0 24px;
-      font-weight: bold;
-      font-size: 1.1rem;
-    }
+      header {
+        grid-area: header;
+        background: #1a1a2e;
+        color: white;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
 
-    aside {
-      grid-area: sidebar;
-      background: #e8edf5;
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+      aside {
+        grid-area: sidebar;
+        background: #e8edf5;
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
 
-    aside a {
-      text-decoration: none;
-      color: #444;
-      padding: 8px 12px;
-      border-radius: 6px;
-    }
+      aside a {
+        text-decoration: none;
+        color: #444;
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
 
-    aside a:hover { background: #d0d9e8; }
+      aside a:hover {
+        background: #d0d9e8;
+      }
 
-    main {
-      grid-area: main;
-      padding: 32px;
-    }
+      main {
+        grid-area: main;
+        padding: 32px;
+      }
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+      }
 
-    .card {
-      background: white;
-      border-radius: 8px;
-      padding: 20px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-      text-align: center;
-    }
+      .card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
 
-    .card h3 { font-size: 1.8rem; color: #667eea; }
-  </style>
-</head>
-<body>
-  <div class="layout">
-    <header>Onboardly</header>
-    <aside>
-      <a href="#">Dashboard</a>
-      <a href="#">Curriculum</a>
-      <a href="#">Progress</a>
-      <a href="#">Team</a>
-    </aside>
-    <main>
-      <h1>Welcome back, Jane!</h1>
-      <div class="cards">
-        <div class="card"><h3>3</h3><p>Modules Done</p></div>
-        <div class="card"><h3>12</h3><p>Days Active</p></div>
-        <div class="card"><h3>85%</h3><p>Quiz Score</p></div>
-      </div>
-    </main>
-  </div>
-</body>
+      .card h3 {
+        font-size: 1.8rem;
+        color: #667eea;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <header>Onboardly</header>
+      <aside>
+        <a href="#">Dashboard</a>
+        <a href="#">Curriculum</a>
+        <a href="#">Progress</a>
+        <a href="#">Team</a>
+      </aside>
+      <main>
+        <h1>Welcome back, Jane!</h1>
+        <div class="cards">
+          <div class="card">
+            <h3>3</h3>
+            <p>Modules Done</p>
+          </div>
+          <div class="card">
+            <h3>12</h3>
+            <p>Days Active</p>
+          </div>
+          <div class="card">
+            <h3>85%</h3>
+            <p>Quiz Score</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
 </html>
 ```
 
@@ -337,6 +368,7 @@ Always include in `<head>`:
 5. When would you choose Grid over Flexbox?
 
 **Answers:**
+
 1. `justify-content` aligns along the main axis (row direction by default); `align-items` aligns along the cross axis (perpendicular).
 2. Three equal-width columns that share available space.
 3. Give it `flex: 2` while siblings have `flex: 1`.

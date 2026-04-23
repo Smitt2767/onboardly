@@ -32,7 +32,7 @@ export const submitQuizFn = createServerFn({ method: 'POST' })
     const quiz = await getActiveQuiz(user.id, data.skillId)
     if (!quiz || quiz.id !== data.quizId) throw AppError.notFound('Quiz not found.')
 
-    const questions = quiz.questions as unknown as QuizQuestion[]
+    const questions = quiz.questions as QuizQuestion[]
 
     if (data.answers.length !== questions.length) {
       throw AppError.badRequest('Answer count does not match question count.')

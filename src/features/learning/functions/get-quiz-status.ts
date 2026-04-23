@@ -33,7 +33,7 @@ export const getQuizStatusFn = createServerFn({ method: 'GET' })
     if (!quiz) return ok({ quizStatus: 'not_generated' as const, quiz: null })
 
     // Strip correct answers before sending to client
-    const questions = (quiz.questions as unknown as QuizQuestion[]).map(
+    const questions = (quiz.questions as QuizQuestion[]).map(
       ({ correctIndex: _ci, explanation: _ex, ...q }): ClientQuizQuestion => q,
     )
 

@@ -1,6 +1,14 @@
-import { archivePreviousLesson, getActiveLesson, insertLesson } from '@/features/learning/dal/lessons'
+import {
+  archivePreviousLesson,
+  getActiveLesson,
+  insertLesson,
+} from '@/features/learning/dal/lessons'
 import { updateLessonStatus } from '@/features/learning/dal/progress'
-import { mergeAndRerankChunks, searchDocumentChunks, searchSkillChunks } from '@/features/learning/dal/rag'
+import {
+  mergeAndRerankChunks,
+  searchDocumentChunks,
+  searchSkillChunks,
+} from '@/features/learning/dal/rag'
 import { getDepartmentById } from '@/features/setup/dal/departments'
 import { getInternProfileByUserAndDept } from '@/features/setup/dal/intake-form'
 import { getProviderKey } from '@/features/setup/dal/provider-keys'
@@ -96,7 +104,10 @@ function buildRagContextBlock(
   if (chunks.length === 0) return 'No relevant documentation found.'
 
   return chunks
-    .map((c, i) => `--- Source ${i + 1} (${c.source}, relevance: ${c.similarity.toFixed(2)}) ---\n${c.text}`)
+    .map(
+      (c, i) =>
+        `--- Source ${i + 1} (${c.source}, relevance: ${c.similarity.toFixed(2)}) ---\n${c.text}`,
+    )
     .join('\n\n')
 }
 
@@ -156,8 +167,10 @@ export const lessonGenerate = inngest.createFunction(
       const [embeddingProvider] = MODEL_PROVIDER_MAP[embeddingModel]
       const [generationProvider] = MODEL_PROVIDER_MAP[generationModel]
 
-      if (!embeddingProvider) throw new NonRetriableError(`No provider for embedding model ${embeddingModel}`)
-      if (!generationProvider) throw new NonRetriableError(`No provider for generation model ${generationModel}`)
+      if (!embeddingProvider)
+        throw new NonRetriableError(`No provider for embedding model ${embeddingModel}`)
+      if (!generationProvider)
+        throw new NonRetriableError(`No provider for generation model ${generationModel}`)
 
       const embeddingKey = await getProviderKey(departmentId, embeddingProvider)
       if (!embeddingKey) throw new NonRetriableError(`No API key for provider ${embeddingProvider}`)
@@ -166,7 +179,8 @@ export const lessonGenerate = inngest.createFunction(
         generationProvider === embeddingProvider
           ? embeddingKey
           : await getProviderKey(departmentId, generationProvider)
-      if (!generationKey) throw new NonRetriableError(`No API key for provider ${generationProvider}`)
+      if (!generationKey)
+        throw new NonRetriableError(`No API key for provider ${generationProvider}`)
 
       let previousVersion = 1
       if (isRegenerate) {
@@ -197,7 +211,10 @@ export const lessonGenerate = inngest.createFunction(
 
     // Step 2: RAG retrieval — embed skill query, search chunks
     const ragChunks = await step.run('rag-retrieval', async () => {
-      const embeddingAI = createAIProvider(fetchedData.embeddingProvider, fetchedData.embeddingApiKey)
+      const embeddingAI = createAIProvider(
+        fetchedData.embeddingProvider,
+        fetchedData.embeddingApiKey,
+      )
       if (!embeddingAI.embed) throw new NonRetriableError('Embedding not supported by provider')
 
       const query = [
@@ -220,8 +237,12 @@ export const lessonGenerate = inngest.createFunction(
 
     // Step 3: Call AI to generate lesson content
     const lessonContent = await step.run('call-ai', async () => {
-      const generationAI = createAIProvider(fetchedData.generationProvider, fetchedData.generationApiKey)
-      if (!generationAI.generate) throw new NonRetriableError('Generation not supported by provider')
+      const generationAI = createAIProvider(
+        fetchedData.generationProvider,
+        fetchedData.generationApiKey,
+      )
+      if (!generationAI.generate)
+        throw new NonRetriableError('Generation not supported by provider')
 
       const internProfile = buildInternProfileBlock(fetchedData.profile.answers)
       const ragContext = buildRagContextBlock(ragChunks)

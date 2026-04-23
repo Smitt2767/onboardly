@@ -344,14 +344,26 @@
         {
           "day": 4,
           "title": "Flexbox",
-          "topics": ["Flex container & items", "justify-content", "align-items", "flex-wrap", "gap"],
+          "topics": [
+            "Flex container & items",
+            "justify-content",
+            "align-items",
+            "flex-wrap",
+            "gap"
+          ],
           "knowledgebase": "04-css-layout.md",
           "deliverable": "Build a responsive navigation bar and card row using Flexbox"
         },
         {
           "day": 5,
           "title": "CSS Grid & Responsive Design",
-          "topics": ["Grid columns & rows", "Template areas", "fr unit", "Media queries", "Mobile-first"],
+          "topics": [
+            "Grid columns & rows",
+            "Template areas",
+            "fr unit",
+            "Media queries",
+            "Mobile-first"
+          ],
           "knowledgebase": "04-css-layout.md",
           "deliverable": "Build a full dashboard layout using CSS Grid with a sidebar, main area, and header"
         }
@@ -372,14 +384,25 @@
         {
           "day": 2,
           "title": "Arrays & Objects",
-          "topics": ["Array methods: map, filter, reduce", "Destructuring", "Spread operator", "Loops"],
+          "topics": [
+            "Array methods: map, filter, reduce",
+            "Destructuring",
+            "Spread operator",
+            "Loops"
+          ],
           "knowledgebase": "05-javascript-basics.md",
           "deliverable": "Build a script that processes a list of intern profiles and generates a summary"
         },
         {
           "day": 3,
           "title": "DOM & Events",
-          "topics": ["querySelector", "textContent & innerHTML", "classList", "Event listeners", "Event delegation"],
+          "topics": [
+            "querySelector",
+            "textContent & innerHTML",
+            "classList",
+            "Event listeners",
+            "Event delegation"
+          ],
           "knowledgebase": "06-javascript-dom.md",
           "deliverable": "Build an interactive task list with add, toggle, and delete using vanilla JS"
         },
@@ -393,7 +416,13 @@
         {
           "day": 5,
           "title": "Git & GitHub Workflow",
-          "topics": ["Core git commands", "Branching", "Pull requests", "Merge conflicts", ".gitignore"],
+          "topics": [
+            "Core git commands",
+            "Branching",
+            "Pull requests",
+            "Merge conflicts",
+            ".gitignore"
+          ],
           "knowledgebase": "08-git-github.md",
           "deliverable": "Push the React task list to GitHub on a feature branch and open a pull request"
         }

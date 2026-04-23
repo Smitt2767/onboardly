@@ -7,6 +7,7 @@
 ## Why Git?
 
 Git is version control — it tracks every change you make to code. You can:
+
 - See what changed and when
 - Undo mistakes
 - Work on features without breaking main code
@@ -18,16 +19,16 @@ GitHub hosts Git repositories online and adds collaboration features (pull reque
 
 ## Core Concepts
 
-| Term | Meaning |
-|------|---------|
-| **Repository (repo)** | A project folder tracked by Git |
-| **Commit** | A saved snapshot of your changes |
-| **Branch** | A parallel line of development |
-| **Merge** | Combining one branch into another |
-| **Remote** | The repo hosted online (e.g., on GitHub) |
-| **Clone** | Download a repo from remote to your machine |
-| **Push** | Upload your commits to the remote |
-| **Pull** | Download new commits from the remote |
+| Term                  | Meaning                                     |
+| --------------------- | ------------------------------------------- |
+| **Repository (repo)** | A project folder tracked by Git             |
+| **Commit**            | A saved snapshot of your changes            |
+| **Branch**            | A parallel line of development              |
+| **Merge**             | Combining one branch into another           |
+| **Remote**            | The repo hosted online (e.g., on GitHub)    |
+| **Clone**             | Download a repo from remote to your machine |
+| **Push**              | Upload your commits to the remote           |
+| **Pull**              | Download new commits from the remote        |
 
 ---
 
@@ -276,6 +277,7 @@ git branch -d feature/add-profile-page
 5. What should you put in `.gitignore` and why?
 
 **Answers:**
+
 1. `git add` stages changes (marks them to be included in the next commit). `git commit` saves those staged changes as a permanent snapshot.
 2. Branches let you develop features in isolation. If something breaks, `main` stays stable. Other team members aren't blocked.
 3. A request to merge your branch into another branch (usually `main`). It triggers code review before the code is accepted.

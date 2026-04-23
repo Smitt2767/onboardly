@@ -7,7 +7,11 @@ import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import { ok } from '@/types/api'
 import { createServerFn } from '@tanstack/react-start'
 import { insertCurriculumJob } from '../dal/curriculum-jobs'
-import { getInternProfileByUserAndDept, getIntakeFormSchemaByDepartment, insertInternProfile } from '../dal/intake-form'
+import {
+  getInternProfileByUserAndDept,
+  getIntakeFormSchemaByDepartment,
+  insertInternProfile,
+} from '../dal/intake-form'
 import { submitIntakeFormSchema } from '../schema/submit-intake-form'
 
 export const submitIntakeFormFn = createServerFn({ method: 'POST' })

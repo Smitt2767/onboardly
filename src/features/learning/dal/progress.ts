@@ -27,7 +27,10 @@ export async function getQuizStatusesForIntern(
 
 export async function getInternSkillProgress(internId: string, skillId: string) {
   return db.query.internSkillProgress.findFirst({
-    where: and(eq(internSkillProgress.internId, internId), eq(internSkillProgress.skillId, skillId)),
+    where: and(
+      eq(internSkillProgress.internId, internId),
+      eq(internSkillProgress.skillId, skillId),
+    ),
   })
 }
 
@@ -46,7 +49,29 @@ export async function updateLessonStatus(
       ...(data.status ? { status: data.status } : {}),
       updatedAt: new Date(),
     })
-    .where(and(eq(internSkillProgress.internId, internId), eq(internSkillProgress.skillId, skillId)))
+    .where(
+      and(eq(internSkillProgress.internId, internId), eq(internSkillProgress.skillId, skillId)),
+    )
+}
+
+export async function updateProgressStatus(
+  internId: string,
+  skillId: string,
+  data: {
+    status: SkillProgressStatus
+    completedAt?: Date
+  },
+) {
+  await db
+    .update(internSkillProgress)
+    .set({
+      status: data.status,
+      ...(data.completedAt ? { completedAt: data.completedAt } : {}),
+      updatedAt: new Date(),
+    })
+    .where(
+      and(eq(internSkillProgress.internId, internId), eq(internSkillProgress.skillId, skillId)),
+    )
 }
 
 export async function updateQuizStatus(
@@ -68,5 +93,7 @@ export async function updateQuizStatus(
       ...(data.completedAt ? { completedAt: data.completedAt } : {}),
       updatedAt: new Date(),
     })
-    .where(and(eq(internSkillProgress.internId, internId), eq(internSkillProgress.skillId, skillId)))
+    .where(
+      and(eq(internSkillProgress.internId, internId), eq(internSkillProgress.skillId, skillId)),
+    )
 }

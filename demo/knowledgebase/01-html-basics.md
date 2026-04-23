@@ -33,35 +33,44 @@ Every HTML document follows this template:
 ## Core Tags
 
 ### Headings
+
 ```html
 <h1>Page Title</h1>
 <h2>Section Title</h2>
 <h3>Sub-section</h3>
 ```
+
 Use only **one** `<h1>` per page. Headings communicate hierarchy to browsers and screen readers.
 
 ### Paragraphs & Text
+
 ```html
 <p>This is a paragraph.</p>
 <strong>Bold text</strong>
 <em>Italic text</em>
-<br /> <!-- line break -->
+<br />
+<!-- line break -->
 ```
 
 ### Links
+
 ```html
-<a href="https://example.com">Visit Example</a>
-<a href="/about">About Page</a>          <!-- relative link -->
-<a href="#section-id">Jump to section</a> <!-- anchor link -->
+<a href="https://example.com">Visit Example</a> <a href="/about">About Page</a>
+<!-- relative link -->
+<a href="#section-id">Jump to section</a>
+<!-- anchor link -->
 ```
 
 ### Images
+
 ```html
 <img src="photo.jpg" alt="A description of the photo" width="400" />
 ```
+
 The `alt` attribute is required for accessibility. Never leave it empty on meaningful images.
 
 ### Lists
+
 ```html
 <!-- Unordered (bulleted) -->
 <ul>
@@ -82,7 +91,7 @@ The `alt` attribute is required for accessibility. Never leave it empty on meani
 
 ## Semantic HTML
 
-Semantic tags tell browsers and assistive tools *what* a section is, not just how it looks.
+Semantic tags tell browsers and assistive tools _what_ a section is, not just how it looks.
 
 ```html
 <header>
@@ -108,15 +117,15 @@ Semantic tags tell browsers and assistive tools *what* a section is, not just ho
 </footer>
 ```
 
-| Tag | Purpose |
-|-----|---------|
-| `<header>` | Top of page or section |
-| `<nav>` | Navigation links |
-| `<main>` | Primary content (one per page) |
-| `<article>` | Self-contained content |
-| `<section>` | Thematic grouping |
-| `<aside>` | Supplementary content |
-| `<footer>` | Bottom of page or section |
+| Tag         | Purpose                        |
+| ----------- | ------------------------------ |
+| `<header>`  | Top of page or section         |
+| `<nav>`     | Navigation links               |
+| `<main>`    | Primary content (one per page) |
+| `<article>` | Self-contained content         |
+| `<section>` | Thematic grouping              |
+| `<aside>`   | Supplementary content          |
+| `<footer>`  | Bottom of page or section      |
 
 **Avoid using `<div>` and `<span>` when a semantic tag exists.** Divs and spans carry no meaning.
 
@@ -124,10 +133,10 @@ Semantic tags tell browsers and assistive tools *what* a section is, not just ho
 
 ## Block vs Inline Elements
 
-| Type | Behavior | Examples |
-|------|----------|---------|
-| Block | Starts on a new line, full width | `<p>`, `<h1>`, `<div>`, `<ul>` |
-| Inline | Flows within text | `<a>`, `<strong>`, `<span>`, `<img>` |
+| Type   | Behavior                         | Examples                             |
+| ------ | -------------------------------- | ------------------------------------ |
+| Block  | Starts on a new line, full width | `<p>`, `<h1>`, `<div>`, `<ul>`       |
+| Inline | Flows within text                | `<a>`, `<strong>`, `<span>`, `<img>` |
 
 ---
 
@@ -148,10 +157,7 @@ Create `profile.html` and add this content:
         <img src="https://i.pravatar.cc/100" alt="Profile photo" />
         <h1>Jane Doe</h1>
         <p><em>Frontend Intern</em></p>
-        <p>
-          Passionate about building great user experiences.
-          Currently learning HTML and CSS.
-        </p>
+        <p>Passionate about building great user experiences. Currently learning HTML and CSS.</p>
         <ul>
           <li>📍 Mumbai, India</li>
           <li>📧 jane@example.com</li>
@@ -176,6 +182,7 @@ Open this file in a browser. You should see a simple but structured profile.
 5. Which element should appear only once per page — `<header>` or `<main>`?
 
 **Answers:**
+
 1. Declares the document as HTML5 so browsers render it in standards mode.
 2. `<strong>` has semantic meaning (important text); `<b>` is purely visual.
 3. `<article>` tells search engines and screen readers the content is self-contained.

@@ -18,7 +18,9 @@ CSS (Cascading Style Sheets) controls how HTML looks. It handles colors, fonts, 
 
 <!-- 2. Internal (inside <head>) -->
 <style>
-  p { color: red; }
+  p {
+    color: red;
+  }
 </style>
 
 <!-- 3. Inline (avoid — hard to maintain) -->
@@ -35,30 +37,52 @@ Selectors target which HTML elements to style.
 
 ```css
 /* Element selector */
-p { color: gray; }
+p {
+  color: gray;
+}
 
 /* Class selector (reusable) */
-.card { background: white; }
+.card {
+  background: white;
+}
 
 /* ID selector (unique per page) */
-#header { background: navy; }
+#header {
+  background: navy;
+}
 
 /* Descendant: any <p> inside .card */
-.card p { font-size: 14px; }
+.card p {
+  font-size: 14px;
+}
 
 /* Direct child: <p> directly inside .card only */
-.card > p { font-weight: bold; }
+.card > p {
+  font-weight: bold;
+}
 
 /* Multiple selectors */
-h1, h2, h3 { font-family: sans-serif; }
+h1,
+h2,
+h3 {
+  font-family: sans-serif;
+}
 
 /* Attribute selector */
-input[type="email"] { border-color: blue; }
+input[type='email'] {
+  border-color: blue;
+}
 
 /* Pseudo-class (state) */
-a:hover { color: orange; }
-button:focus { outline: 2px solid blue; }
-li:first-child { font-weight: bold; }
+a:hover {
+  color: orange;
+}
+button:focus {
+  outline: 2px solid blue;
+}
+li:first-child {
+  font-weight: bold;
+}
 ```
 
 ---
@@ -86,17 +110,18 @@ Every element is a rectangular box with four layers:
 .box {
   width: 200px;
   height: 100px;
-  padding: 16px;          /* inside space */
+  padding: 16px; /* inside space */
   border: 2px solid black;
-  margin: 24px;           /* outside space */
+  margin: 24px; /* outside space */
 }
 ```
 
 **Shorthand order — Top Right Bottom Left (TRBL / "trouble"):**
+
 ```css
 margin: 10px 20px 10px 20px; /* top right bottom left */
-margin: 10px 20px;           /* top/bottom  left/right */
-margin: 10px;                /* all sides */
+margin: 10px 20px; /* top/bottom  left/right */
+margin: 10px; /* all sides */
 ```
 
 ### box-sizing
@@ -104,7 +129,9 @@ margin: 10px;                /* all sides */
 By default, `width` does not include padding or border, which is surprising. Fix this globally:
 
 ```css
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 ```
@@ -117,11 +144,11 @@ Now `width: 200px` means the full box is 200px — padding and border included.
 
 ```css
 .example {
-  color: red;                /* named color */
-  color: #e53e3e;            /* hex */
-  color: rgb(229, 62, 62);   /* RGB */
+  color: red; /* named color */
+  color: #e53e3e; /* hex */
+  color: rgb(229, 62, 62); /* RGB */
   color: rgba(229, 62, 62, 0.5); /* RGB + alpha (transparency) */
-  color: hsl(0, 75%, 57%);   /* hue saturation lightness */
+  color: hsl(0, 75%, 57%); /* hue saturation lightness */
 }
 ```
 
@@ -132,14 +159,14 @@ Now `width: 200px` means the full box is 200px — padding and border included.
 ```css
 body {
   font-family: 'Inter', sans-serif;
-  font-size: 16px;       /* base size */
-  line-height: 1.6;      /* spacing between lines — use unitless */
+  font-size: 16px; /* base size */
+  line-height: 1.6; /* spacing between lines — use unitless */
   color: #1a1a1a;
 }
 
 h1 {
-  font-size: 2rem;       /* 2x the base = 32px */
-  font-weight: 700;      /* bold */
+  font-size: 2rem; /* 2x the base = 32px */
+  font-weight: 700; /* bold */
   letter-spacing: -0.02em;
   text-align: center;
 }
@@ -156,6 +183,7 @@ h1 {
 ```
 
 **rem vs px vs em:**
+
 - `px` — fixed pixels
 - `rem` — relative to root font size (scales with user preferences)
 - `em` — relative to parent font size
@@ -170,7 +198,7 @@ Use `rem` for font sizes and spacing in real projects.
 .hero {
   background-color: #1a1a2e;
   background-image: url('hero.jpg');
-  background-size: cover;        /* fill the box */
+  background-size: cover; /* fill the box */
   background-position: center;
   background-repeat: no-repeat;
 }
@@ -187,7 +215,7 @@ Use `rem` for font sizes and spacing in real projects.
 ```css
 .card {
   border: 1px solid #e2e8f0;
-  border-radius: 8px;            /* rounded corners */
+  border-radius: 8px; /* rounded corners */
 
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   /* offset-x  offset-y  blur  color */
@@ -202,7 +230,9 @@ Add `styles.css` to the profile card from the HTML lesson:
 
 ```css
 /* styles.css */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -287,6 +317,7 @@ Link it in the HTML `<head>`: `<link rel="stylesheet" href="styles.css" />`
 5. What is the shorthand order for `margin: 10px 20px 15px 5px`?
 
 **Answers:**
+
 1. Classes (`.name`) are reusable across multiple elements; IDs (`#name`) must be unique per page.
 2. `width` and `height` now include padding and border — the element won't grow beyond the declared size.
 3. `rem` respects user browser font-size preferences, making sites more accessible.

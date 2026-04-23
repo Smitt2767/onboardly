@@ -47,7 +47,10 @@ export async function insertDepartmentMember(
 
 export async function getDepartmentMemberByUserAndDept(userId: string, departmentId: string) {
   return db.query.departmentMembers.findFirst({
-    where: and(eq(departmentMembers.userId, userId), eq(departmentMembers.departmentId, departmentId)),
+    where: and(
+      eq(departmentMembers.userId, userId),
+      eq(departmentMembers.departmentId, departmentId),
+    ),
   })
 }
 

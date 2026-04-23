@@ -6,14 +6,20 @@ export async function countActiveLessons(internId: string, skillId: string): Pro
   const [row] = await db
     .select({ count: count() })
     .from(lessons)
-    .where(and(eq(lessons.internId, internId), eq(lessons.skillId, skillId), isNull(lessons.archivedAt)))
+    .where(
+      and(eq(lessons.internId, internId), eq(lessons.skillId, skillId), isNull(lessons.archivedAt)),
+    )
 
   return row?.count ?? 0
 }
 
 export async function getActiveLesson(internId: string, skillId: string) {
   return db.query.lessons.findFirst({
-    where: and(eq(lessons.internId, internId), eq(lessons.skillId, skillId), isNull(lessons.archivedAt)),
+    where: and(
+      eq(lessons.internId, internId),
+      eq(lessons.skillId, skillId),
+      isNull(lessons.archivedAt),
+    ),
   })
 }
 
@@ -21,7 +27,9 @@ export async function archivePreviousLesson(internId: string, skillId: string) {
   await db
     .update(lessons)
     .set({ archivedAt: new Date() })
-    .where(and(eq(lessons.internId, internId), eq(lessons.skillId, skillId), isNull(lessons.archivedAt)))
+    .where(
+      and(eq(lessons.internId, internId), eq(lessons.skillId, skillId), isNull(lessons.archivedAt)),
+    )
 }
 
 export async function insertLesson(data: {

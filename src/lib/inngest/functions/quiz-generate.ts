@@ -1,6 +1,10 @@
 import { getActiveLesson } from '@/features/learning/dal/lessons'
 import { updateQuizStatus } from '@/features/learning/dal/progress'
-import { mergeAndRerankChunks, searchDocumentChunks, searchSkillChunks } from '@/features/learning/dal/rag'
+import {
+  mergeAndRerankChunks,
+  searchDocumentChunks,
+  searchSkillChunks,
+} from '@/features/learning/dal/rag'
 import type { QuizQuestion } from '@/features/learning/dal/quizzes'
 import { insertQuiz } from '@/features/learning/dal/quizzes'
 import { getDepartmentById } from '@/features/setup/dal/departments'
@@ -147,7 +151,8 @@ export const quizGenerate = inngest.createFunction(
         generationProvider === embeddingProvider
           ? embeddingKey
           : await getProviderKey(departmentId, generationProvider)
-      if (!generationKey) throw new NonRetriableError(`No API key for provider ${generationProvider}`)
+      if (!generationKey)
+        throw new NonRetriableError(`No API key for provider ${generationProvider}`)
 
       const lesson = await getActiveLesson(internId, skillId)
 
@@ -170,10 +175,15 @@ export const quizGenerate = inngest.createFunction(
 
     // Step 2: RAG retrieval
     const ragChunks = await step.run('rag-retrieval', async () => {
-      const embeddingAI = createAIProvider(fetchedData.embeddingProvider, fetchedData.embeddingApiKey)
+      const embeddingAI = createAIProvider(
+        fetchedData.embeddingProvider,
+        fetchedData.embeddingApiKey,
+      )
       if (!embeddingAI.embed) throw new NonRetriableError('Embedding not supported by provider')
 
-      const query = [fetchedData.skill.name, fetchedData.skill.description ?? ''].filter(Boolean).join(' — ')
+      const query = [fetchedData.skill.name, fetchedData.skill.description ?? '']
+        .filter(Boolean)
+        .join(' — ')
       const embedding = await embeddingAI.embed(query, fetchedData.embeddingModel)
 
       const [skillResults, docResults] = await Promise.all([
@@ -186,11 +196,18 @@ export const quizGenerate = inngest.createFunction(
 
     // Step 3: AI generates quiz questions
     const quizQuestions = await step.run('call-ai', async () => {
-      const generationAI = createAIProvider(fetchedData.generationProvider, fetchedData.generationApiKey)
-      if (!generationAI.generate) throw new NonRetriableError('Generation not supported by provider')
+      const generationAI = createAIProvider(
+        fetchedData.generationProvider,
+        fetchedData.generationApiKey,
+      )
+      if (!generationAI.generate)
+        throw new NonRetriableError('Generation not supported by provider')
 
       const ragContext = ragChunks
-        .map((c, i) => `--- Source ${i + 1} (${c.source}, relevance: ${c.similarity.toFixed(2)}) ---\n${c.text}`)
+        .map(
+          (c, i) =>
+            `--- Source ${i + 1} (${c.source}, relevance: ${c.similarity.toFixed(2)}) ---\n${c.text}`,
+        )
         .join('\n\n')
 
       const result = await generationAI.generate({

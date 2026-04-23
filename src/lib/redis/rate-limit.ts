@@ -142,6 +142,16 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(10, '1m'),
     prefix: 'rl:submitQuiz',
   }),
+  submitTask: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:submitTask',
+  }),
+  markSelfComplete: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(20, '1m'),
+    prefix: 'rl:markSelfComplete',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

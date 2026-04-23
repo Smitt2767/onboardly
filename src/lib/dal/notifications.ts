@@ -1,11 +1,7 @@
 import { db } from '@/db/index'
 import { notifications } from '@/db/schema/communication'
 
-export async function insertNotification(data: {
-  userId: string
-  message: string
-  link?: string
-}) {
+export async function insertNotification(data: { userId: string; message: string; link?: string }) {
   const [row] = await db
     .insert(notifications)
     .values({

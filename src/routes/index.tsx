@@ -17,6 +17,8 @@ import type { QuizStatusEntry } from '@/features/learning/functions/get-quiz-sta
 import { getQuizStatusesFn } from '@/features/learning/functions/get-quiz-statuses'
 import { getQuizStatusFn } from '@/features/learning/functions/get-quiz-status'
 import { submitQuizFn } from '@/features/learning/functions/submit-quiz'
+import { submitTaskFn } from '@/features/learning/functions/submit-task'
+import { markSelfCompleteFn } from '@/features/learning/functions/mark-self-complete'
 import { createDepartmentFn } from '@/features/setup/functions/create-department'
 import { generateInviteLinkFn } from '@/features/setup/functions/generate-invite-link'
 import { getDepartmentFn } from '@/features/setup/functions/get-department'
@@ -55,7 +57,7 @@ function SignUpForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+     
     signUp
       .email({ name, email, password, ...(inviteToken ? { inviteToken } : {}) } as any)
       .catch(console.error)
@@ -1106,7 +1108,7 @@ function IntakeFormSchemaSave() {
   const handleSave = async () => {
     setLoading(true)
     try {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+       
       const res = await save({ data: demoIntakeForm as any })
       setResult(JSON.stringify(res, null, 2))
     } catch (e) {
@@ -1248,7 +1250,11 @@ function IntakeFormSection({ onSubmitted }: { onSubmitted: () => void }) {
             >
               Autofill: {demoPrefillIntermediate.label}
             </button>
-            <button type="submit" disabled={loading} style={{ padding: '6px 16px', marginLeft: 'auto' }}>
+            <button
+              type="submit"
+              disabled={loading}
+              style={{ padding: '6px 16px', marginLeft: 'auto' }}
+            >
               {loading ? 'Submitting...' : 'Submit Intake Form'}
             </button>
           </div>
@@ -1398,6 +1404,98 @@ function QuizStatusBadge({
   )
 }
 
+function CompletionBadge({
+  skillId,
+  skillName,
+  completionType,
+  quizStatuses,
+  onGenerateQuiz,
+  generatingQuiz,
+  onTakeQuiz,
+  onOpenTask,
+  onMarkSelfComplete,
+  markingSelf,
+}: {
+  skillId: string
+  skillName: string
+  completionType: string
+  quizStatuses: QuizStatusEntry[]
+  onGenerateQuiz: (skillId: string) => void
+  generatingQuiz: string | null
+  onTakeQuiz: (skillId: string) => void
+  onOpenTask: (skillId: string, skillName: string, completionType: 'code' | 'written') => void
+  onMarkSelfComplete: (skillId: string) => void
+  markingSelf: string | null
+}) {
+  if (completionType === 'quiz') {
+    return (
+      <QuizStatusBadge
+        skillId={skillId}
+        completionType={completionType}
+        quizStatuses={quizStatuses}
+        onGenerate={onGenerateQuiz}
+        generating={generatingQuiz}
+        onTake={onTakeQuiz}
+      />
+    )
+  }
+
+  const entry = quizStatuses.find((s) => s.skillId === skillId)
+  const overallStatus = entry?.status
+
+  if (overallStatus === 'completed') {
+    return (
+      <span
+        style={{
+          padding: '1px 8px',
+          borderRadius: 10,
+          fontSize: 11,
+          fontWeight: 600,
+          background: '#dcfce7',
+          color: '#166534',
+        }}
+      >
+        Done
+      </span>
+    )
+  }
+  if (overallStatus === 'pending_review') {
+    return (
+      <span
+        style={{
+          padding: '1px 8px',
+          borderRadius: 10,
+          fontSize: 11,
+          fontWeight: 600,
+          background: '#fef9c3',
+          color: '#854d0e',
+        }}
+      >
+        Under Review
+      </span>
+    )
+  }
+  if (completionType === 'self_mark') {
+    return (
+      <button
+        onClick={() => onMarkSelfComplete(skillId)}
+        disabled={markingSelf === skillId}
+        style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+      >
+        {markingSelf === skillId ? 'Marking...' : 'Mark Done'}
+      </button>
+    )
+  }
+  return (
+    <button
+      onClick={() => onOpenTask(skillId, skillName, completionType as 'code' | 'written')}
+      style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+    >
+      Submit
+    </button>
+  )
+}
+
 function CurriculumOutlineView({
   outline,
   lessonStatuses,
@@ -1408,6 +1506,9 @@ function CurriculumOutlineView({
   onGenerateQuiz,
   generatingQuizSkillId,
   onTakeQuiz,
+  onOpenTask,
+  onMarkSelfComplete,
+  markingSelfSkillId,
 }: {
   outline: Record<string, unknown>
   lessonStatuses: LessonStatusEntry[]
@@ -1418,6 +1519,9 @@ function CurriculumOutlineView({
   onGenerateQuiz: (skillId: string) => void
   generatingQuizSkillId: string | null
   onTakeQuiz: (skillId: string) => void
+  onOpenTask: (skillId: string, skillName: string, completionType: 'code' | 'written') => void
+  onMarkSelfComplete: (skillId: string) => void
+  markingSelfSkillId: string | null
 }) {
   type Week = {
     weekNumber: number
@@ -1562,23 +1666,29 @@ function CurriculumOutlineView({
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
                       <thead>
                         <tr>
-                          {['Skill', 'Priority', 'Hours', 'Type', 'Note', 'Lesson', 'Quiz'].map(
-                            (h) => (
-                              <th
-                                key={h}
-                                style={{
-                                  textAlign: 'left',
-                                  padding: '4px 8px',
-                                  borderBottom: '1px solid var(--color-border)',
-                                  color: 'var(--color-muted-foreground)',
-                                  fontSize: 10,
-                                  fontWeight: 600,
-                                }}
-                              >
-                                {h}
-                              </th>
-                            ),
-                          )}
+                          {[
+                            'Skill',
+                            'Priority',
+                            'Hours',
+                            'Type',
+                            'Note',
+                            'Lesson',
+                            'Completion',
+                          ].map((h) => (
+                            <th
+                              key={h}
+                              style={{
+                                textAlign: 'left',
+                                padding: '4px 8px',
+                                borderBottom: '1px solid var(--color-border)',
+                                color: 'var(--color-muted-foreground)',
+                                fontSize: 10,
+                                fontWeight: 600,
+                              }}
+                            >
+                              {h}
+                            </th>
+                          ))}
                         </tr>
                       </thead>
                       <tbody>
@@ -1632,13 +1742,17 @@ function CurriculumOutlineView({
                               />
                             </td>
                             <td style={{ padding: '4px 8px' }}>
-                              <QuizStatusBadge
+                              <CompletionBadge
                                 skillId={skill.skillId}
+                                skillName={skill.skillName}
                                 completionType={skill.completionType}
                                 quizStatuses={quizStatuses}
-                                onGenerate={onGenerateQuiz}
-                                generating={generatingQuizSkillId}
-                                onTake={onTakeQuiz}
+                                onGenerateQuiz={onGenerateQuiz}
+                                generatingQuiz={generatingQuizSkillId}
+                                onTakeQuiz={onTakeQuiz}
+                                onOpenTask={onOpenTask}
+                                onMarkSelfComplete={onMarkSelfComplete}
+                                markingSelf={markingSelfSkillId}
                               />
                             </td>
                           </tr>
@@ -1702,6 +1816,12 @@ type ActiveQuiz = {
   questions: ClientQuizQuestion[]
 }
 
+type ActiveTask = {
+  skillId: string
+  skillName: string
+  completionType: 'code' | 'written'
+}
+
 type QuizResult = {
   passed: boolean
   score: number
@@ -1727,6 +1847,8 @@ function CurriculumSection() {
   const generateQuiz = useServerFn(generateQuizFn)
   const getQuizStatus = useServerFn(getQuizStatusFn)
   const submitQuiz = useServerFn(submitQuizFn)
+  const submitTask = useServerFn(submitTaskFn)
+  const markSelfComplete = useServerFn(markSelfCompleteFn)
 
   const [submitted, setSubmitted] = useState<boolean | null>(null)
   const [job, setJob] = useState<JobStatus>(null)
@@ -1739,13 +1861,25 @@ function CurriculumSection() {
   const [quizStatuses, setQuizStatuses] = useState<QuizStatusEntry[]>([])
   const [generatingSkillId, setGeneratingSkillId] = useState<string | null>(null)
   const [generatingQuizSkillId, setGeneratingQuizSkillId] = useState<string | null>(null)
-  const [viewingLesson, setViewingLesson] = useState<{ skillId: string; content: string } | null>(null)
+  const [viewingLesson, setViewingLesson] = useState<{ skillId: string; content: string } | null>(
+    null,
+  )
   const [lessonLoading, setLessonLoading] = useState(false)
   const [activeQuiz, setActiveQuiz] = useState<ActiveQuiz | null>(null)
   const [quizAnswers, setQuizAnswers] = useState<number[]>(Array(10).fill(-1))
   const [quizResult, setQuizResult] = useState<QuizResult | null>(null)
   const [quizLoading, setQuizLoading] = useState(false)
   const [quizSubmitting, setQuizSubmitting] = useState(false)
+  const [activeTask, setActiveTask] = useState<ActiveTask | null>(null)
+  const [taskWrittenContent, setTaskWrittenContent] = useState('')
+  const [taskExternalLink, setTaskExternalLink] = useState('')
+  const [taskRepoLink, setTaskRepoLink] = useState('')
+  const [taskLinkType, setTaskLinkType] = useState<
+    'github' | 'codepen' | 'codesandbox' | 'figma' | 'other'
+  >('github')
+  const [taskSubmitting, setTaskSubmitting] = useState(false)
+  const [taskSubmitted, setTaskSubmitted] = useState(false)
+  const [markingSelfSkillId, setMarkingSelfSkillId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [triggering, setTriggering] = useState(false)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -1897,6 +2031,60 @@ function CurriculumSection() {
     }
   }
 
+  const handleOpenTask = (
+    skillId: string,
+    skillName: string,
+    completionType: 'code' | 'written',
+  ) => {
+    if (activeTask?.skillId === skillId) {
+      setActiveTask(null)
+      setTaskSubmitted(false)
+      return
+    }
+    setActiveTask({ skillId, skillName, completionType })
+    setTaskWrittenContent('')
+    setTaskExternalLink('')
+    setTaskRepoLink('')
+    setTaskLinkType('github')
+    setTaskSubmitted(false)
+  }
+
+  const handleSubmitTask = async () => {
+    if (!activeTask) return
+    setTaskSubmitting(true)
+    try {
+      await submitTask({
+        data: {
+          skillId: activeTask.skillId,
+          submissionType: activeTask.completionType,
+          writtenContent: activeTask.completionType === 'written' ? taskWrittenContent : undefined,
+          externalLink:
+            activeTask.completionType === 'code' && taskExternalLink ? taskExternalLink : undefined,
+          repoLink: activeTask.completionType === 'code' && taskRepoLink ? taskRepoLink : undefined,
+          linkType: activeTask.completionType === 'code' ? taskLinkType : undefined,
+        },
+      })
+      setTaskSubmitted(true)
+      await fetchQuizStatuses()
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setTaskSubmitting(false)
+    }
+  }
+
+  const handleMarkSelfComplete = async (skillId: string) => {
+    setMarkingSelfSkillId(skillId)
+    try {
+      await markSelfComplete({ data: { skillId } })
+      await fetchQuizStatuses()
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setMarkingSelfSkillId(null)
+    }
+  }
+
   const handleTrigger = async () => {
     setTriggering(true)
     setError(null)
@@ -2033,7 +2221,7 @@ function CurriculumSection() {
           <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 4 }}>
             Generated Curriculum
             <span style={{ color: '#888', fontWeight: 400, marginLeft: 8, fontSize: 11 }}>
-              {new Date(curriculum.generatedAt as string).toLocaleString()}
+              {new Date(curriculum.generatedAt).toLocaleString()}
             </span>
           </div>
           <CurriculumOutlineView
@@ -2046,10 +2234,14 @@ function CurriculumSection() {
             onGenerateQuiz={handleGenerateQuiz}
             generatingQuizSkillId={generatingQuizSkillId}
             onTakeQuiz={(skillId) => {
-              const allSkills = (curriculum.outline as any).weeks?.flatMap((w: any) => w.skills) ?? []
+              const allSkills =
+                (curriculum.outline as any).weeks?.flatMap((w: any) => w.skills) ?? []
               const skill = allSkills.find((s: any) => s.skillId === skillId)
               handleTakeQuiz(skillId, skill?.skillName ?? skillId)
             }}
+            onOpenTask={handleOpenTask}
+            onMarkSelfComplete={handleMarkSelfComplete}
+            markingSelfSkillId={markingSelfSkillId}
           />
           {quizLoading && (
             <div style={{ color: '#888', fontSize: 13, marginTop: 12 }}>Loading quiz...</div>
@@ -2113,7 +2305,11 @@ function CurriculumSection() {
                     </div>
                     {quizResult.weakAreas.length > 0 && (
                       <div
-                        style={{ fontSize: 12, marginTop: 4, color: quizResult.passed ? '#166534' : '#991b1b' }}
+                        style={{
+                          fontSize: 12,
+                          marginTop: 4,
+                          color: quizResult.passed ? '#166534' : '#991b1b',
+                        }}
                       >
                         Weak areas: {quizResult.weakAreas.join(', ')}
                       </div>
@@ -2191,6 +2387,144 @@ function CurriculumSection() {
                     {quizSubmitting
                       ? 'Submitting...'
                       : `Submit Quiz (${quizAnswers.filter((a) => a !== -1).length}/${activeQuiz.questions.length} answered)`}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTask && (
+            <div
+              style={{
+                marginTop: 16,
+                border: '1px solid var(--color-border, #ddd)',
+                borderRadius: 6,
+                padding: 16,
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: 12,
+                }}
+              >
+                <span style={{ fontWeight: 600, fontSize: 13 }}>
+                  Submit — {activeTask.skillName}
+                  <span
+                    style={{
+                      fontWeight: 400,
+                      color: '#888',
+                      marginLeft: 8,
+                      fontSize: 11,
+                      textTransform: 'capitalize',
+                    }}
+                  >
+                    ({activeTask.completionType})
+                  </span>
+                </span>
+                <button
+                  onClick={() => {
+                    setActiveTask(null)
+                    setTaskSubmitted(false)
+                  }}
+                  style={{ fontSize: 11, padding: '2px 8px', cursor: 'pointer' }}
+                >
+                  Close
+                </button>
+              </div>
+
+              {taskSubmitted ? (
+                <div
+                  style={{
+                    padding: 12,
+                    borderRadius: 6,
+                    background: '#dcfce7',
+                    color: '#166534',
+                    fontWeight: 600,
+                    fontSize: 13,
+                  }}
+                >
+                  Submitted! Your work is now pending review by your team lead.
+                </div>
+              ) : activeTask.completionType === 'written' ? (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <textarea
+                    placeholder="Write your response here..."
+                    value={taskWrittenContent}
+                    onChange={(e) => setTaskWrittenContent(e.target.value)}
+                    rows={8}
+                    style={{
+                      width: '100%',
+                      fontSize: 13,
+                      padding: 8,
+                      borderRadius: 4,
+                      border: '1px solid var(--color-border, #ddd)',
+                      resize: 'vertical',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                  <button
+                    onClick={handleSubmitTask}
+                    disabled={taskSubmitting || !taskWrittenContent.trim()}
+                    style={{ padding: '6px 16px', cursor: 'pointer', alignSelf: 'flex-end' }}
+                  >
+                    {taskSubmitting ? 'Submitting...' : 'Submit for Review'}
+                  </button>
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    <label style={{ fontSize: 12, fontWeight: 600 }}>Link type</label>
+                    <select
+                      value={taskLinkType}
+                      onChange={(e) => setTaskLinkType(e.target.value as typeof taskLinkType)}
+                      style={{ fontSize: 13, padding: '4px 8px', borderRadius: 4 }}
+                    >
+                      {['github', 'codepen', 'codesandbox', 'figma', 'other'].map((t) => (
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    <label style={{ fontSize: 12, fontWeight: 600 }}>Repo / project link</label>
+                    <input
+                      placeholder="https://github.com/..."
+                      value={taskRepoLink}
+                      onChange={(e) => setTaskRepoLink(e.target.value)}
+                      style={{
+                        fontSize: 13,
+                        padding: '4px 8px',
+                        borderRadius: 4,
+                        border: '1px solid var(--color-border, #ddd)',
+                      }}
+                    />
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    <label style={{ fontSize: 12, fontWeight: 600 }}>
+                      Live demo link (optional)
+                    </label>
+                    <input
+                      placeholder="https://codepen.io/..."
+                      value={taskExternalLink}
+                      onChange={(e) => setTaskExternalLink(e.target.value)}
+                      style={{
+                        fontSize: 13,
+                        padding: '4px 8px',
+                        borderRadius: 4,
+                        border: '1px solid var(--color-border, #ddd)',
+                      }}
+                    />
+                  </div>
+                  <button
+                    onClick={handleSubmitTask}
+                    disabled={taskSubmitting || (!taskRepoLink.trim() && !taskExternalLink.trim())}
+                    style={{ padding: '6px 16px', cursor: 'pointer', alignSelf: 'flex-end' }}
+                  >
+                    {taskSubmitting ? 'Submitting...' : 'Submit for Review'}
                   </button>
                 </div>
               )}
