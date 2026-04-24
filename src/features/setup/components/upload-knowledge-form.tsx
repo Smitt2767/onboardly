@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FileText, RotateCcw, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import { useRouter } from '@tanstack/react-router'
 
 import { Badge } from '@/components/reui/badge'
 import { Button } from '@/components/ui/button'
+import { env } from '@/lib/env/client'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -17,6 +18,8 @@ import { cn } from '@/lib/utils'
 
 const MAX_FILES = 20
 const ACCEPTED_EXTENSIONS = ['.md', '.txt']
+
+const demoFiles = import.meta.glob('../../../../demo/knowledgebase/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
 type BadgeVariant = 'success-light' | 'warning-light' | 'info-light' | 'destructive-light' | 'outline'
 
@@ -98,6 +101,13 @@ export function UploadKnowledgeForm() {
 
   const inputRef = useRef<HTMLInputElement>(null)
   const [isDragActive, setIsDragActive] = useState(false)
+  const [submittedNames, setSubmittedNames] = useState<string[]>([])
+
+  // Drop names from the optimistic list only once the server confirms them
+  useEffect(() => {
+    if (documents.length === 0) return
+    setSubmittedNames((prev) => prev.filter((name) => !documents.some((d) => d.name === name)))
+  }, [documents])
 
   const hasActive = documents.some((d) => d.status === 'pending' || d.status === 'processing')
   const hasReady = documents.some((d) => d.status === 'ready')
@@ -105,7 +115,7 @@ export function UploadKnowledgeForm() {
 
   function processFiles(files: FileList | File[]) {
     const fileArr = Array.from(files)
-    const currentCount = documents.length + upload.uploadingFiles.length
+    const currentCount = documents.length + submittedNames.length
 
     for (const file of fileArr) {
       const isAccepted = ACCEPTED_EXTENSIONS.some((ext) =>
@@ -123,12 +133,13 @@ export function UploadKnowledgeForm() {
 
       const isDuplicate =
         documents.some((d) => d.name === file.name) ||
-        upload.uploadingFiles.includes(file.name)
+        submittedNames.includes(file.name)
       if (isDuplicate) {
         toast.error(`"${file.name}" is already uploaded.`)
         continue
       }
 
+      setSubmittedNames((prev) => [...prev, file.name])
       upload.mutate(file)
     }
   }
@@ -166,8 +177,9 @@ export function UploadKnowledgeForm() {
     }
   }
 
-  // Merge confirmed docs with optimistic uploading entries not yet confirmed
-  const pendingRows: DocumentStatus[] = upload.uploadingFiles
+  // Show all submitted names that haven't been confirmed by the server yet,
+  // covering the gap between upload completing and the refetch returning.
+  const pendingRows: DocumentStatus[] = submittedNames
     .filter((name) => !documents.some((d) => d.name === name))
     .map((name) => ({
       id: name,
@@ -269,6 +281,23 @@ export function UploadKnowledgeForm() {
 
       {/* Footer actions */}
       <div className="flex items-center gap-4">
+        {env.VITE_APP_TEST_MODE && (
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            className="h-10 text-sm"
+            onClick={() => {
+              const files = Object.entries(demoFiles).map(([path, content]) => {
+                const name = path.split('/').pop()!
+                return new File([content], name, { type: 'text/markdown' })
+              })
+              processFiles(files)
+            }}
+          >
+            Fill test data
+          </Button>
+        )}
         <Button
           size="lg"
           className="h-10 text-sm font-semibold sm:min-w-40"
