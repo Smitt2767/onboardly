@@ -1,7 +1,7 @@
 import type { EmbeddingModel, GenerationModel } from '@/lib/constants/enums'
 import { GoogleGenAI } from '@google/genai'
-import { chat } from '@tanstack/ai'
 import type { SchemaInput } from '@tanstack/ai'
+import { chat } from '@tanstack/ai'
 import { createGeminiChat } from '@tanstack/ai-gemini'
 import type { AITestResult, GenerateParams, IAIProvider } from '../types'
 
@@ -56,13 +56,10 @@ export class GoogleAIProvider implements IAIProvider {
 
   async test(model: GenerationModel): Promise<AITestResult> {
     try {
-      const stream = chat({
-        adapter: this.getChatAdapter(model),
-        messages: [{ role: 'user', content: 'hi' }],
+      await this.genai.models.generateContent({
+        model,
+        contents: 'hi',
       })
-      for await (const _ of stream) {
-        break
-      }
       return { success: true }
     } catch (e) {
       return {

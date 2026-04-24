@@ -1,7 +1,7 @@
 import { getProviderKey, updateProviderKeyStatus } from '@/features/setup/dal/provider-keys'
 import { createAIProvider } from '@/lib/ai'
-import { AppError } from '@/lib/utils/error'
 import { decrypt } from '@/lib/utils/crypto'
+import { AppError } from '@/lib/utils/error'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import { ok } from '@/types/api'
