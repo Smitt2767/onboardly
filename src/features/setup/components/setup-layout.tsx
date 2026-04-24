@@ -117,7 +117,7 @@ export function SetupLayout() {
   )
 
   const currentStep = STEPS[currentIndex]
-  const completedCount = currentIndex
+  const completedCount = currentIndex + 1
 
   return (
     <div ref={containerRef} className="bg-background flex h-dvh overflow-hidden">
@@ -279,7 +279,7 @@ export function SetupLayout() {
         </div>
 
         {/* Step header */}
-        <div className="setup-right-header border-b border-white/6 px-8 pt-8 pb-5 sm:px-12 lg:px-14">
+        <div className="setup-right-header border-b border-white/6 px-8 py-6">
           <div className="mb-1 flex items-center gap-3">
             <div className="bg-primary/15 text-primary flex size-8 items-center justify-center rounded-full">
               {currentStep && (
@@ -296,12 +296,12 @@ export function SetupLayout() {
         </div>
 
         {/* Scrollable step content */}
-        <div className="setup-right-content flex-1 overflow-y-auto px-8 py-8 sm:px-12 lg:px-14">
+        <div className="setup-right-content flex-1 overflow-y-auto p-8">
           <Outlet />
         </div>
 
         {/* Footer nav */}
-        <div className="setup-right-footer bg-background/90 flex items-center justify-between border-t border-white/8 px-8 py-4 backdrop-blur-md sm:px-12 lg:px-14">
+        <div className="setup-right-footer bg-background/90 flex items-center justify-between border-t border-white/8 px-8 py-4 backdrop-blur-md">
           <Button
             variant="outline"
             disabled={currentIndex === 0}
