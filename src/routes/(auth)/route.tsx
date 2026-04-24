@@ -2,8 +2,10 @@ import { createFileRoute, Outlet } from '@tanstack/react-router'
 
 import { SiteHeader } from '@/components/site-header'
 import { AuthBrandPanel } from '@/features/auth/components/auth-brand-panel'
+import { publicOnlyRoute } from '@/lib/auth/auth-helpers'
 
 export const Route = createFileRoute('/(auth)')({
+  beforeLoad: () => publicOnlyRoute(),
   component: AuthLayout,
 })
 
