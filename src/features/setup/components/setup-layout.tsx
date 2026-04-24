@@ -15,7 +15,6 @@ import { Sparkles } from 'lucide-react'
 import { useRef } from 'react'
 
 import { Badge } from '@/components/reui/badge'
-import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 gsap.registerPlugin(useGSAP)
@@ -298,44 +297,6 @@ export function SetupLayout() {
         {/* Scrollable step content */}
         <div className="setup-right-content flex-1 overflow-y-auto p-8">
           <Outlet />
-        </div>
-
-        {/* Footer nav */}
-        <div className="setup-right-footer bg-background/90 flex items-center justify-between border-t border-white/8 px-8 py-4 backdrop-blur-md">
-          <Button
-            variant="outline"
-            disabled={currentIndex === 0}
-            className="border-white/10 text-white hover:bg-white/5 disabled:opacity-30"
-            asChild={currentIndex > 0}
-          >
-            {currentIndex > 0 ? (
-              <Link to={STEPS[currentIndex - 1]!.path}>Back</Link>
-            ) : (
-              <span>Back</span>
-            )}
-          </Button>
-
-          {/* Step dots */}
-          <div className="flex items-center gap-1.5">
-            {STEPS.map((_, i) => (
-              <div
-                key={i}
-                className={cn(
-                  'h-1.5 rounded-full transition-all duration-300 ease-out',
-                  i <= currentIndex ? 'bg-primary' : 'bg-white/15',
-                  i === currentIndex ? 'w-5' : 'w-1.5',
-                )}
-              />
-            ))}
-          </div>
-
-          <Button className="bg-primary text-white" asChild={currentIndex < STEPS.length - 1}>
-            {currentIndex < STEPS.length - 1 ? (
-              <Link to={STEPS[currentIndex + 1]!.path}>Continue</Link>
-            ) : (
-              <span>Launch</span>
-            )}
-          </Button>
         </div>
       </div>
     </div>

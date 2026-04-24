@@ -1,0 +1,7 @@
+{
+  "name": "Frontend Engineering",
+  "type": "engineering",
+  "description": "Responsible for building and maintaining user-facing web applications using modern frontend technologies like React, TypeScript, and Tailwind CSS.",
+  "generationModel": "gemini-3.1-flash-lite-preview",
+  "embeddingModel": "gemini-embedding-001"
+}
