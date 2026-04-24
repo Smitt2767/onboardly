@@ -6,6 +6,10 @@ export const env = createEnv({
   client: {
     VITE_APP_TITLE: z.string(),
     VITE_APP_URL: z.url(),
+    VITE_APP_TEST_MODE: z
+      .string()
+      .transform((v) => v === 'true')
+      .pipe(z.boolean()),
   },
   runtimeEnv: import.meta.env,
   emptyStringAsUndefined: true,
