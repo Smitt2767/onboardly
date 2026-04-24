@@ -13,6 +13,8 @@ import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as PocIndexRouteImport } from './routes/poc/index'
 import { Route as marketingIndexRouteImport } from './routes/(marketing)/index'
 import { Route as ApiInngestRouteImport } from './routes/api/inngest'
+import { Route as tlSetupIndexRouteImport } from './routes/(tl)/setup/index'
+import { Route as tlDashboardIndexRouteImport } from './routes/(tl)/dashboard/index'
 import { Route as authSignupIndexRouteImport } from './routes/(auth)/signup/index'
 import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -34,6 +36,16 @@ const marketingIndexRoute = marketingIndexRouteImport.update({
 const ApiInngestRoute = ApiInngestRouteImport.update({
   id: '/api/inngest',
   path: '/api/inngest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const tlSetupIndexRoute = tlSetupIndexRouteImport.update({
+  id: '/(tl)/setup/',
+  path: '/setup/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const tlDashboardIndexRoute = tlDashboardIndexRouteImport.update({
+  id: '/(tl)/dashboard/',
+  path: '/dashboard/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authSignupIndexRoute = authSignupIndexRouteImport.update({
@@ -59,6 +71,8 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/login/': typeof authLoginIndexRoute
   '/signup/': typeof authSignupIndexRoute
+  '/dashboard/': typeof tlDashboardIndexRoute
+  '/setup/': typeof tlSetupIndexRoute
 }
 export interface FileRoutesByTo {
   '/api/inngest': typeof ApiInngestRoute
@@ -67,6 +81,8 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/login': typeof authLoginIndexRoute
   '/signup': typeof authSignupIndexRoute
+  '/dashboard': typeof tlDashboardIndexRoute
+  '/setup': typeof tlSetupIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,6 +93,8 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/(auth)/login/': typeof authLoginIndexRoute
   '/(auth)/signup/': typeof authSignupIndexRoute
+  '/(tl)/dashboard/': typeof tlDashboardIndexRoute
+  '/(tl)/setup/': typeof tlSetupIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -87,8 +105,18 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/login/'
     | '/signup/'
+    | '/dashboard/'
+    | '/setup/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/api/inngest' | '/' | '/poc' | '/api/auth/$' | '/login' | '/signup'
+  to:
+    | '/api/inngest'
+    | '/'
+    | '/poc'
+    | '/api/auth/$'
+    | '/login'
+    | '/signup'
+    | '/dashboard'
+    | '/setup'
   id:
     | '__root__'
     | '/(auth)'
@@ -98,6 +126,8 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/(auth)/login/'
     | '/(auth)/signup/'
+    | '/(tl)/dashboard/'
+    | '/(tl)/setup/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +136,8 @@ export interface RootRouteChildren {
   marketingIndexRoute: typeof marketingIndexRoute
   PocIndexRoute: typeof PocIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  tlDashboardIndexRoute: typeof tlDashboardIndexRoute
+  tlSetupIndexRoute: typeof tlSetupIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -136,6 +168,20 @@ declare module '@tanstack/react-router' {
       path: '/api/inngest'
       fullPath: '/api/inngest'
       preLoaderRoute: typeof ApiInngestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(tl)/setup/': {
+      id: '/(tl)/setup/'
+      path: '/setup'
+      fullPath: '/setup/'
+      preLoaderRoute: typeof tlSetupIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(tl)/dashboard/': {
+      id: '/(tl)/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof tlDashboardIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(auth)/signup/': {
@@ -182,6 +228,8 @@ const rootRouteChildren: RootRouteChildren = {
   marketingIndexRoute: marketingIndexRoute,
   PocIndexRoute: PocIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  tlDashboardIndexRoute: tlDashboardIndexRoute,
+  tlSetupIndexRoute: tlSetupIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
