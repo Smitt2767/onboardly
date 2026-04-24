@@ -34,35 +34,37 @@ export function CtaSection() {
     >
       {/* Wide diffuse glow */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-[500px] w-[800px] rounded-full bg-primary/10 blur-[120px]" />
+        <div className="bg-primary/10 h-[500px] w-[800px] rounded-full blur-[120px]" />
       </div>
 
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
         <div ref={contentRef}>
-          <h2 className="font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h2 className="font-heading text-foreground text-4xl font-bold tracking-tight sm:text-5xl">
             Your interns deserve a better first week.
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p className="text-muted-foreground mx-auto mt-6 max-w-xl text-lg leading-relaxed">
             Stop repeating yourself. Set up Onboardly once and every future intern gets a
             personalized, structured onboarding experience — automatically.
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button asChild size="lg" className="h-11 px-6 text-base">
-              <Link to={"/signup" as any}>
+              <Link to={'/signup'}>
                 Get Started as a Team Lead
                 <ArrowRight className="ml-2 size-4" />
               </Link>
             </Button>
             <Button asChild variant="ghost" size="lg" className="h-11 px-6 text-base">
-              <Link to={"/signin" as any}>
+              <Link to={'/login'}>
                 <LogIn className="mr-2 size-4" />
                 Sign In
               </Link>
             </Button>
           </div>
 
-          <p className="mt-4 text-xs text-muted-foreground">No credit card required to get started.</p>
+          <p className="text-muted-foreground mt-4 text-xs">
+            No credit card required to get started.
+          </p>
         </div>
       </div>
     </section>

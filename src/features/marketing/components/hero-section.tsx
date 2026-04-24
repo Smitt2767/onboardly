@@ -44,8 +44,15 @@ export function HeroSection() {
           .from('.hero-trust', { y: 10, autoAlpha: 0, duration: 0.45, stagger: 0.07 }, '-=0.25')
 
         // Card entrance from right
-        tl.from(cardRef.current, { x: 48, autoAlpha: 0, duration: 0.75, ease: 'power2.out' }, 0.15)
-          .from('.card-row', { y: 14, autoAlpha: 0, duration: 0.45, stagger: 0.09, ease: 'power2.out' }, 0.5)
+        tl.from(
+          cardRef.current,
+          { x: 48, autoAlpha: 0, duration: 0.75, ease: 'power2.out' },
+          0.15,
+        ).from(
+          '.card-row',
+          { y: 14, autoAlpha: 0, duration: 0.45, stagger: 0.09, ease: 'power2.out' },
+          0.5,
+        )
 
         // Continuous gentle float on the card
         gsap.to(cardRef.current, {
@@ -60,7 +67,14 @@ export function HeroSection() {
       // Reduced motion: just fade in
       mm.add('(prefers-reduced-motion: reduce)', () => {
         gsap.from(
-          ['.hero-eyebrow', '.hero-heading', '.hero-sub', '.hero-cta', '.hero-trust', cardRef.current],
+          [
+            '.hero-eyebrow',
+            '.hero-heading',
+            '.hero-sub',
+            '.hero-cta',
+            '.hero-trust',
+            cardRef.current,
+          ],
           { autoAlpha: 0, duration: 0.4, stagger: 0.08 },
         )
       })
@@ -84,30 +98,29 @@ export function HeroSection() {
       {/* Glow — top-left */}
       <div
         aria-hidden="true"
-        className="absolute -left-40 top-1/4 -z-10 h-[520px] w-[520px] rounded-full bg-primary/15 blur-[130px]"
+        className="bg-primary/15 absolute top-1/4 -left-40 -z-10 h-[520px] w-[520px] rounded-full blur-[130px]"
       />
 
       {/* Glow — bottom-right */}
       <div
         aria-hidden="true"
-        className="absolute -right-40 bottom-1/4 -z-10 h-[400px] w-[400px] rounded-full bg-primary/10 blur-[110px]"
+        className="bg-primary/10 absolute -right-40 bottom-1/4 -z-10 h-[400px] w-[400px] rounded-full blur-[110px]"
       />
 
       <div className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_420px] lg:gap-16 xl:gap-20">
-
           {/* ── Left: copy ── */}
           <div className="flex flex-col">
             {/* Eyebrow */}
             <div className="hero-eyebrow mb-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-[11px] font-semibold tracking-widest text-primary uppercase">
+              <span className="border-primary/30 bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-semibold tracking-widest uppercase">
                 <Sparkles className="size-3" aria-hidden="true" />
                 Intern onboarding, reimagined
               </span>
             </div>
 
             {/* Heading — tighter, more premium */}
-            <h1 className="hero-heading mb-5 text-[2.6rem] font-bold leading-[1.12] tracking-tight text-foreground sm:text-5xl">
+            <h1 className="hero-heading text-foreground mb-5 text-[2.6rem] leading-[1.12] font-bold tracking-tight sm:text-5xl">
               Stop repeating
               <br />
               yourself to every
@@ -116,14 +129,15 @@ export function HeroSection() {
             </h1>
 
             {/* Sub */}
-            <p className="hero-sub mb-8 max-w-md text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-              Upload your team's docs once. Onboardly generates a personalized AI learning path — lessons, quizzes, and progress tracking — for every hire.
+            <p className="hero-sub text-muted-foreground mb-8 max-w-md text-base leading-relaxed sm:text-[17px]">
+              Upload your team's docs once. Onboardly generates a personalized AI learning path —
+              lessons, quizzes, and progress tracking — for every hire.
             </p>
 
             {/* CTAs */}
             <div className="hero-cta flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="h-11 px-6 text-sm font-semibold">
-                <Link to={'/signup' as any}>
+                <Link to={'/signup'}>
                   Get Started Free
                   <ArrowRight className="ml-2 size-4" aria-hidden="true" />
                 </Link>
@@ -132,17 +146,25 @@ export function HeroSection() {
                 asChild
                 variant="ghost"
                 size="lg"
-                className="h-11 px-5 text-sm text-muted-foreground hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground h-11 px-5 text-sm"
               >
-                <Link to={'#how-it-works' as any}>See how it works</Link>
+                <Link
+                  // @ts-expect-error
+                  to={'#how-it-works'}
+                >
+                  See how it works
+                </Link>
               </Button>
             </div>
 
             {/* Trust signals */}
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
               {TRUST.map(({ label, icon: Icon }) => (
-                <div key={label} className="hero-trust flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <Icon className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <div
+                  key={label}
+                  className="hero-trust text-muted-foreground flex items-center gap-1.5 text-sm"
+                >
+                  <Icon className="text-primary size-3.5 shrink-0" aria-hidden="true" />
                   {label}
                 </div>
               ))}
@@ -151,15 +173,16 @@ export function HeroSection() {
 
           {/* ── Right: floating product card ── */}
           <div ref={cardRef} className="hidden lg:block">
-            <div className="rounded-2xl border border-border bg-card/80 p-5 shadow-2xl backdrop-blur-md">
-
+            <div className="border-border bg-card/80 rounded-2xl border p-5 shadow-2xl backdrop-blur-md">
               {/* Card header */}
               <div className="card-row mb-4 flex items-start justify-between">
                 <div>
-                  <p className="text-[11px] font-medium text-muted-foreground">Onboarding Plan</p>
-                  <p className="mt-0.5 text-sm font-semibold text-foreground">React Intern · Week 1</p>
+                  <p className="text-muted-foreground text-[11px] font-medium">Onboarding Plan</p>
+                  <p className="text-foreground mt-0.5 text-sm font-semibold">
+                    React Intern · Week 1
+                  </p>
                 </div>
-                <span className="rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                <span className="border-primary/25 bg-primary/10 text-primary rounded-full border px-2.5 py-0.5 text-[11px] font-semibold">
                   In Progress
                 </span>
               </div>
@@ -169,14 +192,14 @@ export function HeroSection() {
                 {LESSONS.map((lesson) => (
                   <div key={lesson.name} className="card-row">
                     <div className="mb-1.5 flex items-center justify-between">
-                      <span className="text-xs font-medium text-foreground">{lesson.name}</span>
-                      <span className="text-[11px] tabular-nums text-muted-foreground">
+                      <span className="text-foreground text-xs font-medium">{lesson.name}</span>
+                      <span className="text-muted-foreground text-[11px] tabular-nums">
                         {lesson.progress}%
                       </span>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                    <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
                       <div
-                        className="h-full rounded-full bg-primary"
+                        className="bg-primary h-full rounded-full"
                         style={{ width: `${lesson.progress}%` }}
                         role="progressbar"
                         aria-valuenow={lesson.progress}
@@ -190,37 +213,40 @@ export function HeroSection() {
               </div>
 
               {/* Divider */}
-              <div className="my-4 border-t border-border/60" />
+              <div className="border-border/60 my-4 border-t" />
 
               {/* Stats grid */}
               <div className="grid grid-cols-3 gap-2.5">
                 {STATS.map(({ label, value, icon: Icon }) => (
                   <div
                     key={label}
-                    className="card-row rounded-xl bg-muted/50 px-3 py-3 text-center"
+                    className="card-row bg-muted/50 rounded-xl px-3 py-3 text-center"
                   >
-                    <Icon className="mx-auto mb-1.5 size-4 text-primary" aria-hidden="true" />
-                    <p className="text-sm font-bold tabular-nums text-foreground">{value}</p>
-                    <p className="mt-0.5 text-[10px] leading-tight text-muted-foreground">{label}</p>
+                    <Icon className="text-primary mx-auto mb-1.5 size-4" aria-hidden="true" />
+                    <p className="text-foreground text-sm font-bold tabular-nums">{value}</p>
+                    <p className="text-muted-foreground mt-0.5 text-[10px] leading-tight">
+                      {label}
+                    </p>
                   </div>
                 ))}
               </div>
 
               {/* AI notification badge */}
-              <div className="card-row mt-4 flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3">
-                <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/15">
-                  <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
+              <div className="card-row border-primary/20 bg-primary/5 mt-4 flex items-start gap-3 rounded-xl border p-3">
+                <div className="bg-primary/15 mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full">
+                  <Sparkles className="text-primary size-3.5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-foreground">AI generated 3 new lessons</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                  <p className="text-foreground text-xs font-semibold">
+                    AI generated 3 new lessons
+                  </p>
+                  <p className="text-muted-foreground mt-0.5 text-[11px] leading-snug">
                     From your uploaded architecture docs · just now
                   </p>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
