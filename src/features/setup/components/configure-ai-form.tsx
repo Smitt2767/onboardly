@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { Badge } from '@/components/reui/badge'
 import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
+import { Skeleton } from '@/components/ui/skeleton'
 import {
   InputGroup,
   InputGroupAddon,
@@ -45,7 +46,7 @@ function KeyStatusBadge({ status }: { status: KeyStatus }) {
 
 export function ConfigureAiForm() {
   const { mutate, isPending } = useConfigureAi()
-  const { data: statusRes } = useProviderKeysStatus()
+  const { data: statusRes, isLoading: isStatusLoading } = useProviderKeysStatus()
   const router = useRouter()
   const [showKey, setShowKey] = useState(false)
 
@@ -67,7 +68,21 @@ export function ConfigureAiForm() {
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="max-w-xl">
       {/* Models info card */}
-      {status && (
+      {isStatusLoading ? (
+        <div className="mb-6 rounded-xl border border-white/8 bg-white/4 p-4">
+          <Skeleton className="mb-3 h-2.5 w-40 bg-white/8" />
+          <div className="flex flex-wrap gap-6">
+            <div className="space-y-1.5">
+              <Skeleton className="h-2 w-16 bg-white/6" />
+              <Skeleton className="h-4 w-28 bg-white/8" />
+            </div>
+            <div className="space-y-1.5">
+              <Skeleton className="h-2 w-16 bg-white/6" />
+              <Skeleton className="h-4 w-28 bg-white/8" />
+            </div>
+          </div>
+        </div>
+      ) : status ? (
         <div className="mb-6 rounded-xl border border-white/8 bg-white/4 p-4">
           <p className="mb-3 text-[10px] font-semibold tracking-wider text-white/55 uppercase">
             Models configured in Step 1
@@ -85,7 +100,7 @@ export function ConfigureAiForm() {
             </div>
           </div>
         </div>
-      )}
+      ) : null}
 
       <FieldGroup className="gap-5">
         <Controller
