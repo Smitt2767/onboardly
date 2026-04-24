@@ -1,12 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-
-import { protectRoute } from '@/lib/auth/auth-helpers'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/(tl)/setup/')({
-  beforeLoad: () => protectRoute(),
-  component: SetupPage,
+  beforeLoad: () => {
+    throw redirect({ to: '/setup/department' })
+  },
+  component: () => null,
 })
-
-function SetupPage() {
-  return null
-}

@@ -13,11 +13,18 @@ import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as PocIndexRouteImport } from './routes/poc/index'
 import { Route as marketingIndexRouteImport } from './routes/(marketing)/index'
 import { Route as ApiInngestRouteImport } from './routes/api/inngest'
+import { Route as tlSetupRouteRouteImport } from './routes/(tl)/setup/route'
 import { Route as tlSetupIndexRouteImport } from './routes/(tl)/setup/index'
 import { Route as tlDashboardIndexRouteImport } from './routes/(tl)/dashboard/index'
 import { Route as authSignupIndexRouteImport } from './routes/(auth)/signup/index'
 import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as tlSetupSkillsIndexRouteImport } from './routes/(tl)/setup/skills/index'
+import { Route as tlSetupKnowledgeIndexRouteImport } from './routes/(tl)/setup/knowledge/index'
+import { Route as tlSetupInviteIndexRouteImport } from './routes/(tl)/setup/invite/index'
+import { Route as tlSetupIntakeIndexRouteImport } from './routes/(tl)/setup/intake/index'
+import { Route as tlSetupDepartmentIndexRouteImport } from './routes/(tl)/setup/department/index'
+import { Route as tlSetupAiIndexRouteImport } from './routes/(tl)/setup/ai/index'
 
 const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
@@ -38,10 +45,15 @@ const ApiInngestRoute = ApiInngestRouteImport.update({
   path: '/api/inngest',
   getParentRoute: () => rootRouteImport,
 } as any)
-const tlSetupIndexRoute = tlSetupIndexRouteImport.update({
-  id: '/(tl)/setup/',
-  path: '/setup/',
+const tlSetupRouteRoute = tlSetupRouteRouteImport.update({
+  id: '/(tl)/setup',
+  path: '/setup',
   getParentRoute: () => rootRouteImport,
+} as any)
+const tlSetupIndexRoute = tlSetupIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => tlSetupRouteRoute,
 } as any)
 const tlDashboardIndexRoute = tlDashboardIndexRouteImport.update({
   id: '/(tl)/dashboard/',
@@ -63,8 +75,39 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const tlSetupSkillsIndexRoute = tlSetupSkillsIndexRouteImport.update({
+  id: '/skills/',
+  path: '/skills/',
+  getParentRoute: () => tlSetupRouteRoute,
+} as any)
+const tlSetupKnowledgeIndexRoute = tlSetupKnowledgeIndexRouteImport.update({
+  id: '/knowledge/',
+  path: '/knowledge/',
+  getParentRoute: () => tlSetupRouteRoute,
+} as any)
+const tlSetupInviteIndexRoute = tlSetupInviteIndexRouteImport.update({
+  id: '/invite/',
+  path: '/invite/',
+  getParentRoute: () => tlSetupRouteRoute,
+} as any)
+const tlSetupIntakeIndexRoute = tlSetupIntakeIndexRouteImport.update({
+  id: '/intake/',
+  path: '/intake/',
+  getParentRoute: () => tlSetupRouteRoute,
+} as any)
+const tlSetupDepartmentIndexRoute = tlSetupDepartmentIndexRouteImport.update({
+  id: '/department/',
+  path: '/department/',
+  getParentRoute: () => tlSetupRouteRoute,
+} as any)
+const tlSetupAiIndexRoute = tlSetupAiIndexRouteImport.update({
+  id: '/ai/',
+  path: '/ai/',
+  getParentRoute: () => tlSetupRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
+  '/setup': typeof tlSetupRouteRouteWithChildren
   '/api/inngest': typeof ApiInngestRoute
   '/': typeof marketingIndexRoute
   '/poc/': typeof PocIndexRoute
@@ -73,6 +116,12 @@ export interface FileRoutesByFullPath {
   '/signup/': typeof authSignupIndexRoute
   '/dashboard/': typeof tlDashboardIndexRoute
   '/setup/': typeof tlSetupIndexRoute
+  '/setup/ai/': typeof tlSetupAiIndexRoute
+  '/setup/department/': typeof tlSetupDepartmentIndexRoute
+  '/setup/intake/': typeof tlSetupIntakeIndexRoute
+  '/setup/invite/': typeof tlSetupInviteIndexRoute
+  '/setup/knowledge/': typeof tlSetupKnowledgeIndexRoute
+  '/setup/skills/': typeof tlSetupSkillsIndexRoute
 }
 export interface FileRoutesByTo {
   '/api/inngest': typeof ApiInngestRoute
@@ -83,10 +132,17 @@ export interface FileRoutesByTo {
   '/signup': typeof authSignupIndexRoute
   '/dashboard': typeof tlDashboardIndexRoute
   '/setup': typeof tlSetupIndexRoute
+  '/setup/ai': typeof tlSetupAiIndexRoute
+  '/setup/department': typeof tlSetupDepartmentIndexRoute
+  '/setup/intake': typeof tlSetupIntakeIndexRoute
+  '/setup/invite': typeof tlSetupInviteIndexRoute
+  '/setup/knowledge': typeof tlSetupKnowledgeIndexRoute
+  '/setup/skills': typeof tlSetupSkillsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authRouteRouteWithChildren
+  '/(tl)/setup': typeof tlSetupRouteRouteWithChildren
   '/api/inngest': typeof ApiInngestRoute
   '/(marketing)/': typeof marketingIndexRoute
   '/poc/': typeof PocIndexRoute
@@ -95,10 +151,17 @@ export interface FileRoutesById {
   '/(auth)/signup/': typeof authSignupIndexRoute
   '/(tl)/dashboard/': typeof tlDashboardIndexRoute
   '/(tl)/setup/': typeof tlSetupIndexRoute
+  '/(tl)/setup/ai/': typeof tlSetupAiIndexRoute
+  '/(tl)/setup/department/': typeof tlSetupDepartmentIndexRoute
+  '/(tl)/setup/intake/': typeof tlSetupIntakeIndexRoute
+  '/(tl)/setup/invite/': typeof tlSetupInviteIndexRoute
+  '/(tl)/setup/knowledge/': typeof tlSetupKnowledgeIndexRoute
+  '/(tl)/setup/skills/': typeof tlSetupSkillsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/setup'
     | '/api/inngest'
     | '/'
     | '/poc/'
@@ -107,6 +170,12 @@ export interface FileRouteTypes {
     | '/signup/'
     | '/dashboard/'
     | '/setup/'
+    | '/setup/ai/'
+    | '/setup/department/'
+    | '/setup/intake/'
+    | '/setup/invite/'
+    | '/setup/knowledge/'
+    | '/setup/skills/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/api/inngest'
@@ -117,9 +186,16 @@ export interface FileRouteTypes {
     | '/signup'
     | '/dashboard'
     | '/setup'
+    | '/setup/ai'
+    | '/setup/department'
+    | '/setup/intake'
+    | '/setup/invite'
+    | '/setup/knowledge'
+    | '/setup/skills'
   id:
     | '__root__'
     | '/(auth)'
+    | '/(tl)/setup'
     | '/api/inngest'
     | '/(marketing)/'
     | '/poc/'
@@ -128,16 +204,22 @@ export interface FileRouteTypes {
     | '/(auth)/signup/'
     | '/(tl)/dashboard/'
     | '/(tl)/setup/'
+    | '/(tl)/setup/ai/'
+    | '/(tl)/setup/department/'
+    | '/(tl)/setup/intake/'
+    | '/(tl)/setup/invite/'
+    | '/(tl)/setup/knowledge/'
+    | '/(tl)/setup/skills/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   authRouteRoute: typeof authRouteRouteWithChildren
+  tlSetupRouteRoute: typeof tlSetupRouteRouteWithChildren
   ApiInngestRoute: typeof ApiInngestRoute
   marketingIndexRoute: typeof marketingIndexRoute
   PocIndexRoute: typeof PocIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   tlDashboardIndexRoute: typeof tlDashboardIndexRoute
-  tlSetupIndexRoute: typeof tlSetupIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -170,12 +252,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiInngestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(tl)/setup': {
+      id: '/(tl)/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof tlSetupRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(tl)/setup/': {
       id: '/(tl)/setup/'
-      path: '/setup'
+      path: '/'
       fullPath: '/setup/'
       preLoaderRoute: typeof tlSetupIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof tlSetupRouteRoute
     }
     '/(tl)/dashboard/': {
       id: '/(tl)/dashboard/'
@@ -205,6 +294,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(tl)/setup/skills/': {
+      id: '/(tl)/setup/skills/'
+      path: '/skills'
+      fullPath: '/setup/skills/'
+      preLoaderRoute: typeof tlSetupSkillsIndexRouteImport
+      parentRoute: typeof tlSetupRouteRoute
+    }
+    '/(tl)/setup/knowledge/': {
+      id: '/(tl)/setup/knowledge/'
+      path: '/knowledge'
+      fullPath: '/setup/knowledge/'
+      preLoaderRoute: typeof tlSetupKnowledgeIndexRouteImport
+      parentRoute: typeof tlSetupRouteRoute
+    }
+    '/(tl)/setup/invite/': {
+      id: '/(tl)/setup/invite/'
+      path: '/invite'
+      fullPath: '/setup/invite/'
+      preLoaderRoute: typeof tlSetupInviteIndexRouteImport
+      parentRoute: typeof tlSetupRouteRoute
+    }
+    '/(tl)/setup/intake/': {
+      id: '/(tl)/setup/intake/'
+      path: '/intake'
+      fullPath: '/setup/intake/'
+      preLoaderRoute: typeof tlSetupIntakeIndexRouteImport
+      parentRoute: typeof tlSetupRouteRoute
+    }
+    '/(tl)/setup/department/': {
+      id: '/(tl)/setup/department/'
+      path: '/department'
+      fullPath: '/setup/department/'
+      preLoaderRoute: typeof tlSetupDepartmentIndexRouteImport
+      parentRoute: typeof tlSetupRouteRoute
+    }
+    '/(tl)/setup/ai/': {
+      id: '/(tl)/setup/ai/'
+      path: '/ai'
+      fullPath: '/setup/ai/'
+      preLoaderRoute: typeof tlSetupAiIndexRouteImport
+      parentRoute: typeof tlSetupRouteRoute
+    }
   }
 }
 
@@ -222,14 +353,38 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
   authRouteRouteChildren,
 )
 
+interface tlSetupRouteRouteChildren {
+  tlSetupIndexRoute: typeof tlSetupIndexRoute
+  tlSetupAiIndexRoute: typeof tlSetupAiIndexRoute
+  tlSetupDepartmentIndexRoute: typeof tlSetupDepartmentIndexRoute
+  tlSetupIntakeIndexRoute: typeof tlSetupIntakeIndexRoute
+  tlSetupInviteIndexRoute: typeof tlSetupInviteIndexRoute
+  tlSetupKnowledgeIndexRoute: typeof tlSetupKnowledgeIndexRoute
+  tlSetupSkillsIndexRoute: typeof tlSetupSkillsIndexRoute
+}
+
+const tlSetupRouteRouteChildren: tlSetupRouteRouteChildren = {
+  tlSetupIndexRoute: tlSetupIndexRoute,
+  tlSetupAiIndexRoute: tlSetupAiIndexRoute,
+  tlSetupDepartmentIndexRoute: tlSetupDepartmentIndexRoute,
+  tlSetupIntakeIndexRoute: tlSetupIntakeIndexRoute,
+  tlSetupInviteIndexRoute: tlSetupInviteIndexRoute,
+  tlSetupKnowledgeIndexRoute: tlSetupKnowledgeIndexRoute,
+  tlSetupSkillsIndexRoute: tlSetupSkillsIndexRoute,
+}
+
+const tlSetupRouteRouteWithChildren = tlSetupRouteRoute._addFileChildren(
+  tlSetupRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   authRouteRoute: authRouteRouteWithChildren,
+  tlSetupRouteRoute: tlSetupRouteRouteWithChildren,
   ApiInngestRoute: ApiInngestRoute,
   marketingIndexRoute: marketingIndexRoute,
   PocIndexRoute: PocIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   tlDashboardIndexRoute: tlDashboardIndexRoute,
-  tlSetupIndexRoute: tlSetupIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
