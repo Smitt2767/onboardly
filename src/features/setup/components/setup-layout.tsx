@@ -181,7 +181,7 @@ export function SetupLayout() {
                   {index < STEPS.length - 1 && (
                     <div
                       className={cn(
-                        'absolute top-[46px] -bottom-8 left-[28px] w-px',
+                        'absolute top-[46px] -bottom-5 left-[28px] w-px',
                         isCompleted ? 'bg-primary' : 'bg-white/10',
                       )}
                     />
