@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils/cn'
+import { cn } from '@/lib/utils'
 import { Link } from '@tanstack/react-router'
 
 gsap.registerPlugin(useGSAP)

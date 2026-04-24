@@ -8,7 +8,7 @@ import {
   InputGroupInput,
   InputGroupText,
 } from '@/components/ui/input-group'
-import { cn } from '@/lib/utils/cn'
+import { cn } from '@/lib/utils'
 
 interface PasswordInputProps extends Omit<React.ComponentProps<'input'>, 'type'> {
   startIcon?: React.ReactNode

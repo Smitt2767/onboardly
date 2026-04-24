@@ -1,16 +1,10 @@
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import {
-  BarChart3,
-  Brain,
-  CheckSquare,
-  MessageSquareText,
-  RefreshCw,
-} from 'lucide-react'
+import { BarChart3, Brain, CheckSquare, MessageSquareText, RefreshCw } from 'lucide-react'
 import { type ElementType, useRef } from 'react'
 
-import { cn } from '@/lib/utils/cn'
+import { cn } from '@/lib/utils'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -86,48 +80,41 @@ export function FeaturesSection() {
   )
 
   return (
-    <section
-      ref={sectionRef}
-      aria-label="Features"
-      className="py-24 sm:py-32"
-    >
+    <section ref={sectionRef} aria-label="Features" className="py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div ref={headerRef} className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs font-medium tracking-widest text-muted-foreground uppercase">
+          <span className="border-border bg-muted/50 text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium tracking-widest uppercase">
             Built for real onboarding
           </span>
-          <h2 className="font-heading mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h2 className="font-heading text-foreground mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
             Not just a course platform.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
+          <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-lg">
             Built around the reality that every intern is different, and every team's knowledge is
             unique.
           </p>
         </div>
 
         {/* Bento grid */}
-        <div
-          ref={gridRef}
-          className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-3"
-        >
+        <div ref={gridRef} className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-3">
           {FEATURES.map((feature) => (
             <div
               key={feature.name}
               className={cn(
-                'feature-card flex flex-col gap-4 rounded-2xl border border-border bg-card p-6',
+                'feature-card border-border bg-card flex flex-col gap-4 rounded-2xl border p-6',
                 feature.span,
                 feature.tall && 'min-h-[200px]',
               )}
             >
-              <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
-                <feature.Icon className="size-5 text-primary" />
+              <div className="bg-primary/10 flex size-10 items-center justify-center rounded-xl">
+                <feature.Icon className="text-primary size-5" />
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="font-heading text-lg font-semibold text-foreground">
+                <h3 className="font-heading text-foreground text-lg font-semibold">
                   {feature.name}
                 </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   {feature.description}
                 </p>
               </div>

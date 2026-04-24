@@ -2,7 +2,7 @@ import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { useRef } from 'react'
 
-import { cn } from '@/lib/utils/cn'
+import { cn } from '@/lib/utils'
 import { Link } from '@tanstack/react-router'
 
 gsap.registerPlugin(useGSAP)
@@ -32,7 +32,7 @@ export function SiteHeader({ rightContent, className }: SiteHeaderProps) {
       ref={headerRef}
       className={cn(
         'flex h-14 items-center justify-between px-6',
-        'border-b border-border/50',
+        'border-border/50 border-b',
         className,
       )}
     >
