@@ -186,7 +186,15 @@ const { data: lessonStatuses } = useQuery({
   queryKey: ['lesson-statuses'],
   queryFn: () => getLessonStatusFn(),
 })
+
+const { data: skillProgresses } = useQuery({
+  queryKey: ['skill-progresses'],
+  queryFn: () => getQuizStatusesFn(),
+})
 ```
+
+`getLessonStatusFn` returns `{ skillId, lessonStatus }` — used for the lesson generation state (not_generated/generating/ready/failed).
+`getQuizStatusesFn` returns `{ skillId, quizStatus, status }` — the `status` field is the overall skill progress status (in_progress/pending_review/completed). Both are needed to fully populate the status icon on each skill card.
 
 No polling needed on this page — lesson status updates happen on the skill detail page. A manual refetch on focus is sufficient.
 

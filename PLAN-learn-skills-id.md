@@ -87,12 +87,14 @@ src/features/learning/dal/
 // Get personal note for a skill
 getPersonalNote(internId: string, skillId: string): Promise<PersonalNote | null>
 
-// Upsert personal note
-upsertPersonalNote(internId: string, skillId: string, data: {
+// Save personal note — find-then-update/insert (no unique constraint on internId+skillId in schema)
+savePersonalNote(internId: string, skillId: string, data: {
   content: string
   isShared: boolean
 }): Promise<void>
 ```
+
+**Note:** `personal_notes` has only an index on `internId`, no unique constraint on `(internId, skillId)`. The DAL implementation must query for an existing row first, then update or insert — not use a conflict-based upsert.
 
 ---
 
@@ -164,21 +166,22 @@ Generating your personalized lesson...
 Use `lessonProgress` from polling response if available; otherwise animate between known steps.
 
 **C — Lesson ready (unread)**
-Render the lesson content from `getLessonContentFn`. Structure from `lessons.content` JSON:
+Render the lesson content from `getLessonContentFn`. `lessons.content` is **raw GitHub-flavored Markdown** — not structured JSON. Use a Markdown renderer (e.g. `react-markdown` + `remark-gfm`) with custom component overrides.
 
-Each section renders differently based on `type`:
+The generator always outputs sections in this order: `## What You'll Learn`, `## Background`, `## Core Concepts`, `## Real-World Examples`, `## Common Mistakes`, `## Hands-On Exercise`, `## Key Takeaways`. Apply visual treatments via custom renderers:
 
-| Section `type` | Visual treatment |
+| Markdown element | Visual treatment |
 |---|---|
-| `explanation` | White background, normal prose |
-| `example` | Softly tinted background (`bg-muted/40`), labelled "EXAMPLE" |
-| `warning` | Amber left border (`border-l-4 border-amber-400`), labelled "⚠️ WARNING" |
-| `exercise` | Distinct background (`bg-primary/5`), labelled "EXERCISE", bullet steps |
-| `takeaway` | Green left border (`border-l-4 border-green-500`), labelled "✅ KEY TAKEAWAYS" |
+| Normal prose / `##` sections | White background, normal prose |
+| Fenced code blocks | Syntax-highlighted code block |
+| `> 💡 Tip:` blockquote | Softly tinted background (`bg-muted/40`) |
+| `> ⚠️ Warning:` blockquote | Amber left border (`border-l-4 border-amber-400`) |
+| `## Hands-On Exercise` section | Wrap in distinct background (`bg-primary/5`) |
+| `## Key Takeaways` section | Green left border (`border-l-4 border-green-500`) |
+
+The `## Key Takeaways` and source doc references are inline Markdown sections — there are no separate `keyTakeaways[]` or `furtherReading[]` arrays to render.
 
 After the lesson body:
-- `keyTakeaways[]` rendered as a bulleted list
-- `furtherReading[]` rendered as source doc links
 - Regenerate controls:
   ```
   [🔄 Regenerate Lesson]   [✏️ Regenerate with a note]
@@ -458,7 +461,7 @@ Messages are persisted in `tutor_messages` with `skillId` set (vs. null for the 
 // Input: { skillId: string (UUID), content: string, isShared: boolean }
 // Middleware: rateLimitMiddleware, requireRoleMiddleware('intern'), requireDepartmentMiddleware
 // Handler:
-//   1. Upsert personal_notes (internId, skillId) → set content, isShared, updatedAt
+//   1. Call savePersonalNote(user.id, skillId, { content, isShared }) — find-then-update/insert
 //   2. Return ok({ ok: true })
 ```
 
