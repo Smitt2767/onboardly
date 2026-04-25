@@ -1,11 +1,11 @@
-import '@tanstack/react-start/server'
 import { cacheable } from '@/cache/cachable'
 import { Cache } from '@/cache/cache'
 import { CacheKeys } from '@/cache/keys'
 import { CacheTags } from '@/cache/tags'
-import { db } from '@/db/index'
 import type { DbOrTx } from '@/db/index'
+import { db } from '@/db/index'
 import { cohorts, departmentMembers } from '@/db/schema/cohorts'
+import '@tanstack/react-start/server'
 import { and, eq, ne } from 'drizzle-orm'
 
 export async function insertCohort(data: { departmentId: string; name: string }, tx: DbOrTx = db) {

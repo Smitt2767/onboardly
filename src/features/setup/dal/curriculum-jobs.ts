@@ -1,7 +1,7 @@
-import '@tanstack/react-start/server'
 import type { DbOrTx } from '@/db/index'
 import { db } from '@/db/index'
 import { curriculumJobs } from '@/db/schema/curriculum'
+import '@tanstack/react-start/server'
 import { and, eq } from 'drizzle-orm'
 
 export async function insertCurriculumJob(
