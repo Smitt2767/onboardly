@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/button'
-import { markSelfCompleteFn } from '@/features/learning/functions/mark-self-complete'
 import { CheckCircle2 } from 'lucide-react'
 import { useState } from 'react'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+
+import { useMarkSelfComplete } from '../../hooks/use-mark-self-complete'
 
 interface SelfMarkTabProps {
   skillId: string
@@ -11,16 +11,8 @@ interface SelfMarkTabProps {
 }
 
 export function SelfMarkTab({ skillId, skillName, isCompleted }: SelfMarkTabProps) {
-  const queryClient = useQueryClient()
   const [confirming, setConfirming] = useState(false)
-
-  const markMutation = useMutation({
-    mutationFn: () => markSelfCompleteFn({ data: { skillId } }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['skill-detail', skillId] })
-      setConfirming(false)
-    },
-  })
+  const markMutation = useMarkSelfComplete(skillId)
 
   if (isCompleted) {
     return (
@@ -73,7 +65,7 @@ export function SelfMarkTab({ skillId, skillName, isCompleted }: SelfMarkTabProp
             </Button>
             <Button
               size="sm"
-              onClick={() => markMutation.mutate()}
+              onClick={() => markMutation.mutate(undefined, { onSuccess: () => setConfirming(false) })}
               disabled={markMutation.isPending}
             >
               {markMutation.isPending ? 'Marking…' : 'Confirm'}

@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { getCurriculumJobStatusFn } from '../functions/get-curriculum-job-status'
 
 export const curriculumQueryKeys = {
+  data: () => ['curriculum', 'data'] as const,
   jobStatus: () => ['curriculum', 'jobStatus'] as const,
 }
 

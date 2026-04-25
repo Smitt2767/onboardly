@@ -1,13 +1,12 @@
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { getCurriculumFn } from '@/features/curriculum/functions/get-curriculum'
-import { getSkillDetailFn } from '@/features/learning/functions/get-skill-detail'
+import { useCurriculum } from '@/features/curriculum/hooks/use-curriculum'
 import { AlertCircle, BookOpen, Lock } from 'lucide-react'
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import type { CurriculumOutline, CurriculumSkill } from '../types/curriculum'
+import { useSkillDetail } from '../hooks/use-skill-detail'
 import { SkillDetailHeader } from './skill-detail-header'
 import { LearnTab } from './skill-tabs/learn-tab'
 import { NotesTab } from './skill-tabs/notes-tab'
@@ -65,22 +64,8 @@ export function SkillDetailPage({ skillId }: SkillDetailPageProps) {
   const [activeTab, setActiveTab] = useState('learn')
   const [lessonReadLocally, setLessonReadLocally] = useState(false)
 
-  const { data: detailData, isLoading: isLoadingDetail, isError } = useQuery({
-    queryKey: ['skill-detail', skillId],
-    queryFn: () => getSkillDetailFn({ data: { skillId } }),
-    staleTime: 60 * 1000,
-    refetchInterval: (query) => {
-      const p = query.state.data?.data?.progress
-      if (p?.lessonStatus === 'generating' || p?.quizStatus === 'generating') return 3000
-      return false
-    },
-  })
-
-  const { data: curriculumData } = useQuery({
-    queryKey: ['curriculum'],
-    queryFn: () => getCurriculumFn(),
-    staleTime: 5 * 60 * 1000,
-  })
+  const { data: detailData, isLoading: isLoadingDetail, isError } = useSkillDetail(skillId)
+  const { data: curriculumData } = useCurriculum()
 
   if (isLoadingDetail) return <DetailSkeleton />
 

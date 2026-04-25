@@ -2,15 +2,14 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { LessonStatus } from '@/lib/constants/enums'
 import { BookOpen, RefreshCw, Zap } from 'lucide-react'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { generateLessonFn } from '@/features/learning/functions/generate-lesson'
-import { markLessonReadFn } from '@/features/learning/functions/mark-lesson-read'
-import { getLessonContentFn } from '@/features/learning/functions/get-lesson-content'
-import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
+
+import { useGenerateLesson } from '../../hooks/use-generate-lesson'
+import { useLessonContent } from '../../hooks/use-lesson-content'
+import { useMarkLessonRead } from '../../hooks/use-mark-lesson-read'
 
 interface LearnTabProps {
   skillId: string
@@ -23,40 +22,18 @@ interface LearnTabProps {
 
 export function LearnTab({
   skillId,
-  skillName,
   lessonStatus,
   lessonReadAt,
   lessonVersion,
   onLessonRead,
 }: LearnTabProps) {
-  const queryClient = useQueryClient()
   const [showRegenerateNote, setShowRegenerateNote] = useState(false)
   const [regenerateNote, setRegenerateNote] = useState('')
 
-  const { data: lessonData, isLoading: isLoadingContent } = useQuery({
-    queryKey: ['lesson-content', skillId],
-    queryFn: () => getLessonContentFn({ data: { skillId } }),
-    enabled: lessonStatus === 'ready',
-    staleTime: 10 * 60 * 1000,
-  })
+  const { data: lessonData, isLoading: isLoadingContent } = useLessonContent(skillId, lessonStatus)
 
-  const generateMutation = useMutation({
-    mutationFn: (note?: string) =>
-      generateLessonFn({ data: { skillId, ...(note ? { regenerateNote: note } : {}) } }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['skill-detail', skillId] })
-      setShowRegenerateNote(false)
-      setRegenerateNote('')
-    },
-  })
-
-  const markReadMutation = useMutation({
-    mutationFn: () => markLessonReadFn({ data: { skillId } }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['skill-detail', skillId] })
-      onLessonRead()
-    },
-  })
+  const generateMutation = useGenerateLesson(skillId)
+  const markReadMutation = useMarkLessonRead(skillId)
 
   if (lessonStatus === 'not_generated') {
     return (
@@ -234,7 +211,7 @@ export function LearnTab({
                 type="checkbox"
                 className="mt-0.5 size-5 cursor-pointer rounded accent-primary"
                 onChange={(e) => {
-                  if (e.target.checked) markReadMutation.mutate()
+                  if (e.target.checked) markReadMutation.mutate(undefined, { onSuccess: onLessonRead })
                 }}
                 disabled={markReadMutation.isPending}
               />

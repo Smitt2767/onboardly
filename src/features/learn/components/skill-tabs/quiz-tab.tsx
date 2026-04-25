@@ -1,11 +1,11 @@
 import { Button } from '@/components/ui/button'
-import { generateQuizFn } from '@/features/learning/functions/generate-quiz'
-import { getQuizStatusFn } from '@/features/learning/functions/get-quiz-status'
-import { submitQuizFn } from '@/features/learning/functions/submit-quiz'
 import type { ClientQuizQuestion } from '@/features/learning/dal/quizzes'
 import { CheckCircle2, HelpCircle, RefreshCw, XCircle, Zap } from 'lucide-react'
 import { useState } from 'react'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+
+import { useGenerateQuiz } from '../../hooks/use-generate-quiz'
+import { useQuizStatus } from '../../hooks/use-quiz-status'
+import { useSubmitQuiz } from '../../hooks/use-submit-quiz'
 
 interface QuizTabProps {
   skillId: string
@@ -31,7 +31,6 @@ interface QuizResult {
 const MAX_ATTEMPTS = 3
 
 export function QuizTab({ skillId, quizAttemptCount }: QuizTabProps) {
-  const queryClient = useQueryClient()
   const [phase, setPhase] = useState<QuizPhase>('idle')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [selectedAnswers, setSelectedAnswers] = useState<(number | null)[]>([])
@@ -40,34 +39,9 @@ export function QuizTab({ skillId, quizAttemptCount }: QuizTabProps) {
   const [quizId, setQuizId] = useState<string | null>(null)
   const [questions, setQuestions] = useState<ClientQuizQuestion[]>([])
 
-  const { data: quizStatusData, isLoading: isLoadingStatus } = useQuery({
-    queryKey: ['quiz-status', skillId],
-    queryFn: () => getQuizStatusFn({ data: { skillId } }),
-    staleTime: 30 * 1000,
-    refetchInterval: (query) => {
-      const status = query.state.data?.data?.quizStatus
-      return status === 'generating' ? 3000 : false
-    },
-    select: (d) => d.data,
-  })
-
-  const generateMutation = useMutation({
-    mutationFn: () => generateQuizFn({ data: { skillId } }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['quiz-status', skillId] })
-      queryClient.invalidateQueries({ queryKey: ['skill-detail', skillId] })
-    },
-  })
-
-  const submitMutation = useMutation({
-    mutationFn: (answers: number[]) =>
-      submitQuizFn({ data: { skillId, quizId: quizId!, answers } }),
-    onSuccess: (res) => {
-      setResult(res.data)
-      setPhase('complete')
-      queryClient.invalidateQueries({ queryKey: ['skill-detail', skillId] })
-    },
-  })
+  const { data: quizStatusData, isLoading: isLoadingStatus } = useQuizStatus(skillId)
+  const generateMutation = useGenerateQuiz(skillId)
+  const submitMutation = useSubmitQuiz(skillId)
 
   const quizStatus = quizStatusData?.quizStatus ?? 'not_generated'
 
@@ -98,7 +72,15 @@ export function QuizTab({ skillId, quizAttemptCount }: QuizTabProps) {
       setCurrentIndex(currentIndex + 1)
     } else {
       setPhase('submitting')
-      submitMutation.mutate(updated as number[])
+      submitMutation.mutate(
+        { quizId: quizId!, answers: updated as number[] },
+        {
+          onSuccess: (res) => {
+            setResult(res.data)
+            setPhase('complete')
+          },
+        },
+      )
     }
   }
 

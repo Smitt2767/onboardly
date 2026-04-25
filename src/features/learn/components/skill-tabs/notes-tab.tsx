@@ -1,7 +1,7 @@
-import { getPersonalNoteFn } from '@/features/learning/functions/get-personal-note'
-import { savePersonalNoteFn } from '@/features/learning/functions/save-personal-note'
-import { useQuery, useMutation } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
+
+import { usePersonalNote } from '../../hooks/use-personal-note'
+import { useSavePersonalNote } from '../../hooks/use-save-personal-note'
 
 interface NotesTabProps {
   skillId: string
@@ -14,12 +14,8 @@ export function NotesTab({ skillId }: NotesTabProps) {
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const initializedRef = useRef(false)
 
-  const { data, isLoading } = useQuery({
-    queryKey: ['personal-note', skillId],
-    queryFn: () => getPersonalNoteFn({ data: { skillId } }),
-    staleTime: 5 * 60 * 1000,
-    select: (d) => d.data.note,
-  })
+  const { data, isLoading } = usePersonalNote(skillId)
+  const saveMutation = useSavePersonalNote(skillId)
 
   useEffect(() => {
     if (data !== undefined && !initializedRef.current) {
@@ -29,17 +25,14 @@ export function NotesTab({ skillId }: NotesTabProps) {
     }
   }, [data])
 
-  const saveMutation = useMutation({
-    mutationFn: (vars: { content: string; isShared: boolean }) =>
-      savePersonalNoteFn({ data: { skillId, ...vars } }),
-    onSuccess: () => setSaveStatus('saved'),
-  })
-
   function triggerSave(nextContent: string, nextShared: boolean) {
     setSaveStatus('saving')
     if (debounceRef.current) clearTimeout(debounceRef.current)
     debounceRef.current = setTimeout(() => {
-      saveMutation.mutate({ content: nextContent, isShared: nextShared })
+      saveMutation.mutate(
+        { content: nextContent, isShared: nextShared },
+        { onSuccess: () => setSaveStatus('saved') },
+      )
     }, 500)
   }
 

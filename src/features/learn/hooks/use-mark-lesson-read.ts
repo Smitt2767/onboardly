@@ -1,0 +1,14 @@
+import { useMutation } from '@tanstack/react-query'
+import { toast } from 'sonner'
+
+import { markLessonReadFn } from '@/features/learning/functions/mark-lesson-read'
+
+import { learnQueryKeys } from '../utils/query-keys'
+
+export function useMarkLessonRead(skillId: string) {
+  return useMutation({
+    mutationFn: () => markLessonReadFn({ data: { skillId } }),
+    meta: { invalidates: [learnQueryKeys.skillDetail(skillId)] },
+    onError: (err: Error) => toast.error(err.message),
+  })
+}

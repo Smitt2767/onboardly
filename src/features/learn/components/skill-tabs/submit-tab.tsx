@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/button'
-import { submitTaskFn } from '@/features/learning/functions/submit-task'
 import { CheckCircle2, Clock, ExternalLink, XCircle } from 'lucide-react'
 import { useState } from 'react'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+
+import { useSubmitTask } from '../../hooks/use-submit-task'
 
 type CompletionType = 'code' | 'written'
 
@@ -22,7 +22,6 @@ interface SubmitTabProps {
 const MAX_ATTEMPTS = 3
 
 export function SubmitTab({ skillId, completionType, latestSubmission }: SubmitTabProps) {
-  const queryClient = useQueryClient()
   const [writtenContent, setWrittenContent] = useState(
     latestSubmission?.status === 'changes_requested' ? (latestSubmission.writtenContent ?? '') : '',
   )
@@ -32,20 +31,7 @@ export function SubmitTab({ skillId, completionType, latestSubmission }: SubmitT
   const [linkError, setLinkError] = useState('')
   const [contentError, setContentError] = useState('')
 
-  const submitMutation = useMutation({
-    mutationFn: () => {
-      const data: Parameters<typeof submitTaskFn>[0]['data'] = {
-        skillId,
-        submissionType: completionType,
-        writtenContent,
-        ...(completionType === 'code' ? { externalLink } : {}),
-      }
-      return submitTaskFn({ data })
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['skill-detail', skillId] })
-    },
-  })
+  const submitMutation = useSubmitTask(skillId)
 
   function validate() {
     let valid = true
@@ -76,7 +62,11 @@ export function SubmitTab({ skillId, completionType, latestSubmission }: SubmitT
 
   function handleSubmit() {
     if (!validate()) return
-    submitMutation.mutate()
+    submitMutation.mutate({
+      submissionType: completionType,
+      writtenContent,
+      ...(completionType === 'code' ? { externalLink } : {}),
+    })
   }
 
   const status = latestSubmission?.status

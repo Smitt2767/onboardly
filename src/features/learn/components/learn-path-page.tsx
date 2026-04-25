@@ -1,14 +1,13 @@
-import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { AlertCircle, BookOpen, RefreshCw } from 'lucide-react'
 import { useCallback, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { getCurriculumFn } from '@/features/curriculum/functions/get-curriculum'
-import { getLessonStatusFn } from '@/features/learning/functions/get-lesson-status'
-import { getQuizStatusesFn } from '@/features/learning/functions/get-quiz-statuses'
+import { useCurriculum } from '@/features/curriculum/hooks/use-curriculum'
 
+import { useLessonStatuses } from '../hooks/use-lesson-statuses'
+import { useQuizStatuses } from '../hooks/use-quiz-statuses'
 import type { CurriculumOutline, EffectiveSkillStatus } from '../types/curriculum'
 import { DeferredSkillsCard } from './deferred-skills-card'
 import { WeekAccordion } from './week-accordion'
@@ -76,23 +75,10 @@ export function LearnPathPage() {
     isLoading: curriculumLoading,
     isError: curriculumError,
     refetch: refetchCurriculum,
-  } = useQuery({
-    queryKey: ['curriculum'],
-    queryFn: () => getCurriculumFn(),
-    staleTime: 5 * 60 * 1000,
-  })
+  } = useCurriculum()
 
-  const { data: lessonStatusRes, isLoading: lessonLoading } = useQuery({
-    queryKey: ['lesson-statuses'],
-    queryFn: () => getLessonStatusFn(),
-    staleTime: 60 * 1000,
-  })
-
-  const { data: quizStatusRes, isLoading: quizLoading } = useQuery({
-    queryKey: ['quiz-statuses'],
-    queryFn: () => getQuizStatusesFn(),
-    staleTime: 60 * 1000,
-  })
+  const { data: lessonStatusRes, isLoading: lessonLoading } = useLessonStatuses()
+  const { data: quizStatusRes, isLoading: quizLoading } = useQuizStatuses()
 
   const isLoading = curriculumLoading || lessonLoading || quizLoading
 
