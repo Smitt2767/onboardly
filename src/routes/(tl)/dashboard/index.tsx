@@ -1,18 +1,13 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
-
-import { protectRoute } from '@/lib/auth/auth-helpers'
+import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/(tl)/dashboard/')({
-  beforeLoad: async () => {
-    const { session } = await protectRoute()
-    if (!session.session.activeDepartmentId) {
-      throw redirect({ to: '/setup' })
-    }
-    return { session, user: session.user }
-  },
   component: DashboardPage,
 })
 
 function DashboardPage() {
-  return null
+  return (
+    <div className="p-6">
+      <p className="text-muted-foreground text-sm">Dashboard — coming soon.</p>
+    </div>
+  )
 }

@@ -15,6 +15,7 @@ import { Route as PocIndexRouteImport } from './routes/poc/index'
 import { Route as marketingIndexRouteImport } from './routes/(marketing)/index'
 import { Route as ApiInngestRouteImport } from './routes/api/inngest'
 import { Route as tlSetupRouteRouteImport } from './routes/(tl)/setup/route'
+import { Route as tlDashboardRouteRouteImport } from './routes/(tl)/dashboard/route'
 import { Route as internOnboardingRouteRouteImport } from './routes/(intern)/onboarding/route'
 import { Route as internLearnRouteRouteImport } from './routes/(intern)/learn/route'
 import { Route as tlSetupIndexRouteImport } from './routes/(tl)/setup/index'
@@ -30,6 +31,13 @@ import { Route as tlSetupInviteIndexRouteImport } from './routes/(tl)/setup/invi
 import { Route as tlSetupIntakeIndexRouteImport } from './routes/(tl)/setup/intake/index'
 import { Route as tlSetupDepartmentIndexRouteImport } from './routes/(tl)/setup/department/index'
 import { Route as tlSetupAiIndexRouteImport } from './routes/(tl)/setup/ai/index'
+import { Route as tlDashboardSkillsIndexRouteImport } from './routes/(tl)/dashboard/skills/index'
+import { Route as tlDashboardSettingsIndexRouteImport } from './routes/(tl)/dashboard/settings/index'
+import { Route as tlDashboardReviewsIndexRouteImport } from './routes/(tl)/dashboard/reviews/index'
+import { Route as tlDashboardKnowledgeIndexRouteImport } from './routes/(tl)/dashboard/knowledge/index'
+import { Route as tlDashboardInternsIndexRouteImport } from './routes/(tl)/dashboard/interns/index'
+import { Route as tlDashboardIntakeIndexRouteImport } from './routes/(tl)/dashboard/intake/index'
+import { Route as tlDashboardAnnouncementsIndexRouteImport } from './routes/(tl)/dashboard/announcements/index'
 import { Route as internOnboardingPendingIndexRouteImport } from './routes/(intern)/onboarding/pending/index'
 import { Route as internLearnTutorIndexRouteImport } from './routes/(intern)/learn/tutor/index'
 import { Route as internLearnSettingsIndexRouteImport } from './routes/(intern)/learn/settings/index'
@@ -37,6 +45,7 @@ import { Route as internLearnPathIndexRouteImport } from './routes/(intern)/lear
 import { Route as internLearnNotesIndexRouteImport } from './routes/(intern)/learn/notes/index'
 import { Route as internLearnAnnouncementsIndexRouteImport } from './routes/(intern)/learn/announcements/index'
 import { Route as authJoinTokenIndexRouteImport } from './routes/(auth)/join/$token/index'
+import { Route as tlDashboardInternsIdIndexRouteImport } from './routes/(tl)/dashboard/interns/$id/index'
 import { Route as internLearnWeekCompleteNIndexRouteImport } from './routes/(intern)/learn/week-complete/$n/index'
 import { Route as internLearnSkillsIdIndexRouteImport } from './routes/(intern)/learn/skills/$id/index'
 
@@ -68,6 +77,11 @@ const tlSetupRouteRoute = tlSetupRouteRouteImport.update({
   path: '/setup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const tlDashboardRouteRoute = tlDashboardRouteRouteImport.update({
+  id: '/(tl)/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const internOnboardingRouteRoute = internOnboardingRouteRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
@@ -84,9 +98,9 @@ const tlSetupIndexRoute = tlSetupIndexRouteImport.update({
   getParentRoute: () => tlSetupRouteRoute,
 } as any)
 const tlDashboardIndexRoute = tlDashboardIndexRouteImport.update({
-  id: '/(tl)/dashboard/',
-  path: '/dashboard/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => tlDashboardRouteRoute,
 } as any)
 const internOnboardingIndexRoute = internOnboardingIndexRouteImport.update({
   id: '/',
@@ -143,6 +157,44 @@ const tlSetupAiIndexRoute = tlSetupAiIndexRouteImport.update({
   path: '/ai/',
   getParentRoute: () => tlSetupRouteRoute,
 } as any)
+const tlDashboardSkillsIndexRoute = tlDashboardSkillsIndexRouteImport.update({
+  id: '/skills/',
+  path: '/skills/',
+  getParentRoute: () => tlDashboardRouteRoute,
+} as any)
+const tlDashboardSettingsIndexRoute =
+  tlDashboardSettingsIndexRouteImport.update({
+    id: '/settings/',
+    path: '/settings/',
+    getParentRoute: () => tlDashboardRouteRoute,
+  } as any)
+const tlDashboardReviewsIndexRoute = tlDashboardReviewsIndexRouteImport.update({
+  id: '/reviews/',
+  path: '/reviews/',
+  getParentRoute: () => tlDashboardRouteRoute,
+} as any)
+const tlDashboardKnowledgeIndexRoute =
+  tlDashboardKnowledgeIndexRouteImport.update({
+    id: '/knowledge/',
+    path: '/knowledge/',
+    getParentRoute: () => tlDashboardRouteRoute,
+  } as any)
+const tlDashboardInternsIndexRoute = tlDashboardInternsIndexRouteImport.update({
+  id: '/interns/',
+  path: '/interns/',
+  getParentRoute: () => tlDashboardRouteRoute,
+} as any)
+const tlDashboardIntakeIndexRoute = tlDashboardIntakeIndexRouteImport.update({
+  id: '/intake/',
+  path: '/intake/',
+  getParentRoute: () => tlDashboardRouteRoute,
+} as any)
+const tlDashboardAnnouncementsIndexRoute =
+  tlDashboardAnnouncementsIndexRouteImport.update({
+    id: '/announcements/',
+    path: '/announcements/',
+    getParentRoute: () => tlDashboardRouteRoute,
+  } as any)
 const internOnboardingPendingIndexRoute =
   internOnboardingPendingIndexRouteImport.update({
     id: '/pending/',
@@ -181,6 +233,12 @@ const authJoinTokenIndexRoute = authJoinTokenIndexRouteImport.update({
   path: '/join/$token/',
   getParentRoute: () => authRouteRoute,
 } as any)
+const tlDashboardInternsIdIndexRoute =
+  tlDashboardInternsIdIndexRouteImport.update({
+    id: '/interns/$id/',
+    path: '/interns/$id/',
+    getParentRoute: () => tlDashboardRouteRoute,
+  } as any)
 const internLearnWeekCompleteNIndexRoute =
   internLearnWeekCompleteNIndexRouteImport.update({
     id: '/week-complete/$n/',
@@ -197,6 +255,7 @@ const internLearnSkillsIdIndexRoute =
 export interface FileRoutesByFullPath {
   '/learn': typeof internLearnRouteRouteWithChildren
   '/onboarding': typeof internOnboardingRouteRouteWithChildren
+  '/dashboard': typeof tlDashboardRouteRouteWithChildren
   '/setup': typeof tlSetupRouteRouteWithChildren
   '/api/inngest': typeof ApiInngestRoute
   '/': typeof marketingIndexRoute
@@ -215,6 +274,13 @@ export interface FileRoutesByFullPath {
   '/learn/settings/': typeof internLearnSettingsIndexRoute
   '/learn/tutor/': typeof internLearnTutorIndexRoute
   '/onboarding/pending/': typeof internOnboardingPendingIndexRoute
+  '/dashboard/announcements/': typeof tlDashboardAnnouncementsIndexRoute
+  '/dashboard/intake/': typeof tlDashboardIntakeIndexRoute
+  '/dashboard/interns/': typeof tlDashboardInternsIndexRoute
+  '/dashboard/knowledge/': typeof tlDashboardKnowledgeIndexRoute
+  '/dashboard/reviews/': typeof tlDashboardReviewsIndexRoute
+  '/dashboard/settings/': typeof tlDashboardSettingsIndexRoute
+  '/dashboard/skills/': typeof tlDashboardSkillsIndexRoute
   '/setup/ai/': typeof tlSetupAiIndexRoute
   '/setup/department/': typeof tlSetupDepartmentIndexRoute
   '/setup/intake/': typeof tlSetupIntakeIndexRoute
@@ -223,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/setup/skills/': typeof tlSetupSkillsIndexRoute
   '/learn/skills/$id/': typeof internLearnSkillsIdIndexRoute
   '/learn/week-complete/$n/': typeof internLearnWeekCompleteNIndexRoute
+  '/dashboard/interns/$id/': typeof tlDashboardInternsIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/api/inngest': typeof ApiInngestRoute
@@ -242,6 +309,13 @@ export interface FileRoutesByTo {
   '/learn/settings': typeof internLearnSettingsIndexRoute
   '/learn/tutor': typeof internLearnTutorIndexRoute
   '/onboarding/pending': typeof internOnboardingPendingIndexRoute
+  '/dashboard/announcements': typeof tlDashboardAnnouncementsIndexRoute
+  '/dashboard/intake': typeof tlDashboardIntakeIndexRoute
+  '/dashboard/interns': typeof tlDashboardInternsIndexRoute
+  '/dashboard/knowledge': typeof tlDashboardKnowledgeIndexRoute
+  '/dashboard/reviews': typeof tlDashboardReviewsIndexRoute
+  '/dashboard/settings': typeof tlDashboardSettingsIndexRoute
+  '/dashboard/skills': typeof tlDashboardSkillsIndexRoute
   '/setup/ai': typeof tlSetupAiIndexRoute
   '/setup/department': typeof tlSetupDepartmentIndexRoute
   '/setup/intake': typeof tlSetupIntakeIndexRoute
@@ -250,6 +324,7 @@ export interface FileRoutesByTo {
   '/setup/skills': typeof tlSetupSkillsIndexRoute
   '/learn/skills/$id': typeof internLearnSkillsIdIndexRoute
   '/learn/week-complete/$n': typeof internLearnWeekCompleteNIndexRoute
+  '/dashboard/interns/$id': typeof tlDashboardInternsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -257,6 +332,7 @@ export interface FileRoutesById {
   '/(intern)': typeof internRouteRouteWithChildren
   '/(intern)/learn': typeof internLearnRouteRouteWithChildren
   '/(intern)/onboarding': typeof internOnboardingRouteRouteWithChildren
+  '/(tl)/dashboard': typeof tlDashboardRouteRouteWithChildren
   '/(tl)/setup': typeof tlSetupRouteRouteWithChildren
   '/api/inngest': typeof ApiInngestRoute
   '/(marketing)/': typeof marketingIndexRoute
@@ -275,6 +351,13 @@ export interface FileRoutesById {
   '/(intern)/learn/settings/': typeof internLearnSettingsIndexRoute
   '/(intern)/learn/tutor/': typeof internLearnTutorIndexRoute
   '/(intern)/onboarding/pending/': typeof internOnboardingPendingIndexRoute
+  '/(tl)/dashboard/announcements/': typeof tlDashboardAnnouncementsIndexRoute
+  '/(tl)/dashboard/intake/': typeof tlDashboardIntakeIndexRoute
+  '/(tl)/dashboard/interns/': typeof tlDashboardInternsIndexRoute
+  '/(tl)/dashboard/knowledge/': typeof tlDashboardKnowledgeIndexRoute
+  '/(tl)/dashboard/reviews/': typeof tlDashboardReviewsIndexRoute
+  '/(tl)/dashboard/settings/': typeof tlDashboardSettingsIndexRoute
+  '/(tl)/dashboard/skills/': typeof tlDashboardSkillsIndexRoute
   '/(tl)/setup/ai/': typeof tlSetupAiIndexRoute
   '/(tl)/setup/department/': typeof tlSetupDepartmentIndexRoute
   '/(tl)/setup/intake/': typeof tlSetupIntakeIndexRoute
@@ -283,12 +366,14 @@ export interface FileRoutesById {
   '/(tl)/setup/skills/': typeof tlSetupSkillsIndexRoute
   '/(intern)/learn/skills/$id/': typeof internLearnSkillsIdIndexRoute
   '/(intern)/learn/week-complete/$n/': typeof internLearnWeekCompleteNIndexRoute
+  '/(tl)/dashboard/interns/$id/': typeof tlDashboardInternsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/learn'
     | '/onboarding'
+    | '/dashboard'
     | '/setup'
     | '/api/inngest'
     | '/'
@@ -307,6 +392,13 @@ export interface FileRouteTypes {
     | '/learn/settings/'
     | '/learn/tutor/'
     | '/onboarding/pending/'
+    | '/dashboard/announcements/'
+    | '/dashboard/intake/'
+    | '/dashboard/interns/'
+    | '/dashboard/knowledge/'
+    | '/dashboard/reviews/'
+    | '/dashboard/settings/'
+    | '/dashboard/skills/'
     | '/setup/ai/'
     | '/setup/department/'
     | '/setup/intake/'
@@ -315,6 +407,7 @@ export interface FileRouteTypes {
     | '/setup/skills/'
     | '/learn/skills/$id/'
     | '/learn/week-complete/$n/'
+    | '/dashboard/interns/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/api/inngest'
@@ -334,6 +427,13 @@ export interface FileRouteTypes {
     | '/learn/settings'
     | '/learn/tutor'
     | '/onboarding/pending'
+    | '/dashboard/announcements'
+    | '/dashboard/intake'
+    | '/dashboard/interns'
+    | '/dashboard/knowledge'
+    | '/dashboard/reviews'
+    | '/dashboard/settings'
+    | '/dashboard/skills'
     | '/setup/ai'
     | '/setup/department'
     | '/setup/intake'
@@ -342,12 +442,14 @@ export interface FileRouteTypes {
     | '/setup/skills'
     | '/learn/skills/$id'
     | '/learn/week-complete/$n'
+    | '/dashboard/interns/$id'
   id:
     | '__root__'
     | '/(auth)'
     | '/(intern)'
     | '/(intern)/learn'
     | '/(intern)/onboarding'
+    | '/(tl)/dashboard'
     | '/(tl)/setup'
     | '/api/inngest'
     | '/(marketing)/'
@@ -366,6 +468,13 @@ export interface FileRouteTypes {
     | '/(intern)/learn/settings/'
     | '/(intern)/learn/tutor/'
     | '/(intern)/onboarding/pending/'
+    | '/(tl)/dashboard/announcements/'
+    | '/(tl)/dashboard/intake/'
+    | '/(tl)/dashboard/interns/'
+    | '/(tl)/dashboard/knowledge/'
+    | '/(tl)/dashboard/reviews/'
+    | '/(tl)/dashboard/settings/'
+    | '/(tl)/dashboard/skills/'
     | '/(tl)/setup/ai/'
     | '/(tl)/setup/department/'
     | '/(tl)/setup/intake/'
@@ -374,17 +483,18 @@ export interface FileRouteTypes {
     | '/(tl)/setup/skills/'
     | '/(intern)/learn/skills/$id/'
     | '/(intern)/learn/week-complete/$n/'
+    | '/(tl)/dashboard/interns/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   authRouteRoute: typeof authRouteRouteWithChildren
   internRouteRoute: typeof internRouteRouteWithChildren
+  tlDashboardRouteRoute: typeof tlDashboardRouteRouteWithChildren
   tlSetupRouteRoute: typeof tlSetupRouteRouteWithChildren
   ApiInngestRoute: typeof ApiInngestRoute
   marketingIndexRoute: typeof marketingIndexRoute
   PocIndexRoute: typeof PocIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  tlDashboardIndexRoute: typeof tlDashboardIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -431,6 +541,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof tlSetupRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(tl)/dashboard': {
+      id: '/(tl)/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof tlDashboardRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(intern)/onboarding': {
       id: '/(intern)/onboarding'
       path: '/onboarding'
@@ -454,10 +571,10 @@ declare module '@tanstack/react-router' {
     }
     '/(tl)/dashboard/': {
       id: '/(tl)/dashboard/'
-      path: '/dashboard'
+      path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof tlDashboardIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof tlDashboardRouteRoute
     }
     '/(intern)/onboarding/': {
       id: '/(intern)/onboarding/'
@@ -536,6 +653,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof tlSetupAiIndexRouteImport
       parentRoute: typeof tlSetupRouteRoute
     }
+    '/(tl)/dashboard/skills/': {
+      id: '/(tl)/dashboard/skills/'
+      path: '/skills'
+      fullPath: '/dashboard/skills/'
+      preLoaderRoute: typeof tlDashboardSkillsIndexRouteImport
+      parentRoute: typeof tlDashboardRouteRoute
+    }
+    '/(tl)/dashboard/settings/': {
+      id: '/(tl)/dashboard/settings/'
+      path: '/settings'
+      fullPath: '/dashboard/settings/'
+      preLoaderRoute: typeof tlDashboardSettingsIndexRouteImport
+      parentRoute: typeof tlDashboardRouteRoute
+    }
+    '/(tl)/dashboard/reviews/': {
+      id: '/(tl)/dashboard/reviews/'
+      path: '/reviews'
+      fullPath: '/dashboard/reviews/'
+      preLoaderRoute: typeof tlDashboardReviewsIndexRouteImport
+      parentRoute: typeof tlDashboardRouteRoute
+    }
+    '/(tl)/dashboard/knowledge/': {
+      id: '/(tl)/dashboard/knowledge/'
+      path: '/knowledge'
+      fullPath: '/dashboard/knowledge/'
+      preLoaderRoute: typeof tlDashboardKnowledgeIndexRouteImport
+      parentRoute: typeof tlDashboardRouteRoute
+    }
+    '/(tl)/dashboard/interns/': {
+      id: '/(tl)/dashboard/interns/'
+      path: '/interns'
+      fullPath: '/dashboard/interns/'
+      preLoaderRoute: typeof tlDashboardInternsIndexRouteImport
+      parentRoute: typeof tlDashboardRouteRoute
+    }
+    '/(tl)/dashboard/intake/': {
+      id: '/(tl)/dashboard/intake/'
+      path: '/intake'
+      fullPath: '/dashboard/intake/'
+      preLoaderRoute: typeof tlDashboardIntakeIndexRouteImport
+      parentRoute: typeof tlDashboardRouteRoute
+    }
+    '/(tl)/dashboard/announcements/': {
+      id: '/(tl)/dashboard/announcements/'
+      path: '/announcements'
+      fullPath: '/dashboard/announcements/'
+      preLoaderRoute: typeof tlDashboardAnnouncementsIndexRouteImport
+      parentRoute: typeof tlDashboardRouteRoute
+    }
     '/(intern)/onboarding/pending/': {
       id: '/(intern)/onboarding/pending/'
       path: '/pending'
@@ -584,6 +750,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/join/$token/'
       preLoaderRoute: typeof authJoinTokenIndexRouteImport
       parentRoute: typeof authRouteRoute
+    }
+    '/(tl)/dashboard/interns/$id/': {
+      id: '/(tl)/dashboard/interns/$id/'
+      path: '/interns/$id'
+      fullPath: '/dashboard/interns/$id/'
+      preLoaderRoute: typeof tlDashboardInternsIdIndexRouteImport
+      parentRoute: typeof tlDashboardRouteRoute
     }
     '/(intern)/learn/week-complete/$n/': {
       id: '/(intern)/learn/week-complete/$n/'
@@ -672,6 +845,33 @@ const internRouteRouteWithChildren = internRouteRoute._addFileChildren(
   internRouteRouteChildren,
 )
 
+interface tlDashboardRouteRouteChildren {
+  tlDashboardIndexRoute: typeof tlDashboardIndexRoute
+  tlDashboardAnnouncementsIndexRoute: typeof tlDashboardAnnouncementsIndexRoute
+  tlDashboardIntakeIndexRoute: typeof tlDashboardIntakeIndexRoute
+  tlDashboardInternsIndexRoute: typeof tlDashboardInternsIndexRoute
+  tlDashboardKnowledgeIndexRoute: typeof tlDashboardKnowledgeIndexRoute
+  tlDashboardReviewsIndexRoute: typeof tlDashboardReviewsIndexRoute
+  tlDashboardSettingsIndexRoute: typeof tlDashboardSettingsIndexRoute
+  tlDashboardSkillsIndexRoute: typeof tlDashboardSkillsIndexRoute
+  tlDashboardInternsIdIndexRoute: typeof tlDashboardInternsIdIndexRoute
+}
+
+const tlDashboardRouteRouteChildren: tlDashboardRouteRouteChildren = {
+  tlDashboardIndexRoute: tlDashboardIndexRoute,
+  tlDashboardAnnouncementsIndexRoute: tlDashboardAnnouncementsIndexRoute,
+  tlDashboardIntakeIndexRoute: tlDashboardIntakeIndexRoute,
+  tlDashboardInternsIndexRoute: tlDashboardInternsIndexRoute,
+  tlDashboardKnowledgeIndexRoute: tlDashboardKnowledgeIndexRoute,
+  tlDashboardReviewsIndexRoute: tlDashboardReviewsIndexRoute,
+  tlDashboardSettingsIndexRoute: tlDashboardSettingsIndexRoute,
+  tlDashboardSkillsIndexRoute: tlDashboardSkillsIndexRoute,
+  tlDashboardInternsIdIndexRoute: tlDashboardInternsIdIndexRoute,
+}
+
+const tlDashboardRouteRouteWithChildren =
+  tlDashboardRouteRoute._addFileChildren(tlDashboardRouteRouteChildren)
+
 interface tlSetupRouteRouteChildren {
   tlSetupIndexRoute: typeof tlSetupIndexRoute
   tlSetupAiIndexRoute: typeof tlSetupAiIndexRoute
@@ -699,12 +899,12 @@ const tlSetupRouteRouteWithChildren = tlSetupRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authRouteRoute: authRouteRouteWithChildren,
   internRouteRoute: internRouteRouteWithChildren,
+  tlDashboardRouteRoute: tlDashboardRouteRouteWithChildren,
   tlSetupRouteRoute: tlSetupRouteRouteWithChildren,
   ApiInngestRoute: ApiInngestRoute,
   marketingIndexRoute: marketingIndexRoute,
   PocIndexRoute: PocIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
-  tlDashboardIndexRoute: tlDashboardIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
