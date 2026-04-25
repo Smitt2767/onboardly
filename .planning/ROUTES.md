@@ -84,8 +84,8 @@ Core intern experience. Build in order — dashboard first, then skill detail, t
 | #   | Status | Route                     | File                                        | Notes                                                                          |
 | --- | ------ | ------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------ |
 | 23  | `[~]`  | `/learn`                  | `(intern)/learn/index.tsx`                  | Intern dashboard — daily check-in overlay, today's focus card, weekly progress |
-| 24  | `[ ]`  | `/learn/path`             | `(intern)/learn/path/index.tsx`             | Full personalized learning path — weekly breakdown + daily plan                |
-| 25  | `[ ]`  | `/learn/skills/$id`       | `(intern)/learn/skills/$id/index.tsx`       | Skill detail — 5 tabs: Learn, Quiz/Submit/Self-mark, My Notes, Ask AI Tutor    |
+| 24  | `[x]`  | `/learn/path`             | `(intern)/learn/path/index.tsx`             | Full personalized learning path — weekly breakdown + daily plan                |
+| 25  | `[x]`  | `/learn/skills/$id`       | `(intern)/learn/skills/$id/index.tsx`       | Skill detail — 5 tabs: Learn, Quiz/Submit/Self-mark, My Notes, Ask AI Tutor    |
 | 26  | `[ ]`  | `/learn/tutor`            | `(intern)/learn/tutor/index.tsx`            | Full-page AI tutor with right-panel context (current skill, source docs)       |
 | 27  | `[ ]`  | `/learn/notes`            | `(intern)/learn/notes/index.tsx`            | All personal notes grouped by skill                                            |
 | 28  | `[ ]`  | `/learn/announcements`    | `(intern)/learn/announcements/index.tsx`    | TL announcements with pinned-first ordering                                    |
