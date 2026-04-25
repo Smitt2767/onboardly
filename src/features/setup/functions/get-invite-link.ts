@@ -15,8 +15,7 @@ export const getInviteLinkFn = createServerFn({ method: 'GET' })
       return ok({ token: null, inviteUrl: null, expiresAt: null })
     }
 
-    const inviteUrl = new URL('/signup', env.VITE_APP_URL)
-    inviteUrl.searchParams.set('token', token.token)
+    const inviteUrl = new URL(`/join/${token.token}`, env.VITE_APP_URL)
 
     return ok({
       token: token.token,

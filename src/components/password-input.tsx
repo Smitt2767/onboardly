@@ -1,4 +1,4 @@
-import { Eye, EyeOff } from 'lucide-react'
+import { Eye, EyeOff, Lock } from 'lucide-react'
 import * as React from 'react'
 
 import {
@@ -14,7 +14,7 @@ interface PasswordInputProps extends Omit<React.ComponentProps<'input'>, 'type'>
   startIcon?: React.ReactNode
 }
 
-function PasswordInput({ className, startIcon, ...props }: PasswordInputProps) {
+function PasswordInput({ className, startIcon = <Lock className="text-muted-foreground size-4" />, ...props }: PasswordInputProps) {
   const [visible, setVisible] = React.useState(false)
 
   return (

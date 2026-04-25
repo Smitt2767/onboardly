@@ -31,11 +31,10 @@ export const generateInviteLinkFn = createServerFn({ method: 'POST' })
       expiresAt: data.expiresAt,
     })
 
-    const invitewUrl = new URL('/signup', env.VITE_APP_URL)
-    invitewUrl.searchParams.set('token', record.token)
+    const inviteUrl = new URL(`/join/${record.token}`, env.VITE_APP_URL)
 
     return ok({
       token: record.token,
-      inviteUrl: invitewUrl.href,
+      inviteUrl: inviteUrl.href,
     })
   })

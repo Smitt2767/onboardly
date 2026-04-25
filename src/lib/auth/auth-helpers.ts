@@ -42,12 +42,12 @@ export const protectRoute = createServerFn({ method: 'GET' })
     return { session, user: session.user }
   })
 
-/** Call inside a public route's `beforeLoad` to redirect authenticated users to dashboard. */
+/** Call inside a public route's `beforeLoad` to redirect authenticated users based on their role. */
 export const publicOnlyRoute = createServerFn({ method: 'GET' }).handler(async () => {
   const headers = getRequestHeaders()
   const session = await auth.api.getSession({ headers })
 
   if (session) {
-    throw redirect({ to: '/dashboard' })
+    throw redirect({ to: session.user.role === 'team_lead' ? '/dashboard' : '/learn' })
   }
 })

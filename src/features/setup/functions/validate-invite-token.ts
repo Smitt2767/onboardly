@@ -22,6 +22,8 @@ export const validateInviteTokenFn = createServerFn({ method: 'GET' })
     return ok({
       departmentId: record.departmentId,
       departmentName: record.departmentName,
+      departmentType: record.departmentType,
       cohortId: record.cohortId,
+      tlName: record.tlName,
     })
   })

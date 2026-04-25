@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, Eye, EyeOff, Link2, RefreshCw } from 'lucide-react'
+import { useState } from 'react'
+import { Check, Copy, Link2, RefreshCw } from 'lucide-react'
 import { useRouter } from '@tanstack/react-router'
 
 import { Button } from '@/components/ui/button'
@@ -11,17 +11,6 @@ import { useGenerateInviteLink, useInviteLink } from '../hooks/use-invite-link'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function maskUrl(url: string): string {
-  try {
-    const parsed = new URL(url)
-    const token = parsed.searchParams.get('token') ?? ''
-    const masked = token.slice(0, 8) + '••••••••••••••••••••••••'
-    parsed.searchParams.set('token', masked)
-    return parsed.toString()
-  } catch {
-    return url
-  }
-}
 
 function expiryLabel(expiresAt: string | Date | null): string {
   if (!expiresAt) return 'Never expires'
@@ -63,24 +52,12 @@ export function InviteInternsForm() {
   const { data, isLoading } = useInviteLink()
   const generate = useGenerateInviteLink()
 
-  const [revealed, setRevealed] = useState(false)
   const [copied, setCopied] = useState(false)
   const [expiry, setExpiry] = useState<'3' | '7' | '14' | '30' | 'never'>('30')
   const [showRegenWarning, setShowRegenWarning] = useState(false)
-  const revealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const inviteUrl = data?.data?.inviteUrl ?? null
   const expiresAt = data?.data?.expiresAt ?? null
-
-  // Auto-hide reveal after 10 seconds
-  useEffect(() => {
-    if (revealed) {
-      revealTimerRef.current = setTimeout(() => setRevealed(false), 10_000)
-    }
-    return () => {
-      if (revealTimerRef.current) clearTimeout(revealTimerRef.current)
-    }
-  }, [revealed])
 
   function handleGenerate(isRegen = false) {
     if (isRegen) setShowRegenWarning(false)
@@ -127,19 +104,9 @@ export function InviteInternsForm() {
             <div className="flex items-center gap-2">
               <div className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2">
                 <p className="truncate font-mono text-[11px] text-white/70 select-none">
-                  {revealed ? inviteUrl : maskUrl(inviteUrl)}
+                  {inviteUrl}
                 </p>
               </div>
-              {/* Reveal toggle */}
-              <button
-                type="button"
-                onClick={() => setRevealed((v) => !v)}
-                className="shrink-0 rounded-lg border border-white/10 bg-white/5 p-2 text-white/50 transition-colors hover:border-white/20 hover:text-white/80"
-                aria-label={revealed ? 'Hide link' : 'Reveal link (10 seconds)'}
-                title={revealed ? 'Hide' : 'Reveal for 10 seconds'}
-              >
-                {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-              </button>
               {/* Copy */}
               <button
                 type="button"

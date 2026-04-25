@@ -2,6 +2,7 @@ import '@tanstack/react-start/server'
 import { db } from '@/db/index'
 import { departments } from '@/db/schema/departments'
 import { inviteTokens } from '@/db/schema/cohorts'
+import { users } from '@/db/schema/users'
 import { eq } from 'drizzle-orm'
 import { randomBytes } from 'node:crypto'
 
@@ -50,9 +51,12 @@ export async function getValidInviteToken(token: string) {
       cohortId: inviteTokens.cohortId,
       expiresAt: inviteTokens.expiresAt,
       departmentName: departments.name,
+      departmentType: departments.type,
+      tlName: users.name,
     })
     .from(inviteTokens)
     .innerJoin(departments, eq(inviteTokens.departmentId, departments.id))
+    .innerJoin(users, eq(departments.tlId, users.id))
     .where(eq(inviteTokens.token, token))
     .limit(1)
     .then((rows) => rows[0] ?? null)

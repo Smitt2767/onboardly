@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as internRouteRouteImport } from './routes/(intern)/route'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as PocIndexRouteImport } from './routes/poc/index'
 import { Route as marketingIndexRouteImport } from './routes/(marketing)/index'
@@ -16,6 +17,8 @@ import { Route as ApiInngestRouteImport } from './routes/api/inngest'
 import { Route as tlSetupRouteRouteImport } from './routes/(tl)/setup/route'
 import { Route as tlSetupIndexRouteImport } from './routes/(tl)/setup/index'
 import { Route as tlDashboardIndexRouteImport } from './routes/(tl)/dashboard/index'
+import { Route as internOnboardingIndexRouteImport } from './routes/(intern)/onboarding/index'
+import { Route as internLearnIndexRouteImport } from './routes/(intern)/learn/index'
 import { Route as authSignupIndexRouteImport } from './routes/(auth)/signup/index'
 import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -25,7 +28,13 @@ import { Route as tlSetupInviteIndexRouteImport } from './routes/(tl)/setup/invi
 import { Route as tlSetupIntakeIndexRouteImport } from './routes/(tl)/setup/intake/index'
 import { Route as tlSetupDepartmentIndexRouteImport } from './routes/(tl)/setup/department/index'
 import { Route as tlSetupAiIndexRouteImport } from './routes/(tl)/setup/ai/index'
+import { Route as internOnboardingPendingIndexRouteImport } from './routes/(intern)/onboarding/pending/index'
+import { Route as authJoinTokenIndexRouteImport } from './routes/(auth)/join/$token/index'
 
+const internRouteRoute = internRouteRouteImport.update({
+  id: '/(intern)',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
   getParentRoute: () => rootRouteImport,
@@ -59,6 +68,16 @@ const tlDashboardIndexRoute = tlDashboardIndexRouteImport.update({
   id: '/(tl)/dashboard/',
   path: '/dashboard/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const internOnboardingIndexRoute = internOnboardingIndexRouteImport.update({
+  id: '/onboarding/',
+  path: '/onboarding/',
+  getParentRoute: () => internRouteRoute,
+} as any)
+const internLearnIndexRoute = internLearnIndexRouteImport.update({
+  id: '/learn/',
+  path: '/learn/',
+  getParentRoute: () => internRouteRoute,
 } as any)
 const authSignupIndexRoute = authSignupIndexRouteImport.update({
   id: '/signup/',
@@ -105,6 +124,17 @@ const tlSetupAiIndexRoute = tlSetupAiIndexRouteImport.update({
   path: '/ai/',
   getParentRoute: () => tlSetupRouteRoute,
 } as any)
+const internOnboardingPendingIndexRoute =
+  internOnboardingPendingIndexRouteImport.update({
+    id: '/onboarding/pending/',
+    path: '/onboarding/pending/',
+    getParentRoute: () => internRouteRoute,
+  } as any)
+const authJoinTokenIndexRoute = authJoinTokenIndexRouteImport.update({
+  id: '/join/$token/',
+  path: '/join/$token/',
+  getParentRoute: () => authRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/setup': typeof tlSetupRouteRouteWithChildren
@@ -114,8 +144,12 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/login/': typeof authLoginIndexRoute
   '/signup/': typeof authSignupIndexRoute
+  '/learn/': typeof internLearnIndexRoute
+  '/onboarding/': typeof internOnboardingIndexRoute
   '/dashboard/': typeof tlDashboardIndexRoute
   '/setup/': typeof tlSetupIndexRoute
+  '/join/$token/': typeof authJoinTokenIndexRoute
+  '/onboarding/pending/': typeof internOnboardingPendingIndexRoute
   '/setup/ai/': typeof tlSetupAiIndexRoute
   '/setup/department/': typeof tlSetupDepartmentIndexRoute
   '/setup/intake/': typeof tlSetupIntakeIndexRoute
@@ -130,8 +164,12 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/login': typeof authLoginIndexRoute
   '/signup': typeof authSignupIndexRoute
+  '/learn': typeof internLearnIndexRoute
+  '/onboarding': typeof internOnboardingIndexRoute
   '/dashboard': typeof tlDashboardIndexRoute
   '/setup': typeof tlSetupIndexRoute
+  '/join/$token': typeof authJoinTokenIndexRoute
+  '/onboarding/pending': typeof internOnboardingPendingIndexRoute
   '/setup/ai': typeof tlSetupAiIndexRoute
   '/setup/department': typeof tlSetupDepartmentIndexRoute
   '/setup/intake': typeof tlSetupIntakeIndexRoute
@@ -142,6 +180,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authRouteRouteWithChildren
+  '/(intern)': typeof internRouteRouteWithChildren
   '/(tl)/setup': typeof tlSetupRouteRouteWithChildren
   '/api/inngest': typeof ApiInngestRoute
   '/(marketing)/': typeof marketingIndexRoute
@@ -149,8 +188,12 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/(auth)/login/': typeof authLoginIndexRoute
   '/(auth)/signup/': typeof authSignupIndexRoute
+  '/(intern)/learn/': typeof internLearnIndexRoute
+  '/(intern)/onboarding/': typeof internOnboardingIndexRoute
   '/(tl)/dashboard/': typeof tlDashboardIndexRoute
   '/(tl)/setup/': typeof tlSetupIndexRoute
+  '/(auth)/join/$token/': typeof authJoinTokenIndexRoute
+  '/(intern)/onboarding/pending/': typeof internOnboardingPendingIndexRoute
   '/(tl)/setup/ai/': typeof tlSetupAiIndexRoute
   '/(tl)/setup/department/': typeof tlSetupDepartmentIndexRoute
   '/(tl)/setup/intake/': typeof tlSetupIntakeIndexRoute
@@ -168,8 +211,12 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/login/'
     | '/signup/'
+    | '/learn/'
+    | '/onboarding/'
     | '/dashboard/'
     | '/setup/'
+    | '/join/$token/'
+    | '/onboarding/pending/'
     | '/setup/ai/'
     | '/setup/department/'
     | '/setup/intake/'
@@ -184,8 +231,12 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/login'
     | '/signup'
+    | '/learn'
+    | '/onboarding'
     | '/dashboard'
     | '/setup'
+    | '/join/$token'
+    | '/onboarding/pending'
     | '/setup/ai'
     | '/setup/department'
     | '/setup/intake'
@@ -195,6 +246,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/(auth)'
+    | '/(intern)'
     | '/(tl)/setup'
     | '/api/inngest'
     | '/(marketing)/'
@@ -202,8 +254,12 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/(auth)/login/'
     | '/(auth)/signup/'
+    | '/(intern)/learn/'
+    | '/(intern)/onboarding/'
     | '/(tl)/dashboard/'
     | '/(tl)/setup/'
+    | '/(auth)/join/$token/'
+    | '/(intern)/onboarding/pending/'
     | '/(tl)/setup/ai/'
     | '/(tl)/setup/department/'
     | '/(tl)/setup/intake/'
@@ -214,6 +270,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   authRouteRoute: typeof authRouteRouteWithChildren
+  internRouteRoute: typeof internRouteRouteWithChildren
   tlSetupRouteRoute: typeof tlSetupRouteRouteWithChildren
   ApiInngestRoute: typeof ApiInngestRoute
   marketingIndexRoute: typeof marketingIndexRoute
@@ -224,6 +281,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/(intern)': {
+      id: '/(intern)'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof internRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(auth)': {
       id: '/(auth)'
       path: ''
@@ -272,6 +336,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/'
       preLoaderRoute: typeof tlDashboardIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/(intern)/onboarding/': {
+      id: '/(intern)/onboarding/'
+      path: '/onboarding'
+      fullPath: '/onboarding/'
+      preLoaderRoute: typeof internOnboardingIndexRouteImport
+      parentRoute: typeof internRouteRoute
+    }
+    '/(intern)/learn/': {
+      id: '/(intern)/learn/'
+      path: '/learn'
+      fullPath: '/learn/'
+      preLoaderRoute: typeof internLearnIndexRouteImport
+      parentRoute: typeof internRouteRoute
     }
     '/(auth)/signup/': {
       id: '/(auth)/signup/'
@@ -336,21 +414,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof tlSetupAiIndexRouteImport
       parentRoute: typeof tlSetupRouteRoute
     }
+    '/(intern)/onboarding/pending/': {
+      id: '/(intern)/onboarding/pending/'
+      path: '/onboarding/pending'
+      fullPath: '/onboarding/pending/'
+      preLoaderRoute: typeof internOnboardingPendingIndexRouteImport
+      parentRoute: typeof internRouteRoute
+    }
+    '/(auth)/join/$token/': {
+      id: '/(auth)/join/$token/'
+      path: '/join/$token'
+      fullPath: '/join/$token/'
+      preLoaderRoute: typeof authJoinTokenIndexRouteImport
+      parentRoute: typeof authRouteRoute
+    }
   }
 }
 
 interface authRouteRouteChildren {
   authLoginIndexRoute: typeof authLoginIndexRoute
   authSignupIndexRoute: typeof authSignupIndexRoute
+  authJoinTokenIndexRoute: typeof authJoinTokenIndexRoute
 }
 
 const authRouteRouteChildren: authRouteRouteChildren = {
   authLoginIndexRoute: authLoginIndexRoute,
   authSignupIndexRoute: authSignupIndexRoute,
+  authJoinTokenIndexRoute: authJoinTokenIndexRoute,
 }
 
 const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
   authRouteRouteChildren,
+)
+
+interface internRouteRouteChildren {
+  internLearnIndexRoute: typeof internLearnIndexRoute
+  internOnboardingIndexRoute: typeof internOnboardingIndexRoute
+  internOnboardingPendingIndexRoute: typeof internOnboardingPendingIndexRoute
+}
+
+const internRouteRouteChildren: internRouteRouteChildren = {
+  internLearnIndexRoute: internLearnIndexRoute,
+  internOnboardingIndexRoute: internOnboardingIndexRoute,
+  internOnboardingPendingIndexRoute: internOnboardingPendingIndexRoute,
+}
+
+const internRouteRouteWithChildren = internRouteRoute._addFileChildren(
+  internRouteRouteChildren,
 )
 
 interface tlSetupRouteRouteChildren {
@@ -379,6 +489,7 @@ const tlSetupRouteRouteWithChildren = tlSetupRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   authRouteRoute: authRouteRouteWithChildren,
+  internRouteRoute: internRouteRouteWithChildren,
   tlSetupRouteRoute: tlSetupRouteRouteWithChildren,
   ApiInngestRoute: ApiInngestRoute,
   marketingIndexRoute: marketingIndexRoute,
