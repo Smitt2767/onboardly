@@ -1,4 +1,3 @@
-import { AppError } from '@/lib/utils/error'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import { ok } from '@/types/api'
@@ -9,7 +8,7 @@ import type { IntakeField } from '../schema/save-intake-form-schema'
 export const getIntakeFormSchemaFn = createServerFn({ method: 'GET' })
   .middleware([
     rateLimitMiddleware('getIntakeFormSchema'),
-    requireRoleMiddleware('intern'),
+    requireRoleMiddleware('intern', 'admin', 'team_lead'),
     requireDepartmentMiddleware(),
   ])
   .handler(async ({ context }) => {
@@ -17,9 +16,7 @@ export const getIntakeFormSchemaFn = createServerFn({ method: 'GET' })
 
     const { data: schema } = await getIntakeFormSchemaByDepartment(departmentId)
 
-    if (!schema) {
-      throw AppError.notFound('Intake form not found for this department.')
-    }
+    if (!schema) return ok({ schemaId: null, fields: null })
 
     return ok({ schemaId: schema.id, fields: schema.fields as IntakeField[] })
   })

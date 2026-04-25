@@ -3,4 +3,5 @@ export const setupQueryKeys = {
   documents: () => ['setup', 'documents'] as const,
   skillTree: () => ['setup', 'skillTree'] as const,
   skillTreeStatus: () => ['setup', 'skillTreeStatus'] as const,
+  intakeForm: () => ['setup', 'intakeForm'] as const,
 }
