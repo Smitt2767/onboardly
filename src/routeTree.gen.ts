@@ -15,6 +15,7 @@ import { Route as PocIndexRouteImport } from './routes/poc/index'
 import { Route as marketingIndexRouteImport } from './routes/(marketing)/index'
 import { Route as ApiInngestRouteImport } from './routes/api/inngest'
 import { Route as tlSetupRouteRouteImport } from './routes/(tl)/setup/route'
+import { Route as internOnboardingRouteRouteImport } from './routes/(intern)/onboarding/route'
 import { Route as tlSetupIndexRouteImport } from './routes/(tl)/setup/index'
 import { Route as tlDashboardIndexRouteImport } from './routes/(tl)/dashboard/index'
 import { Route as internOnboardingIndexRouteImport } from './routes/(intern)/onboarding/index'
@@ -59,6 +60,11 @@ const tlSetupRouteRoute = tlSetupRouteRouteImport.update({
   path: '/setup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const internOnboardingRouteRoute = internOnboardingRouteRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => internRouteRoute,
+} as any)
 const tlSetupIndexRoute = tlSetupIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -70,9 +76,9 @@ const tlDashboardIndexRoute = tlDashboardIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const internOnboardingIndexRoute = internOnboardingIndexRouteImport.update({
-  id: '/onboarding/',
-  path: '/onboarding/',
-  getParentRoute: () => internRouteRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => internOnboardingRouteRoute,
 } as any)
 const internLearnIndexRoute = internLearnIndexRouteImport.update({
   id: '/learn/',
@@ -126,9 +132,9 @@ const tlSetupAiIndexRoute = tlSetupAiIndexRouteImport.update({
 } as any)
 const internOnboardingPendingIndexRoute =
   internOnboardingPendingIndexRouteImport.update({
-    id: '/onboarding/pending/',
-    path: '/onboarding/pending/',
-    getParentRoute: () => internRouteRoute,
+    id: '/pending/',
+    path: '/pending/',
+    getParentRoute: () => internOnboardingRouteRoute,
   } as any)
 const authJoinTokenIndexRoute = authJoinTokenIndexRouteImport.update({
   id: '/join/$token/',
@@ -137,6 +143,7 @@ const authJoinTokenIndexRoute = authJoinTokenIndexRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/onboarding': typeof internOnboardingRouteRouteWithChildren
   '/setup': typeof tlSetupRouteRouteWithChildren
   '/api/inngest': typeof ApiInngestRoute
   '/': typeof marketingIndexRoute
@@ -181,6 +188,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authRouteRouteWithChildren
   '/(intern)': typeof internRouteRouteWithChildren
+  '/(intern)/onboarding': typeof internOnboardingRouteRouteWithChildren
   '/(tl)/setup': typeof tlSetupRouteRouteWithChildren
   '/api/inngest': typeof ApiInngestRoute
   '/(marketing)/': typeof marketingIndexRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/onboarding'
     | '/setup'
     | '/api/inngest'
     | '/'
@@ -247,6 +256,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(auth)'
     | '/(intern)'
+    | '/(intern)/onboarding'
     | '/(tl)/setup'
     | '/api/inngest'
     | '/(marketing)/'
@@ -323,6 +333,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof tlSetupRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(intern)/onboarding': {
+      id: '/(intern)/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof internOnboardingRouteRouteImport
+      parentRoute: typeof internRouteRoute
+    }
     '/(tl)/setup/': {
       id: '/(tl)/setup/'
       path: '/'
@@ -339,10 +356,10 @@ declare module '@tanstack/react-router' {
     }
     '/(intern)/onboarding/': {
       id: '/(intern)/onboarding/'
-      path: '/onboarding'
+      path: '/'
       fullPath: '/onboarding/'
       preLoaderRoute: typeof internOnboardingIndexRouteImport
-      parentRoute: typeof internRouteRoute
+      parentRoute: typeof internOnboardingRouteRoute
     }
     '/(intern)/learn/': {
       id: '/(intern)/learn/'
@@ -416,10 +433,10 @@ declare module '@tanstack/react-router' {
     }
     '/(intern)/onboarding/pending/': {
       id: '/(intern)/onboarding/pending/'
-      path: '/onboarding/pending'
+      path: '/pending'
       fullPath: '/onboarding/pending/'
       preLoaderRoute: typeof internOnboardingPendingIndexRouteImport
-      parentRoute: typeof internRouteRoute
+      parentRoute: typeof internOnboardingRouteRoute
     }
     '/(auth)/join/$token/': {
       id: '/(auth)/join/$token/'
@@ -447,16 +464,29 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
   authRouteRouteChildren,
 )
 
-interface internRouteRouteChildren {
-  internLearnIndexRoute: typeof internLearnIndexRoute
+interface internOnboardingRouteRouteChildren {
   internOnboardingIndexRoute: typeof internOnboardingIndexRoute
   internOnboardingPendingIndexRoute: typeof internOnboardingPendingIndexRoute
 }
 
-const internRouteRouteChildren: internRouteRouteChildren = {
-  internLearnIndexRoute: internLearnIndexRoute,
+const internOnboardingRouteRouteChildren: internOnboardingRouteRouteChildren = {
   internOnboardingIndexRoute: internOnboardingIndexRoute,
   internOnboardingPendingIndexRoute: internOnboardingPendingIndexRoute,
+}
+
+const internOnboardingRouteRouteWithChildren =
+  internOnboardingRouteRoute._addFileChildren(
+    internOnboardingRouteRouteChildren,
+  )
+
+interface internRouteRouteChildren {
+  internOnboardingRouteRoute: typeof internOnboardingRouteRouteWithChildren
+  internLearnIndexRoute: typeof internLearnIndexRoute
+}
+
+const internRouteRouteChildren: internRouteRouteChildren = {
+  internOnboardingRouteRoute: internOnboardingRouteRouteWithChildren,
+  internLearnIndexRoute: internLearnIndexRoute,
 }
 
 const internRouteRouteWithChildren = internRouteRoute._addFileChildren(

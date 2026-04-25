@@ -9,14 +9,18 @@ export const getIntakeFormSchemaFn = createServerFn({ method: 'GET' })
   .middleware([
     rateLimitMiddleware('getIntakeFormSchema'),
     requireRoleMiddleware('intern', 'admin', 'team_lead'),
-    requireDepartmentMiddleware(),
+    requireDepartmentMiddleware({ withData: true }),
   ])
   .handler(async ({ context }) => {
-    const { departmentId } = context
+    const { departmentId, department } = context
 
     const { data: schema } = await getIntakeFormSchemaByDepartment(departmentId)
 
-    if (!schema) return ok({ schemaId: null, fields: null })
+    const dept = department
+      ? { name: department.name, description: department.description ?? null }
+      : null
 
-    return ok({ schemaId: schema.id, fields: schema.fields as IntakeField[] })
+    if (!schema) return ok({ schemaId: null, fields: null, department: dept })
+
+    return ok({ schemaId: schema.id, fields: schema.fields as IntakeField[], department: dept })
   })
