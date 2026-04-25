@@ -6,6 +6,24 @@
 
 @custom-variant dark (&:is(.dark *));
 @plugin '@tailwindcss/typography';
+@import 'highlight.js/styles/github-dark.css';
+
+/* Remove Tailwind Typography backtick pseudo-elements from inline code */
+.prose :where(code):not(:where([class~="not-prose"] *))::before,
+.prose :where(code):not(:where([class~="not-prose"] *))::after {
+  content: none;
+}
+
+/* Let highlight.js own the code block appearance — no double card */
+.prose :where(pre):not(:where([class~="not-prose"] *)) {
+  background: transparent;
+  padding: 0;
+}
+
+.prose .hljs {
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+}
 
 :root {
   --background: oklch(1 0 0);

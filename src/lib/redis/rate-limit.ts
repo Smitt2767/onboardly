@@ -152,6 +152,26 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(20, '1m'),
     prefix: 'rl:markSelfComplete',
   }),
+  markLessonRead: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(20, '1m'),
+    prefix: 'rl:markLessonRead',
+  }),
+  getSkillDetail: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getSkillDetail',
+  }),
+  getPersonalNote: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getPersonalNote',
+  }),
+  savePersonalNote: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:savePersonalNote',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

@@ -9,9 +9,9 @@ import { getCurriculumFn } from '@/features/curriculum/functions/get-curriculum'
 import { getLessonStatusFn } from '@/features/learning/functions/get-lesson-status'
 import { getQuizStatusesFn } from '@/features/learning/functions/get-quiz-statuses'
 
+import type { CurriculumOutline, EffectiveSkillStatus } from '../types/curriculum'
 import { DeferredSkillsCard } from './deferred-skills-card'
 import { WeekAccordion } from './week-accordion'
-import type { CurriculumOutline, EffectiveSkillStatus } from '../types/curriculum'
 
 function getActiveWeekNumber(generatedAt: string, totalWeeks: number): number {
   const start = new Date(generatedAt)
@@ -49,7 +49,7 @@ function PathSkeleton() {
         <Skeleton className="h-4 w-80" />
       </div>
       {[1, 2, 3].map((i) => (
-        <div key={i} className="rounded-2xl border border-border/60 bg-card p-5">
+        <div key={i} className="border-border/60 bg-card rounded-2xl border p-5">
           <div className="flex items-start gap-4">
             <Skeleton className="size-10 rounded-xl" />
             <div className="flex-1 space-y-2">
@@ -80,21 +80,18 @@ export function LearnPathPage() {
     queryKey: ['curriculum'],
     queryFn: () => getCurriculumFn(),
     staleTime: 5 * 60 * 1000,
-    refetchOnWindowFocus: true,
   })
 
   const { data: lessonStatusRes, isLoading: lessonLoading } = useQuery({
     queryKey: ['lesson-statuses'],
     queryFn: () => getLessonStatusFn(),
     staleTime: 60 * 1000,
-    refetchOnWindowFocus: true,
   })
 
   const { data: quizStatusRes, isLoading: quizLoading } = useQuery({
     queryKey: ['quiz-statuses'],
     queryFn: () => getQuizStatusesFn(),
     staleTime: 60 * 1000,
-    refetchOnWindowFocus: true,
   })
 
   const isLoading = curriculumLoading || lessonLoading || quizLoading
@@ -112,9 +109,7 @@ export function LearnPathPage() {
     ? getActiveWeekNumber(curriculum!.generatedAt, outline.weeks.length)
     : 1
 
-  const [expandedWeeks, setExpandedWeeks] = useState<Set<number>>(
-    () => new Set([activeWeekNumber]),
-  )
+  const [expandedWeeks, setExpandedWeeks] = useState<Set<number>>(() => new Set([activeWeekNumber]))
   const [openDailyPlans, setOpenDailyPlans] = useState<Set<number>>(new Set())
 
   const toggleWeek = useCallback((weekNum: number) => {
@@ -146,12 +141,12 @@ export function LearnPathPage() {
   if (curriculumError) {
     return (
       <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-        <div className="flex size-12 items-center justify-center rounded-full bg-destructive/10">
-          <AlertCircle className="size-6 text-destructive" aria-hidden="true" />
+        <div className="bg-destructive/10 flex size-12 items-center justify-center rounded-full">
+          <AlertCircle className="text-destructive size-6" aria-hidden="true" />
         </div>
         <div>
-          <p className="font-semibold text-foreground">Something went wrong</p>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-foreground font-semibold">Something went wrong</p>
+          <p className="text-muted-foreground mt-1 text-sm">
             We couldn&apos;t load your learning path.
           </p>
         </div>
@@ -166,12 +161,12 @@ export function LearnPathPage() {
   if (!outline) {
     return (
       <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-        <div className="flex size-12 items-center justify-center rounded-full bg-muted">
-          <BookOpen className="size-6 text-muted-foreground" aria-hidden="true" />
+        <div className="bg-muted flex size-12 items-center justify-center rounded-full">
+          <BookOpen className="text-muted-foreground size-6" aria-hidden="true" />
         </div>
         <div>
-          <p className="font-semibold text-foreground">Your learning path isn&apos;t ready yet</p>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-foreground font-semibold">Your learning path isn&apos;t ready yet</p>
+          <p className="text-muted-foreground mt-1 text-sm">
             Your curriculum is still being generated.
           </p>
         </div>
@@ -190,14 +185,14 @@ export function LearnPathPage() {
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       {/* Page header */}
       <div className="path-header mb-8">
-        <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+        <h1 className="text-foreground text-xl font-bold tracking-tight sm:text-2xl">
           Your Personalized Learning Path
         </h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">
+        <p className="text-muted-foreground mt-1.5 text-sm">
           {hoursPerDay.toFixed(0)}h/day · {days} days/week · {outline.weeks.length} weeks ·{' '}
           {totalHours}h total
           {outline.pacingNote && (
-            <span className="ml-2 text-muted-foreground/70">— {outline.pacingNote}</span>
+            <span className="text-muted-foreground/70 ml-2">— {outline.pacingNote}</span>
           )}
         </p>
       </div>

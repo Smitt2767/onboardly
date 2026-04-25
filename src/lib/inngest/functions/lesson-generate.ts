@@ -241,6 +241,13 @@ export const lessonGenerate = inngest.createFunction(
         fetchedData.generationProvider,
         fetchedData.generationApiKey,
       )
+
+      console.log(
+        fetchedData.generationProvider,
+        fetchedData.generationApiKey,
+        fetchedData.generationModel,
+      )
+
       if (!generationAI.generate)
         throw new NonRetriableError('Generation not supported by provider')
 
