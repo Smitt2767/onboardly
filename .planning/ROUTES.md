@@ -60,9 +60,9 @@ TL lands here on every login after setup. Built top-down: dashboard first, then 
 
 Interns only reach the platform via an invite link. These routes must exist before any intern can join.
 
-| #   | Status | Route          | File                             | Notes                                                                                |
-| --- | ------ | -------------- | -------------------------------- | ------------------------------------------------------------------------------------ |
-| 19  | `[x]`  | `/join/$token` | `(auth)/join/$token/index.tsx`   | Invite landing — dept name, TL name, CTA. Handles expired/invalid/at-capacity states |
+| #   | Status | Route          | File                           | Notes                                                                                |
+| --- | ------ | -------------- | ------------------------------ | ------------------------------------------------------------------------------------ |
+| 19  | `[x]`  | `/join/$token` | `(auth)/join/$token/index.tsx` | Invite landing — dept name, TL name, CTA. Handles expired/invalid/at-capacity states |
 
 ---
 
@@ -72,8 +72,8 @@ Intern lands here immediately after signup. Cannot access the dashboard until cu
 
 | #   | Status | Route                 | File                                    | Notes                                                                           |
 | --- | ------ | --------------------- | --------------------------------------- | ------------------------------------------------------------------------------- |
-| 21  | `[~]`  | `/onboarding`         | `(intern)/onboarding/index.tsx`         | Dynamic intake form rendered from TL's schema. Blocks dashboard until submitted |
-| 22  | `[~]`  | `/onboarding/pending` | `(intern)/onboarding/pending/index.tsx` | Curriculum generation waiting screen with step-by-step polling progress         |
+| 21  | `[x]`  | `/onboarding`         | `(intern)/onboarding/index.tsx`         | Dynamic intake form rendered from TL's schema. Blocks dashboard until submitted |
+| 22  | `[x]`  | `/onboarding/pending` | `(intern)/onboarding/pending/index.tsx` | Curriculum generation waiting screen with step-by-step polling progress         |
 
 ---
 

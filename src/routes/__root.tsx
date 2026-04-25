@@ -4,6 +4,7 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
 import { Toaster } from '@/components/ui/sonner'
+import { TopLoader } from '@/components/top-loader'
 import { seo } from '@/lib/utils/seo'
 import appCss from '../styles.css?url'
 
@@ -46,6 +47,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <meta name="apple-mobile-web-app-title" content="Onboardly" />
       </head>
       <body>
+        <TopLoader />
         {children}
         <Toaster position="bottom-right" richColors />
         <TanStackDevtools
