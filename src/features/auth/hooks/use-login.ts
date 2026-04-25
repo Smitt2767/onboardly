@@ -13,15 +13,18 @@ export function useLogin() {
 
   return useMutation({
     mutationFn: async (data: LoginPayload) => {
-      const { error } = await signIn.email({
+      const { data: session, error } = await signIn.email({
         email: data.email,
         password: data.password,
       })
 
       if (error) throw new Error(error.message ?? 'Something went wrong. Please try again.')
+
+      return session
     },
-    onSuccess: async () => {
-      await router.navigate({ to: '/dashboard' })
+    onSuccess: async (session) => {
+      const to = session?.user.role === 'team_lead' ? '/dashboard' : '/learn'
+      await router.navigate({ to })
     },
     onError: (error) => {
       toast.error(error.message)
