@@ -44,7 +44,7 @@ export const announcementViews = pgTable(
     userId: uuid()
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
-    viewedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    viewedAt: timestamp({ withTimezone: true }),
     ...timestamps,
   },
   (t) => [unique().on(t.announcementId, t.userId)],

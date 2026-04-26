@@ -25,6 +25,11 @@
   padding: 1.25rem 1.5rem;
 }
 
+@keyframes tutor-thinking {
+  0%, 60%, 100% { opacity: 0.2; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

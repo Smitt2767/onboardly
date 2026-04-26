@@ -186,7 +186,7 @@ export function SkillDetailPage({ skillId }: SkillDetailPageProps) {
         </TabsContent>
 
         <TabsContent value="tutor" className="mt-6">
-          <TutorTab skillId={skillId} skillName={skill.name} />
+          <TutorTab skillId={skillId} skillName={skill.name} isCompleted={isCompleted} />
         </TabsContent>
       </Tabs>
     </div>

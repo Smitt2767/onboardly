@@ -307,6 +307,66 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(30, '1m'),
     prefix: 'rl:getDashboardOverview',
   }),
+  getInternAnnouncements: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getInternAnnouncements',
+  }),
+  markAnnouncementRead: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:markAnnouncementRead',
+  }),
+  markAllAnnouncementsRead: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:markAllAnnouncementsRead',
+  }),
+  getAllNotes: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getAllNotes',
+  }),
+  updateInternProfile: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:updateInternProfile',
+  }),
+  changeInternPassword: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, '1m'),
+    prefix: 'rl:changeInternPassword',
+  }),
+  getInternDashboard: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getInternDashboard',
+  }),
+  submitDailyCheckIn: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, '1m'),
+    prefix: 'rl:submitDailyCheckIn',
+  }),
+  skipDailyCheckIn: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:skipDailyCheckIn',
+  }),
+  getTutorHistory: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getTutorHistory',
+  }),
+  saveTutorExchange: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(100, '1m'),
+    prefix: 'rl:saveTutorExchange',
+  }),
+  getTutorRateLimit: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getTutorRateLimit',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters

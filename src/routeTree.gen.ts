@@ -24,6 +24,7 @@ import { Route as internOnboardingIndexRouteImport } from './routes/(intern)/onb
 import { Route as internLearnIndexRouteImport } from './routes/(intern)/learn/index'
 import { Route as authSignupIndexRouteImport } from './routes/(auth)/signup/index'
 import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index'
+import { Route as ApiTutorSendRouteImport } from './routes/api/tutor/send'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as tlSetupSkillsIndexRouteImport } from './routes/(tl)/setup/skills/index'
 import { Route as tlSetupKnowledgeIndexRouteImport } from './routes/(tl)/setup/knowledge/index'
@@ -121,6 +122,11 @@ const authLoginIndexRoute = authLoginIndexRouteImport.update({
   id: '/login/',
   path: '/login/',
   getParentRoute: () => authRouteRoute,
+} as any)
+const ApiTutorSendRoute = ApiTutorSendRouteImport.update({
+  id: '/api/tutor/send',
+  path: '/api/tutor/send',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
@@ -261,6 +267,7 @@ export interface FileRoutesByFullPath {
   '/': typeof marketingIndexRoute
   '/poc/': typeof PocIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/tutor/send': typeof ApiTutorSendRoute
   '/login/': typeof authLoginIndexRoute
   '/signup/': typeof authSignupIndexRoute
   '/learn/': typeof internLearnIndexRoute
@@ -296,6 +303,7 @@ export interface FileRoutesByTo {
   '/': typeof marketingIndexRoute
   '/poc': typeof PocIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/tutor/send': typeof ApiTutorSendRoute
   '/login': typeof authLoginIndexRoute
   '/signup': typeof authSignupIndexRoute
   '/learn': typeof internLearnIndexRoute
@@ -338,6 +346,7 @@ export interface FileRoutesById {
   '/(marketing)/': typeof marketingIndexRoute
   '/poc/': typeof PocIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/tutor/send': typeof ApiTutorSendRoute
   '/(auth)/login/': typeof authLoginIndexRoute
   '/(auth)/signup/': typeof authSignupIndexRoute
   '/(intern)/learn/': typeof internLearnIndexRoute
@@ -379,6 +388,7 @@ export interface FileRouteTypes {
     | '/'
     | '/poc/'
     | '/api/auth/$'
+    | '/api/tutor/send'
     | '/login/'
     | '/signup/'
     | '/learn/'
@@ -414,6 +424,7 @@ export interface FileRouteTypes {
     | '/'
     | '/poc'
     | '/api/auth/$'
+    | '/api/tutor/send'
     | '/login'
     | '/signup'
     | '/learn'
@@ -455,6 +466,7 @@ export interface FileRouteTypes {
     | '/(marketing)/'
     | '/poc/'
     | '/api/auth/$'
+    | '/api/tutor/send'
     | '/(auth)/login/'
     | '/(auth)/signup/'
     | '/(intern)/learn/'
@@ -495,6 +507,7 @@ export interface RootRouteChildren {
   marketingIndexRoute: typeof marketingIndexRoute
   PocIndexRoute: typeof PocIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiTutorSendRoute: typeof ApiTutorSendRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -603,6 +616,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/login/'
       preLoaderRoute: typeof authLoginIndexRouteImport
       parentRoute: typeof authRouteRoute
+    }
+    '/api/tutor/send': {
+      id: '/api/tutor/send'
+      path: '/api/tutor/send'
+      fullPath: '/api/tutor/send'
+      preLoaderRoute: typeof ApiTutorSendRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -905,6 +925,7 @@ const rootRouteChildren: RootRouteChildren = {
   marketingIndexRoute: marketingIndexRoute,
   PocIndexRoute: PocIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiTutorSendRoute: ApiTutorSendRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

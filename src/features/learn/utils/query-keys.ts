@@ -1,8 +1,15 @@
 export const learnQueryKeys = {
+  dashboard: () => ['learn', 'dashboard'] as const,
+  checkIn: (date: string) => ['learn', 'checkIn', date] as const,
   lessonStatuses: () => ['learn', 'lessonStatuses'] as const,
   quizStatuses: () => ['learn', 'quizStatuses'] as const,
   skillDetail: (skillId: string) => ['learn', 'skillDetail', skillId] as const,
   lessonContent: (skillId: string) => ['learn', 'lessonContent', skillId] as const,
   quizStatus: (skillId: string) => ['learn', 'quizStatus', skillId] as const,
   personalNote: (skillId: string) => ['learn', 'personalNote', skillId] as const,
+  announcements: () => ['learn', 'announcements'] as const,
+  allNotes: () => ['learn', 'allNotes'] as const,
+  tutorHistory: () => ['learn', 'tutorHistory'] as const,
+  tutorHistoryBySkill: (skillId: string) => ['learn', 'tutorHistory', skillId] as const,
+  tutorRateLimit: () => ['learn', 'tutorRateLimit'] as const,
 }
