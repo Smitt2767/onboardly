@@ -44,15 +44,15 @@ TL lands here on every login after setup. Built top-down: dashboard first, then 
 
 | #   | Status | Route                      | File                                     | Notes                                                                                  |
 | --- | ------ | -------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------- |
-| 10  | `[ ]`  | `/dashboard`               | `(tl)/dashboard/index.tsx`               | Intern grid, stuck alerts, activity feed, AI usage card                                |
-| 11  | `[ ]`  | `/dashboard/knowledge`     | `(tl)/dashboard/knowledge/index.tsx`     | Upload + manage docs, version history                                                  |
-| 12  | `[ ]`  | `/dashboard/skills`        | `(tl)/dashboard/skills/index.tsx`        | Skill tree editor (same UI as setup step 4)                                            |
-| 13  | `[ ]`  | `/dashboard/intake`        | `(tl)/dashboard/intake/index.tsx`        | Intake form editor (same UI as setup step 5)                                           |
-| 14  | `[ ]`  | `/dashboard/interns`       | `(tl)/dashboard/interns/index.tsx`       | Cohort overview list                                                                   |
-| 15  | `[ ]`  | `/dashboard/interns/$id`   | `(tl)/dashboard/interns/$id/index.tsx`   | Intern profile — 5 tabs: Progress, Quiz Results, Submissions, AI Tutor Activity, Notes |
-| 16  | `[ ]`  | `/dashboard/reviews`       | `(tl)/dashboard/reviews/index.tsx`       | Reviews inbox — All / Pending / Approved / Changes Requested                           |
-| 17  | `[ ]`  | `/dashboard/announcements` | `(tl)/dashboard/announcements/index.tsx` | Post + pin + manage announcements                                                      |
-| 18  | `[ ]`  | `/dashboard/settings`      | `(tl)/dashboard/settings/index.tsx`      | 4 tabs: Department, AI Configuration, Cohort & Invites, Danger Zone                    |
+| 10  | `[x]`  | `/dashboard`               | `(tl)/dashboard/index.tsx`               | Intern grid, stuck alerts, activity feed, AI usage card                                |
+| 11  | `[x]`  | `/dashboard/knowledge`     | `(tl)/dashboard/knowledge/index.tsx`     | Upload + manage docs, version history                                                  |
+| 12  | `[x]`  | `/dashboard/skills`        | `(tl)/dashboard/skills/index.tsx`        | Skill tree editor (same UI as setup step 4)                                            |
+| 13  | `[x]`  | `/dashboard/intake`        | `(tl)/dashboard/intake/index.tsx`        | Intake form editor (same UI as setup step 5)                                           |
+| 14  | `[x]`  | `/dashboard/interns`       | `(tl)/dashboard/interns/index.tsx`       | Cohort overview list                                                                   |
+| 15  | `[x]`  | `/dashboard/interns/$id`   | `(tl)/dashboard/interns/$id/index.tsx`   | Intern profile — 5 tabs: Progress, Quiz Results, Submissions, AI Tutor Activity, Notes |
+| 16  | `[x]`  | `/dashboard/reviews`       | `(tl)/dashboard/reviews/index.tsx`       | Reviews inbox — All / Pending / Approved / Changes Requested                           |
+| 17  | `[x]`  | `/dashboard/announcements` | `(tl)/dashboard/announcements/index.tsx` | Post + pin + manage announcements                                                      |
+| 18  | `[x]`  | `/dashboard/settings`      | `(tl)/dashboard/settings/index.tsx`      | 4 tabs: Department, AI Configuration, Cohort & Invites, Danger Zone                    |
 
 ---
 
@@ -85,12 +85,12 @@ Core intern experience. Build in order — dashboard first, then skill detail, t
 | --- | ------ | ------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------ |
 | 23  | `[~]`  | `/learn`                  | `(intern)/learn/index.tsx`                  | Intern dashboard — daily check-in overlay, today's focus card, weekly progress |
 | 24  | `[x]`  | `/learn/path`             | `(intern)/learn/path/index.tsx`             | Full personalized learning path — weekly breakdown + daily plan                |
-| 25  | `[x]`  | `/learn/skills/$id`       | `(intern)/learn/skills/$id/index.tsx`       | Skill detail — 5 tabs: Learn, Quiz/Submit/Self-mark, My Notes, Ask AI Tutor    |
-| 26  | `[ ]`  | `/learn/tutor`            | `(intern)/learn/tutor/index.tsx`            | Full-page AI tutor with right-panel context (current skill, source docs)       |
-| 27  | `[ ]`  | `/learn/notes`            | `(intern)/learn/notes/index.tsx`            | All personal notes grouped by skill                                            |
-| 28  | `[ ]`  | `/learn/announcements`    | `(intern)/learn/announcements/index.tsx`    | TL announcements with pinned-first ordering                                    |
-| 29  | `[ ]`  | `/learn/week-complete/$n` | `(intern)/learn/week-complete/$n/index.tsx` | Week completion celebration — AI summary, confetti, next week preview          |
-| 30  | `[ ]`  | `/learn/settings`         | `(intern)/learn/settings/index.tsx`         | Intern account settings — display name, change password                        |
+| 25  | `[x]`  | `/learn/skills/$id`       | `(intern)/learn/skills/$id/index.tsx`       | Skill detail — 5 tabs: Learn, Quiz/Submit/Self-mark, My Notes, Ask AI Tutor · **Ask AI Tutor tab pending** → `INTERN_ROUTE_25_SKILL_TUTOR_TAB.md` |
+| 26  | `[ ]`  | `/learn/tutor`            | `(intern)/learn/tutor/index.tsx`            | Full-page AI tutor with right-panel context (current skill, source docs) → `INTERN_ROUTE_26_AI_TUTOR.md` |
+| 27  | `[ ]`  | `/learn/notes`            | `(intern)/learn/notes/index.tsx`            | All personal notes grouped by skill → `INTERN_ROUTE_27_NOTES.md`              |
+| 28  | `[ ]`  | `/learn/announcements`    | `(intern)/learn/announcements/index.tsx`    | TL announcements with pinned-first ordering → `INTERN_ROUTE_28_ANNOUNCEMENTS.md` |
+| 29  | `[ ]`  | `/learn/week-complete/$n` | `(intern)/learn/week-complete/$n/index.tsx` | Week completion celebration — AI summary, confetti, next week preview → `INTERN_ROUTE_29_WEEK_COMPLETE.md` |
+| 30  | `[ ]`  | `/learn/settings`         | `(intern)/learn/settings/index.tsx`         | Intern account settings — display name, change password → `INTERN_ROUTE_30_SETTINGS.md` |
 
 ---
 
