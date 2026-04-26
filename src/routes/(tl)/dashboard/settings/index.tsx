@@ -1,13 +1,29 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { SettingsPage } from '@/features/dashboard/components/settings-page'
+import { seo } from '@/lib/utils/seo'
+import { z } from 'zod'
+
+const tabSchema = z.enum(['department', 'ai', 'cohort', 'danger']).catch('department')
+
 export const Route = createFileRoute('/(tl)/dashboard/settings/')({
-  component: SettingsPage,
+  validateSearch: (search) => ({
+    tab: tabSchema.parse(search.tab),
+  }),
+  head: () => ({
+    ...seo({ title: 'Settings', noIndex: true }),
+  }),
+  component: SettingsRouteComponent,
 })
 
-function SettingsPage() {
+function SettingsRouteComponent() {
+  const { tab } = Route.useSearch()
+  const navigate = Route.useNavigate()
+
   return (
-    <div className="p-6">
-      <p className="text-muted-foreground text-sm">Settings — coming soon.</p>
-    </div>
+    <SettingsPage
+      initialTab={tab}
+      onTabChange={(t) => navigate({ search: { tab: t } })}
+    />
   )
 }

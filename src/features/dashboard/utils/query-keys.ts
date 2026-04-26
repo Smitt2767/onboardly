@@ -1,0 +1,16 @@
+export const dashboardKeys = {
+  overview: () => ['dashboard', 'overview'] as const,
+  knowledgeDocs: () => ['dashboard', 'knowledgeDocs'] as const,
+  skillTree: () => ['dashboard', 'skillTree'] as const,
+  intakeForm: () => ['dashboard', 'intakeForm'] as const,
+  internsList: () => ['dashboard', 'internsList'] as const,
+  internProfile: (internId: string) => ['dashboard', 'internProfile', internId] as const,
+  internProgress: (internId: string) => ['dashboard', 'internProgress', internId] as const,
+  internQuizResults: (internId: string) => ['dashboard', 'internQuizResults', internId] as const,
+  internSubmissions: (internId: string) => ['dashboard', 'internSubmissions', internId] as const,
+  internTutorActivity: (internId: string) => ['dashboard', 'internTutorActivity', internId] as const,
+  internTlNote: (internId: string) => ['dashboard', 'internTlNote', internId] as const,
+  reviews: (status?: string) => ['dashboard', 'reviews', status ?? 'all'] as const,
+  announcements: () => ['dashboard', 'announcements'] as const,
+  settings: () => ['dashboard', 'settings'] as const,
+}

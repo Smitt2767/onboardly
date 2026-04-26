@@ -1,7 +1,7 @@
 import { db } from '@/db/index'
 import { documentChunks, documents } from '@/db/schema/documents'
 import type { DocumentStatus } from '@/lib/constants/enums'
-import { count, eq } from 'drizzle-orm'
+import { and, count, eq } from 'drizzle-orm'
 
 export async function createDocument(data: {
   id: string
@@ -69,6 +69,42 @@ export async function updateDocumentProgress(
 
 export async function deleteDocumentChunks(documentId: string) {
   await db.delete(documentChunks).where(eq(documentChunks.documentId, documentId))
+}
+
+export async function getDocumentsForDashboard(departmentId: string) {
+  return db.query.documents.findMany({
+    where: eq(documents.departmentId, departmentId),
+    columns: {
+      id: true,
+      name: true,
+      status: true,
+      processStep: true,
+      processProgress: true,
+      chunkCount: true,
+      version: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+    orderBy: (t, { desc }) => [desc(t.updatedAt)],
+  })
+}
+
+export async function deleteDocumentById(id: string, departmentId: string) {
+  await db.delete(documents).where(and(eq(documents.id, id), eq(documents.departmentId, departmentId)))
+}
+
+export async function getDocumentVersionsByName(departmentId: string, name: string) {
+  return db.query.documents.findMany({
+    where: (t, { and, eq }) => and(eq(t.departmentId, departmentId), eq(t.name, name)),
+    columns: {
+      id: true,
+      version: true,
+      chunkCount: true,
+      name: true,
+      createdAt: true,
+    },
+    orderBy: (t, { desc }) => [desc(t.version)],
+  })
 }
 
 export async function insertDocumentChunks(

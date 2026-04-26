@@ -1,13 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { IntakePage } from '@/features/dashboard/components/intake-page'
+import { seo } from '@/lib/utils/seo'
+
 export const Route = createFileRoute('/(tl)/dashboard/intake/')({
+  head: () => ({
+    ...seo({ title: 'Intake Form', noIndex: true }),
+  }),
   component: IntakePage,
 })
-
-function IntakePage() {
-  return (
-    <div className="p-6">
-      <p className="text-muted-foreground text-sm">Intake Form — coming soon.</p>
-    </div>
-  )
-}

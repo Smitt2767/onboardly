@@ -1,13 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { InternsPage } from '@/features/dashboard/components/interns-page'
+import { seo } from '@/lib/utils/seo'
+
 export const Route = createFileRoute('/(tl)/dashboard/interns/')({
+  head: () => ({
+    ...seo({ title: 'Interns', noIndex: true }),
+  }),
   component: InternsPage,
 })
-
-function InternsPage() {
-  return (
-    <div className="p-6">
-      <p className="text-muted-foreground text-sm">Interns — coming soon.</p>
-    </div>
-  )
-}

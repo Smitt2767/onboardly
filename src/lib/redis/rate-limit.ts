@@ -172,6 +172,141 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(60, '1m'),
     prefix: 'rl:savePersonalNote',
   }),
+  getKnowledgeDocuments: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getKnowledgeDocuments',
+  }),
+  deleteKnowledgeDocument: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(20, '1m'),
+    prefix: 'rl:deleteKnowledgeDocument',
+  }),
+  getDocumentVersions: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getDocumentVersions',
+  }),
+  getInternsList: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getInternsList',
+  }),
+  getInternProfile: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getInternProfile',
+  }),
+  getInternProgress: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getInternProgress',
+  }),
+  getInternQuizResults: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getInternQuizResults',
+  }),
+  getInternSubmissions: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getInternSubmissions',
+  }),
+  getInternTutorActivity: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getInternTutorActivity',
+  }),
+  getInternTlNote: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:getInternTlNote',
+  }),
+  saveInternTlNote: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, '1m'),
+    prefix: 'rl:saveInternTlNote',
+  }),
+  overrideSkillStatus: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(20, '1m'),
+    prefix: 'rl:overrideSkillStatus',
+  }),
+  getReviews: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getReviews',
+  }),
+  approveSubmission: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:approveSubmission',
+  }),
+  requestChangesSubmission: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:requestChangesSubmission',
+  }),
+  getAnnouncements: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getAnnouncements',
+  }),
+  createAnnouncement: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:createAnnouncement',
+  }),
+  updateAnnouncement: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(20, '1m'),
+    prefix: 'rl:updateAnnouncement',
+  }),
+  deleteAnnouncement: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:deleteAnnouncement',
+  }),
+  getSettingsData: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getSettingsData',
+  }),
+  saveDepartmentSettings: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:saveDepartmentSettings',
+  }),
+  saveAiModelSettings: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:saveAiModelSettings',
+  }),
+  saveInviteSettings: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, '1m'),
+    prefix: 'rl:saveInviteSettings',
+  }),
+  regenerateInviteLink: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, '1m'),
+    prefix: 'rl:regenerateInviteLink',
+  }),
+  archiveCohort: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(3, '1m'),
+    prefix: 'rl:archiveCohort',
+  }),
+  deleteDepartment: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(3, '1m'),
+    prefix: 'rl:deleteDepartment',
+  }),
+  getDashboardOverview: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(30, '1m'),
+    prefix: 'rl:getDashboardOverview',
+  }),
 }
 
 export type RateLimiterKey = keyof typeof rateLimiters
