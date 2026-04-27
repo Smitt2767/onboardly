@@ -56,19 +56,14 @@ export const getSkillDetailFn = createServerFn({ method: 'GET' })
     if (!progress) throw AppError.notFound('Skill not found in your curriculum.')
 
     const latestSubmission = await db.query.taskSubmissions.findFirst({
-      where: and(
-        eq(taskSubmissions.internId, user.id),
-        eq(taskSubmissions.skillId, data.skillId),
-      ),
+      where: and(eq(taskSubmissions.internId, user.id), eq(taskSubmissions.skillId, data.skillId)),
       orderBy: [desc(taskSubmissions.submittedAt)],
     })
 
     const [attemptRow] = await db
       .select({ count: count() })
       .from(quizAttempts)
-      .where(
-        and(eq(quizAttempts.internId, user.id), eq(quizAttempts.skillId, data.skillId)),
-      )
+      .where(and(eq(quizAttempts.internId, user.id), eq(quizAttempts.skillId, data.skillId)))
 
     const lessonRow = await db.query.lessons.findFirst({
       where: and(eq(lessons.internId, user.id), eq(lessons.skillId, data.skillId)),

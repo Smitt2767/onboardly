@@ -7,6 +7,7 @@ import type { ApiSuccess } from '@/types/api'
 import { ok } from '@/types/api'
 import { createServerFn } from '@tanstack/react-start'
 import { and, desc, eq } from 'drizzle-orm'
+import { z } from 'zod'
 
 export type TutorHistoryMessage = {
   id: string
@@ -71,7 +72,7 @@ export const getTutorHistoryBySkillFn = createServerFn({ method: 'GET' })
     requireRoleMiddleware('intern'),
     requireDepartmentMiddleware(),
   ])
-  .validator((data: { skillId: string }) => data)
+  .inputValidator(z.object({ skillId: z.string().uuid() }))
   .handler(async ({ data, context }): Promise<ApiSuccess<TutorHistoryMessage[]>> => {
     const { departmentId, user } = context
 

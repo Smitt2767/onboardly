@@ -45,9 +45,7 @@ function StepRow({ label, state }: { label: string; state: StepState }) {
             </svg>
           </div>
         )}
-        {state === 'active' && (
-          <div className="size-2 animate-pulse rounded-full bg-primary" />
-        )}
+        {state === 'active' && <div className="bg-primary size-2 animate-pulse rounded-full" />}
         {state === 'pending' && <div className="size-1.5 rounded-full bg-white/20" />}
       </div>
       <span
@@ -93,21 +91,23 @@ export function CurriculumPending() {
     <div className="mx-auto max-w-md">
       <div className="mb-8">
         <h2 className="mb-1 text-xl font-semibold text-white">
-          {status === ‘complete’
-            ? ‘Your learning path is ready!’
-            : "We’re building your personalized learning path ✨"}
+          {status === 'complete'
+            ? 'Your learning path is ready!'
+            : 'We’re building your personalized learning path ✨'}
         </h2>
         <p className="text-muted-foreground text-sm">
-          {status === ‘complete’
-            ? "Head to your dashboard whenever you’re ready to begin."
-            : ‘This usually takes under a minute. You can safely close this tab — your plan will be ready when you return.’}
+          {status === 'complete'
+            ? 'Head to your dashboard whenever you’re ready to begin.'
+            : 'This usually takes under a minute. You can safely close this tab — your plan will be ready when you return.'}
         </p>
       </div>
 
       {/* Progress bar */}
       <div className="mb-8">
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-muted-foreground text-xs">{status === 'complete' ? 'Complete' : 'In progress'}</span>
+          <span className="text-muted-foreground text-xs">
+            {status === 'complete' ? 'Complete' : 'In progress'}
+          </span>
           <span className="text-primary text-xs font-semibold">{progress}%</span>
         </div>
         <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
