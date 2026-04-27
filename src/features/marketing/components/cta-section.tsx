@@ -1,21 +1,20 @@
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, LogIn } from 'lucide-react'
 import { useRef } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Link } from '@tanstack/react-router'
 
-gsap.registerPlugin(useGSAP)
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 export function CtaSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
 
   useGSAP(
-    async () => {
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-      gsap.registerPlugin(ScrollTrigger)
+    () => {
       gsap.from(contentRef.current, {
         y: 40,
         autoAlpha: 0,

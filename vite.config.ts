@@ -13,6 +13,9 @@ const config = defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  ssr: {
+    noExternal: ['gsap', '@gsap/react'],
+  },
   plugins: [
     devtools(),
     tailwindcss(),

@@ -1,9 +1,10 @@
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Briefcase, CheckCircle2, GraduationCap } from 'lucide-react'
 import { useRef } from 'react'
 
-gsap.registerPlugin(useGSAP)
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const TL_BULLETS = [
   'Create a department and configure your AI provider',
@@ -28,9 +29,7 @@ export function TwoWorldsSection() {
   const internCardRef = useRef<HTMLDivElement>(null)
 
   useGSAP(
-    async () => {
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-      gsap.registerPlugin(ScrollTrigger)
+    () => {
       gsap.from(headerRef.current, {
         y: 30,
         autoAlpha: 0,

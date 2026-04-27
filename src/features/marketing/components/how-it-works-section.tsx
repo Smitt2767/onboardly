@@ -1,9 +1,10 @@
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Bot, Building2, ClipboardList, FileUp, GitBranch, UserPlus } from 'lucide-react'
 import { type ElementType, useRef } from 'react'
 
-gsap.registerPlugin(useGSAP)
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 interface Step {
   number: string
@@ -60,9 +61,7 @@ export function HowItWorksSection() {
   const stepsRef = useRef<HTMLDivElement>(null)
 
   useGSAP(
-    async () => {
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-      gsap.registerPlugin(ScrollTrigger)
+    () => {
       gsap.from(headerRef.current, {
         y: 30,
         autoAlpha: 0,
