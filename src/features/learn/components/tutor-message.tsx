@@ -1,9 +1,8 @@
 import { cn } from '@/lib/utils'
-import { SparklesIcon } from 'lucide-react'
+import { SparklesIcon, WrenchIcon } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { TutorMessage } from '../hooks/use-tutor-chat'
-import { TutorUnavailableState } from './tutor-unavailable-state'
 
 interface TutorMessageProps {
   message: TutorMessage
@@ -40,7 +39,10 @@ export function TutorMessageBubble({ message }: TutorMessageProps) {
   if (message.content === '__error__') {
     return (
       <div className="flex justify-start">
-        <TutorUnavailableState />
+        <div className="flex items-center gap-2 rounded-2xl border border-border/60 bg-card px-4 py-3 text-sm text-muted-foreground">
+          <WrenchIcon className="size-3.5 shrink-0 text-muted-foreground/50" strokeWidth={1.5} />
+          AI Tutor temporarily unavailable. Try again in a moment.
+        </div>
       </div>
     )
   }

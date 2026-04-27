@@ -130,6 +130,7 @@ async function handleTutorSend(request: Request): Promise<Response> {
   ])
 
   if (!generationKey || !embeddingKey) {
+    console.error('[Tutor] Missing provider keys', { departmentId, generationProvider, embeddingProvider, hasGen: !!generationKey, hasEmb: !!embeddingKey })
     const stream = new ReadableStream({
       start(controller) {
         controller.enqueue(new TextEncoder().encode(sseEvent({ error: 'ai_unavailable' })))
@@ -217,7 +218,8 @@ async function handleTutorSend(request: Request): Promise<Response> {
         // Increment daily rate limit counter
         await redis.incr(rateLimitKey)
         await redis.expire(rateLimitKey, 25 * 60 * 60, 'NX')
-      } catch {
+      } catch (err) {
+        console.error('[Tutor Stream Error]', err)
         controller.enqueue(encoder.encode(sseEvent({ error: 'ai_unavailable' })))
       } finally {
         controller.close()
