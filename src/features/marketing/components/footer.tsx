@@ -1,10 +1,9 @@
 import { useGSAP } from '@gsap/react'
 import { Link } from '@tanstack/react-router'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useRef } from 'react'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+gsap.registerPlugin(useGSAP)
 
 const FOOTER_LINKS = {
   Product: [{ label: 'How it Works', href: '#how-it-works' }],
@@ -22,7 +21,9 @@ export function Footer() {
   const footerRef = useRef<HTMLElement>(null)
 
   useGSAP(
-    () => {
+    async () => {
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+      gsap.registerPlugin(ScrollTrigger)
       gsap.from(footerRef.current, {
         y: 30,
         autoAlpha: 0,

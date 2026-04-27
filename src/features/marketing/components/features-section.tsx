@@ -1,12 +1,11 @@
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { BarChart3, Brain, CheckSquare, MessageSquareText, RefreshCw } from 'lucide-react'
 import { type ElementType, useRef } from 'react'
 
 import { cn } from '@/lib/utils'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+gsap.registerPlugin(useGSAP)
 
 interface Feature {
   Icon: ElementType
@@ -58,7 +57,9 @@ export function FeaturesSection() {
   const gridRef = useRef<HTMLDivElement>(null)
 
   useGSAP(
-    () => {
+    async () => {
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+      gsap.registerPlugin(ScrollTrigger)
       gsap.from(headerRef.current, {
         y: 30,
         autoAlpha: 0,
