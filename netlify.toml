@@ -1,7 +1,0 @@
-[build]
-  command = "vite build"
-  publish = "dist/client"
-[dev]
-  command = "vite dev --port 5173"
-  targetPort = 5173
-  port = 3000

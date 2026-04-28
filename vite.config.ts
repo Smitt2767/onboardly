@@ -1,7 +1,6 @@
 import { devtools } from '@tanstack/devtools-vite'
 import { defineConfig } from 'vite'
 
-import netlify from '@netlify/vite-plugin-tanstack-start'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import { visualizer } from 'rollup-plugin-visualizer'
 import svgr from 'vite-plugin-svgr'
@@ -34,7 +33,6 @@ const config = defineConfig({
       ],
     }),
     viteReact(),
-    netlify(),
     process.env.ANALYZE === 'true' &&
       visualizer({
         open: true,
