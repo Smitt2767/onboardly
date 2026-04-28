@@ -9,10 +9,14 @@ const assets = sirv('./dist/client', {
   brotli: true,
 })
 
+const staticPrefixes = ['/assets/', '/favicon/', '/icons/']
+const staticExact = ['/favicon.ico', '/manifest.json']
+
 const port = process.env.PORT ?? 3000
 
 createServer(async (req, res) => {
-  if (req.url?.startsWith('/assets/') || req.url === '/favicon.ico') {
+  const path = req.url ?? '/'
+  if (staticExact.includes(path) || staticPrefixes.some(p => path.startsWith(p))) {
     assets(req, res, () => res.writeHead(404).end('Not found'))
     return
   }
