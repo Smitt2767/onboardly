@@ -15,7 +15,7 @@ const staticExact = ['/favicon.ico', '/manifest.json']
 const port = process.env.PORT ?? 3000
 
 createServer(async (req, res) => {
-  const path = req.url ?? '/'
+  const path = (req.url ?? '/').split('?')[0]
   if (staticExact.includes(path) || staticPrefixes.some(p => path.startsWith(p))) {
     assets(req, res, () => res.writeHead(404).end('Not found'))
     return
