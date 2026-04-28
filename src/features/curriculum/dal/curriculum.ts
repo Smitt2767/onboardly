@@ -19,6 +19,14 @@ export async function insertCurriculum(data: {
       skillTreeSnapshot: data.skillTreeSnapshot,
       generatedAt: new Date(),
     })
+    .onConflictDoUpdate({
+      target: [curriculums.internId, curriculums.cohortId],
+      set: {
+        outline: data.outline,
+        skillTreeSnapshot: data.skillTreeSnapshot,
+        generatedAt: new Date(),
+      },
+    })
     .returning({ id: curriculums.id })
 
   return row
@@ -40,17 +48,20 @@ export async function insertInternSkillProgressBatch(
 ) {
   if (rows.length === 0) return
 
-  await db.insert(internSkillProgress).values(
-    rows.map((r) => ({
-      internId: r.internId,
-      skillId: r.skillId,
-      weekNumber: r.weekNumber,
-      status: 'not_started' as const,
-      lessonStatus: 'not_generated' as const,
-      lessonProgress: 0,
-      quizProgress: 0,
-      timeSpentMinutes: 0,
-      isStuck: false,
-    })),
-  )
+  await db
+    .insert(internSkillProgress)
+    .values(
+      rows.map((r) => ({
+        internId: r.internId,
+        skillId: r.skillId,
+        weekNumber: r.weekNumber,
+        status: 'not_started' as const,
+        lessonStatus: 'not_generated' as const,
+        lessonProgress: 0,
+        quizProgress: 0,
+        timeSpentMinutes: 0,
+        isStuck: false,
+      })),
+    )
+    .onConflictDoNothing()
 }
