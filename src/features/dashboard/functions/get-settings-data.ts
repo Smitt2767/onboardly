@@ -4,6 +4,7 @@ import { getDepartmentById } from '@/features/setup/dal/departments'
 import { getProviderKeysStatus } from '@/features/setup/dal/provider-keys'
 import { env } from '@/lib/env/client'
 import { AppError } from '@/lib/utils/error'
+import { toISO } from '@/lib/utils'
 import { requireDepartmentMiddleware, requireRoleMiddleware } from '@/middlewares/auth'
 import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import type { ApiSuccess } from '@/types/api'
@@ -67,7 +68,7 @@ export const getSettingsDataFn = createServerFn({ method: 'GET' })
       cohortData = {
         id: activeCohort.id,
         name: activeCohort.name,
-        startDate: activeCohort.startDate?.toISOString() ?? null,
+        startDate: toISO(activeCohort.startDate),
         internCount: internCountResult[0]?.count ?? 0,
       }
 
@@ -75,7 +76,7 @@ export const getSettingsDataFn = createServerFn({ method: 'GET' })
         inviteLinkData = {
           token: token.token,
           url: new URL(`/join/${token.token}`, env.VITE_APP_URL).href,
-          expiresAt: token.expiresAt?.toISOString() ?? null,
+          expiresAt: toISO(token.expiresAt),
         }
       }
     }
@@ -86,7 +87,7 @@ export const getSettingsDataFn = createServerFn({ method: 'GET' })
         providerStatuses[provider] = {
           maskedKey: info.maskedKey,
           keyStatus: info.keyStatus,
-          keyLastVerifiedAt: info.keyLastVerifiedAt?.toISOString() ?? null,
+          keyLastVerifiedAt: toISO(info.keyLastVerifiedAt),
         }
       }
     }
