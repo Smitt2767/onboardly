@@ -90,9 +90,14 @@
     "vitest": "^4.1.4"
   },
   "engines": {
-    "node": ">=23.0.0"
+    "node": "22.x"
   },
   "pnpm": {
+    "supportedArchitectures": {
+      "os": ["current", "linux"],
+      "cpu": ["current", "x64"],
+      "libc": ["current", "glibc"]
+    },
     "onlyBuiltDependencies": [
       "esbuild",
       "lightningcss",
