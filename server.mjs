@@ -1,51 +1,44 @@
-import { readFile } from 'node:fs/promises'
-import { extname, join } from 'node:path'
-import { serve } from 'srvx/node'
+import { createServer } from 'node:http'
+import sirv from 'sirv'
 import handler from './dist/server/server.js'
 
-const MIME = {
-  '.js': 'application/javascript',
-  '.mjs': 'application/javascript',
-  '.css': 'text/css',
-  '.html': 'text/html; charset=utf-8',
-  '.json': 'application/json',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.gif': 'image/gif',
-  '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
-  '.ttf': 'font/ttf',
-  '.webp': 'image/webp',
-}
+const assets = sirv('./dist/client', {
+  maxAge: 31536000,
+  immutable: true,
+  gzip: true,
+  brotli: true,
+})
 
-const CLIENT_DIR = join(process.cwd(), 'dist/client')
+const port = process.env.PORT ?? 3000
 
-serve({
-  async fetch(request) {
-    const url = new URL(request.url)
-    const { pathname } = url
+createServer(async (req, res) => {
+  if (req.url?.startsWith('/assets/') || req.url === '/favicon.ico') {
+    assets(req, res, () => res.writeHead(404).end('Not found'))
+    return
+  }
 
-    // Serve static assets from dist/client/
-    if (pathname.startsWith('/assets/') || pathname === '/favicon.ico') {
-      try {
-        const filePath = join(CLIENT_DIR, pathname)
-        const content = await readFile(filePath)
-        const mime = MIME[extname(pathname)] ?? 'application/octet-stream'
-        return new Response(content, {
-          headers: {
-            'Content-Type': mime,
-            'Cache-Control': 'public, max-age=31536000, immutable',
-          },
-        })
-      } catch {
-        return new Response('Not found', { status: 404 })
-      }
+  const url = new URL(req.url ?? '/', `http://${req.headers.host}`)
+  const request = new Request(url, {
+    method: req.method,
+    headers: req.headers,
+    ...(req.method !== 'GET' && req.method !== 'HEAD'
+      ? { body: req, duplex: 'half' }
+      : {}),
+  })
+
+  const response = await handler.fetch(request)
+  res.writeHead(response.status, response.statusText, Object.fromEntries(response.headers))
+
+  if (response.body) {
+    const reader = response.body.getReader()
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      res.write(value)
     }
+  }
 
-    // Everything else goes to the SSR handler
-    return handler.fetch(request)
-  },
+  res.end()
+}).listen(port, () => {
+  console.log(`Listening on http://localhost:${port}`)
 })
