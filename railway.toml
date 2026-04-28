@@ -3,7 +3,7 @@
   buildCommand = "pnpm install && pnpm build"
 
 [build.nixpacksPlan.variables]
-  NIXPACKS_NODE_VERSION = "20"
+  NIXPACKS_NODE_VERSION = "23"
 
 [deploy]
   startCommand = "node dist/server/server.js"
