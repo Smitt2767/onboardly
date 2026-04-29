@@ -19,16 +19,8 @@ const config = defineConfig({
     svgr(),
     tanstackStart({
       prerender: {
-        enabled: true,
-        crawlLinks: false,
-        autoStaticPathsDiscovery: false,
+        enabled: false,
       },
-      pages: [
-        {
-          path: '/',
-          prerender: { enabled: true },
-        },
-      ],
     }),
     viteReact(),
     process.env.ANALYZE === 'true' &&
