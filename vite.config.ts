@@ -1,4 +1,3 @@
-import { devtools } from '@tanstack/devtools-vite'
 import { defineConfig } from 'vite'
 
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
@@ -16,7 +15,6 @@ const config = defineConfig({
     noExternal: ['gsap', '@gsap/react'],
   },
   plugins: [
-    devtools(),
     tailwindcss(),
     svgr(),
     tanstackStart({
