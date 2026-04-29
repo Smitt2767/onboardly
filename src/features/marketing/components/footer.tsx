@@ -1,4 +1,4 @@
-import Logo from '@/assets/icons/logo'
+import Logo from '@/components/icons/logo'
 import { useGSAP } from '@gsap/react'
 import { Link } from '@tanstack/react-router'
 import { gsap } from 'gsap'

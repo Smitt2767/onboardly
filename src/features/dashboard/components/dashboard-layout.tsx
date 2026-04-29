@@ -15,8 +15,8 @@ import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { gsap } from 'gsap'
 import { useRef } from 'react'
 
-import Logo from '@/assets/icons/logo'
-import LogoSmall from '@/assets/icons/logo-small'
+import Logo from '@/components/icons/logo'
+import LogoSmall from '@/components/icons/logo-small'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import {

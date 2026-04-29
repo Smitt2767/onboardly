@@ -5,7 +5,7 @@ import { Link, Outlet, createFileRoute, redirect, useRouterState } from '@tansta
 import { gsap } from 'gsap'
 import { useRef } from 'react'
 
-import Logo from '../../../assets/icons/logo'
+import Logo from '@/components/icons/logo'
 import { Badge } from '@/components/reui/badge'
 import { getCurriculumJobStatusFn } from '@/features/curriculum/functions/get-curriculum-job-status'
 import { cn } from '@/lib/utils'

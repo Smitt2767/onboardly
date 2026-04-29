@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { BookOpen, Quote, Sparkles, Users, Zap } from 'lucide-react'
 import { useRef } from 'react'
 
-import Logo from '@/assets/icons/logo'
+import Logo from '@/components/icons/logo'
 import { Link } from '@tanstack/react-router'
 
 gsap.registerPlugin(useGSAP)

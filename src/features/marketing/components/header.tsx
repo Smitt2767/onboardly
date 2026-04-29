@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { Menu, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 
-import Logo from '@/assets/icons/logo'
+import Logo from '@/components/icons/logo'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Link } from '@tanstack/react-router'
