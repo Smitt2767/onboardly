@@ -2,7 +2,7 @@ import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { useRef } from 'react'
 
-import Logo from '@/assets/icons/Logo'
+import Logo from '@/assets/icons/logo'
 import { cn } from '@/lib/utils'
 import { Link } from '@tanstack/react-router'
 
@@ -37,7 +37,7 @@ export function SiteHeader({ rightContent, className }: SiteHeaderProps) {
         className,
       )}
     >
-      <Link to="/" className="select-none text-primary" aria-label="Onboardly home">
+      <Link to="/" className="text-primary select-none" aria-label="Onboardly home">
         <Logo className="h-5 w-auto" />
       </Link>
 

@@ -14,7 +14,7 @@ import { gsap } from 'gsap'
 import { Sparkles } from 'lucide-react'
 import { useRef } from 'react'
 
-import Logo from '@/assets/icons/Logo'
+import Logo from '@/assets/icons/logo'
 import { Badge } from '@/components/reui/badge'
 import { cn } from '@/lib/utils'
 

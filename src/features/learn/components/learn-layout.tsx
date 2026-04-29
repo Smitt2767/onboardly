@@ -13,6 +13,8 @@ import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { gsap } from 'gsap'
 import { useRef } from 'react'
 
+import Logo from '@/assets/icons/logo'
+import LogoSmall from '@/assets/icons/logo-small'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
   DropdownMenu,
@@ -37,7 +39,6 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import Logo from '@/assets/icons/Logo'
 import { useLogout } from '@/features/auth/hooks/use-logout'
 import { authClient } from '@/lib/auth/auth-client'
 import { cn } from '@/lib/utils'
@@ -61,7 +62,6 @@ const NAV_MAIN = [
     exact: false,
   },
 ]
-
 
 const PAGE_TITLES: { prefix: string; title: string }[] = [
   { prefix: '/learn/path', title: 'My Learning Path' },
@@ -144,7 +144,8 @@ export function LearnLayout() {
             {/* Logo */}
             <SidebarHeader className="border-border/50 h-14 justify-center border-b px-3">
               <Link to="/" className="flex items-center px-1 select-none" tabIndex={-1}>
-                <Logo className="h-6 w-auto text-primary group-data-[collapsible=icon]:hidden" />
+                <Logo className="text-primary h-6 w-auto group-data-[collapsible=icon]:hidden" />
+                <LogoSmall className="text-primary hidden size-7 group-data-[collapsible=icon]:block" />
               </Link>
             </SidebarHeader>
 
@@ -197,7 +198,7 @@ export function LearnLayout() {
                       <SidebarMenuButton
                         size="lg"
                         tooltip={session?.user?.name ?? 'Account'}
-                        className="hover:bg-accent cursor-pointer rounded-lg group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:justify-center!"
+                        className="hover:bg-accent cursor-pointer rounded-lg group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center! group-data-[collapsible=icon]:p-0!"
                       >
                         <Avatar className="size-8 shrink-0">
                           <AvatarFallback className="bg-primary/15 text-primary text-xs font-semibold">

@@ -15,6 +15,8 @@ import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { gsap } from 'gsap'
 import { useRef } from 'react'
 
+import Logo from '@/assets/icons/logo'
+import LogoSmall from '@/assets/icons/logo-small'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -40,7 +42,6 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import Logo from '@/assets/icons/Logo'
 import { useLogout } from '@/features/auth/hooks/use-logout'
 import { authClient } from '@/lib/auth/auth-client'
 import { cn } from '@/lib/utils'
@@ -120,11 +121,7 @@ export function DashboardLayout() {
         tl.from('.tl-sidebar', { x: -20, autoAlpha: 0, duration: 0.5 })
           .from('.tl-header', { y: -12, autoAlpha: 0, duration: 0.4 }, '-=0.3')
           .from('.tl-main', { y: 16, autoAlpha: 0, duration: 0.45 }, '-=0.25')
-          .from(
-            '.tl-nav-item',
-            { x: -10, autoAlpha: 0, duration: 0.28, stagger: 0.045 },
-            '-=0.5',
-          )
+          .from('.tl-nav-item', { x: -10, autoAlpha: 0, duration: 0.28, stagger: 0.045 }, '-=0.5')
       })
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
@@ -150,7 +147,8 @@ export function DashboardLayout() {
             {/* Logo */}
             <SidebarHeader className="border-border/50 h-14 justify-center border-b px-3">
               <Link to="/" className="flex items-center px-1 select-none" tabIndex={-1}>
-                <Logo className="h-6 w-auto text-primary group-data-[collapsible=icon]:hidden" />
+                <Logo className="text-primary h-6 w-auto group-data-[collapsible=icon]:hidden" />
+                <LogoSmall className="text-primary hidden size-7 group-data-[collapsible=icon]:block" />
               </Link>
             </SidebarHeader>
 
@@ -177,13 +175,13 @@ export function DashboardLayout() {
                                 : 'text-muted-foreground hover:bg-accent hover:text-foreground',
                             )}
                           >
-                            <Link to={item.path} className="flex items-center gap-2.5 w-full">
+                            <Link to={item.path} className="flex w-full items-center gap-2.5">
                               <HugeiconsIcon
                                 icon={item.icon}
                                 strokeWidth={active ? 2.5 : 2}
                                 className="size-4 shrink-0"
                               />
-                              <span className="text-sm flex-1">{item.title}</span>
+                              <span className="flex-1 text-sm">{item.title}</span>
                               {item.badge && (
                                 <Badge
                                   variant="destructive"
@@ -211,7 +209,7 @@ export function DashboardLayout() {
                       <SidebarMenuButton
                         size="lg"
                         tooltip={session?.user?.name ?? 'Account'}
-                        className="hover:bg-accent cursor-pointer rounded-lg group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:justify-center!"
+                        className="hover:bg-accent cursor-pointer rounded-lg group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center! group-data-[collapsible=icon]:p-0!"
                       >
                         <Avatar className="size-8 shrink-0">
                           <AvatarFallback className="bg-primary/15 text-primary text-xs font-semibold">

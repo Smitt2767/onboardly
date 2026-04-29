@@ -1,5 +1,5 @@
+import Logo from '@/assets/icons/logo'
 import { useGSAP } from '@gsap/react'
-import Logo from '@/assets/icons/Logo'
 import { Link } from '@tanstack/react-router'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -54,7 +54,7 @@ export function Footer() {
               className="inline-flex items-center select-none"
               aria-label="Onboardly home"
             >
-              <Logo className="h-6 w-auto text-primary" />
+              <Logo className="text-primary h-6 w-auto" />
             </Link>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
               AI-powered intern onboarding.

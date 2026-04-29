@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { BookOpen, Quote, Sparkles, Users, Zap } from 'lucide-react'
 import { useRef } from 'react'
 
-import Logo from '@/assets/icons/Logo'
+import Logo from '@/assets/icons/logo'
 import { Link } from '@tanstack/react-router'
 
 gsap.registerPlugin(useGSAP)
@@ -37,7 +37,11 @@ export function AuthBrandPanel() {
           .from('.brand-heading', { y: 20, autoAlpha: 0, duration: 0.65 }, '-=0.3')
           .from('.brand-sub', { y: 14, autoAlpha: 0, duration: 0.55 }, '-=0.35')
           .from('.brand-stat', { y: 12, autoAlpha: 0, duration: 0.45, stagger: 0.08 }, '-=0.2')
-          .from(cardRef.current, { y: 24, autoAlpha: 0, duration: 0.6, ease: 'power2.out' }, '-=0.2')
+          .from(
+            cardRef.current,
+            { y: 24, autoAlpha: 0, duration: 0.6, ease: 'power2.out' },
+            '-=0.2',
+          )
 
         // Gentle float on testimonial card
         gsap.to(cardRef.current, {
@@ -67,10 +71,11 @@ export function AuthBrandPanel() {
       })
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
-        gsap.from(
-          ['.brand-logo', '.brand-heading', '.brand-sub', '.brand-stat', cardRef.current],
-          { autoAlpha: 0, duration: 0.4, stagger: 0.07 },
-        )
+        gsap.from(['.brand-logo', '.brand-heading', '.brand-sub', '.brand-stat', cardRef.current], {
+          autoAlpha: 0,
+          duration: 0.4,
+          stagger: 0.07,
+        })
       })
     },
     { scope: panelRef },
@@ -87,15 +92,14 @@ export function AuthBrandPanel() {
       <div
         className="absolute inset-0 -z-0 opacity-30"
         style={{
-          backgroundImage:
-            'radial-gradient(circle, oklch(1 0 0 / 8%) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(circle, oklch(1 0 0 / 8%) 1px, transparent 1px)',
           backgroundSize: '24px 24px',
         }}
       />
 
       {/* Glow orbs */}
       <div
-        className="brand-orb-1 absolute -left-32 top-1/4 -z-0 h-[480px] w-[480px] rounded-full opacity-20 blur-[120px]"
+        className="brand-orb-1 absolute top-1/4 -left-32 -z-0 h-[480px] w-[480px] rounded-full opacity-20 blur-[120px]"
         style={{ background: 'oklch(0.508 0.118 165.612)' }}
       />
       <div
@@ -111,21 +115,30 @@ export function AuthBrandPanel() {
 
         {/* Center copy */}
         <div className="flex flex-col">
-          <div className="brand-heading mb-2 inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest"
-            style={{ borderColor: 'oklch(0.508 0.118 165.612 / 35%)', background: 'oklch(0.508 0.118 165.612 / 12%)', color: 'oklch(0.508 0.118 165.612)' }}
+          <div
+            className="brand-heading mb-2 inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-semibold tracking-widest uppercase"
+            style={{
+              borderColor: 'oklch(0.508 0.118 165.612 / 35%)',
+              background: 'oklch(0.508 0.118 165.612 / 12%)',
+              color: 'oklch(0.508 0.118 165.612)',
+            }}
           >
             <Sparkles className="size-3" />
             AI-powered onboarding
           </div>
 
-          <h2 className="brand-heading mt-4 text-3xl font-bold leading-[1.15] tracking-tight text-white xl:text-4xl">
+          <h2 className="brand-heading mt-4 text-3xl leading-[1.15] font-bold tracking-tight text-white xl:text-4xl">
             Onboard smarter,
             <br />
             not harder.
           </h2>
 
-          <p className="brand-sub mt-4 max-w-sm text-base leading-relaxed" style={{ color: 'oklch(0.708 0 0)' }}>
-            Upload your docs once. Every intern gets a personalised AI learning path — no manual work required.
+          <p
+            className="brand-sub mt-4 max-w-sm text-base leading-relaxed"
+            style={{ color: 'oklch(0.708 0 0)' }}
+          >
+            Upload your docs once. Every intern gets a personalised AI learning path — no manual
+            work required.
           </p>
 
           {/* Stats */}
@@ -137,8 +150,10 @@ export function AuthBrandPanel() {
                 style={{ background: 'oklch(1 0 0 / 6%)', border: '1px solid oklch(1 0 0 / 10%)' }}
               >
                 <Icon className="size-4" style={{ color: 'oklch(0.508 0.118 165.612)' }} />
-                <p className="text-lg font-bold tabular-nums text-white">{value}</p>
-                <p className="text-[11px] leading-tight" style={{ color: 'oklch(0.708 0 0)' }}>{label}</p>
+                <p className="text-lg font-bold text-white tabular-nums">{value}</p>
+                <p className="text-[11px] leading-tight" style={{ color: 'oklch(0.708 0 0)' }}>
+                  {label}
+                </p>
               </div>
             ))}
           </div>
@@ -151,9 +166,7 @@ export function AuthBrandPanel() {
           style={{ background: 'oklch(1 0 0 / 7%)', border: '1px solid oklch(1 0 0 / 12%)' }}
         >
           <Quote className="mb-3 size-5" style={{ color: 'oklch(0.508 0.118 165.612)' }} />
-          <p className="text-sm leading-relaxed text-white/80">
-            {TESTIMONIAL.quote}
-          </p>
+          <p className="text-sm leading-relaxed text-white/80">{TESTIMONIAL.quote}</p>
           <div className="mt-4 flex items-center gap-3">
             <div
               className="flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
@@ -163,7 +176,9 @@ export function AuthBrandPanel() {
             </div>
             <div>
               <p className="text-sm font-semibold text-white">{TESTIMONIAL.author}</p>
-              <p className="text-xs" style={{ color: 'oklch(0.708 0 0)' }}>{TESTIMONIAL.role}</p>
+              <p className="text-xs" style={{ color: 'oklch(0.708 0 0)' }}>
+                {TESTIMONIAL.role}
+              </p>
             </div>
           </div>
         </div>
