@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { Menu, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 
+import Logo from '@/assets/icons/Logo'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Link } from '@tanstack/react-router'
@@ -42,10 +43,8 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 select-none" aria-label="Onboardly home">
-          <span className="font-heading text-foreground text-lg font-bold tracking-tight">
-            Onboard<span className="text-primary">ly</span>
-          </span>
+        <Link to="/" className="flex items-center select-none text-primary" aria-label="Onboardly home">
+          <Logo className="h-6 w-auto" />
         </Link>
 
         {/* Desktop nav */}

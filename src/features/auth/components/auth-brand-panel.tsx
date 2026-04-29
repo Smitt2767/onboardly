@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { BookOpen, Quote, Sparkles, Users, Zap } from 'lucide-react'
 import { useRef } from 'react'
 
+import Logo from '@/assets/icons/Logo'
 import { Link } from '@tanstack/react-router'
 
 gsap.registerPlugin(useGSAP)
@@ -105,9 +106,7 @@ export function AuthBrandPanel() {
       <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-14">
         {/* Logo */}
         <Link to="/" className="brand-logo select-none" tabIndex={-1}>
-          <span className="text-lg font-bold tracking-tight text-white">
-            Onboard<span style={{ color: 'oklch(0.508 0.118 165.612)' }}>ly</span>
-          </span>
+          <Logo className="h-6 w-auto text-white" />
         </Link>
 
         {/* Center copy */}

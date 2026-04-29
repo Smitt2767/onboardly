@@ -37,6 +37,7 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import Logo from '@/assets/icons/Logo'
 import { useLogout } from '@/features/auth/hooks/use-logout'
 import { authClient } from '@/lib/auth/auth-client'
 import { cn } from '@/lib/utils'
@@ -142,13 +143,8 @@ export function LearnLayout() {
           <Sidebar className="learn-sidebar border-border/50 border-r" collapsible="icon">
             {/* Logo */}
             <SidebarHeader className="border-border/50 h-14 justify-center border-b px-3">
-              <Link to="/" className="flex items-center gap-2.5 px-1 select-none" tabIndex={-1}>
-                <div className="bg-primary flex size-7 shrink-0 items-center justify-center rounded-lg shadow-sm">
-                  <span className="text-primary-foreground text-xs leading-none font-bold">O</span>
-                </div>
-                <span className="font-heading text-foreground text-sm font-bold tracking-tight group-data-[collapsible=icon]:hidden">
-                  Onboard<span className="text-primary">ly</span>
-                </span>
+              <Link to="/" className="flex items-center px-1 select-none" tabIndex={-1}>
+                <Logo className="h-6 w-auto text-primary group-data-[collapsible=icon]:hidden" />
               </Link>
             </SidebarHeader>
 

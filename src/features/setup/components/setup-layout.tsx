@@ -14,6 +14,7 @@ import { gsap } from 'gsap'
 import { Sparkles } from 'lucide-react'
 import { useRef } from 'react'
 
+import Logo from '@/assets/icons/Logo'
 import { Badge } from '@/components/reui/badge'
 import { cn } from '@/lib/utils'
 
@@ -141,9 +142,7 @@ export function SetupLayout() {
         <div className="relative z-10 flex h-full flex-col p-8 xl:p-10">
           {/* Logo */}
           <Link to="/" className="mb-10 select-none" tabIndex={-1}>
-            <span className="text-lg font-bold tracking-tight text-white">
-              Onboard<span className="text-primary">ly</span>
-            </span>
+            <Logo className="h-6 w-auto text-white" />
           </Link>
 
           {/* Heading */}
@@ -268,9 +267,7 @@ export function SetupLayout() {
         {/* Mobile logo bar */}
         <div className="flex items-center justify-between border-b border-white/8 px-6 py-4 lg:hidden">
           <Link to="/" className="select-none">
-            <span className="text-lg font-bold tracking-tight text-white">
-              Onboard<span className="text-primary">ly</span>
-            </span>
+            <Logo className="h-6 w-auto text-white" />
           </Link>
           <span className="text-xs font-medium text-white/55">
             Step {currentIndex + 1} of {STEPS.length}
