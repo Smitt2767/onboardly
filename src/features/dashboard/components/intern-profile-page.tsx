@@ -56,6 +56,13 @@ function formatDate(iso: string): string {
   return new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(iso))
 }
 
+const MOOD_EMOJI: Record<string, string> = {
+  lost: '😰',
+  getting_there: '😐',
+  confident: '😊',
+  flying: '🚀',
+}
+
 // ─── Status helpers ───────────────────────────────────────────────────────────
 
 type BadgeVariant = 'success-light' | 'warning-light' | 'info-light' | 'destructive-light' | 'outline' | 'secondary'
@@ -199,10 +206,10 @@ function ProfileHeader({ internId }: { internId: string }) {
             {profile.moodLast7Days.map(({ date, mood }) => (
               <span
                 key={date}
-                title={formatDate(date)}
+                title={mood ? `${formatDate(date)}: ${mood.replace(/_/g, ' ')}` : formatDate(date)}
                 className="text-base leading-none"
               >
-                {mood ?? <span className="inline-block size-4 rounded-full bg-white/8" />}
+                {mood ? (MOOD_EMOJI[mood] ?? mood) : <span className="inline-block size-4 rounded-full bg-white/8" />}
               </span>
             ))}
           </div>
