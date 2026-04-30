@@ -1,12 +1,12 @@
 import { db } from '@/db/index'
 import { internProfiles } from '@/db/schema/forms'
-import { getDepartmentById } from '@/features/setup/dal/departments'
-import { getProviderKey } from '@/features/setup/dal/provider-keys'
 import {
   mergeAndRerankChunks,
   searchDocumentChunks,
   searchSkillChunks,
 } from '@/features/learning/dal/rag'
+import { getDepartmentById } from '@/features/setup/dal/departments'
+import { getProviderKey } from '@/features/setup/dal/provider-keys'
 import { createAIProvider } from '@/lib/ai/factory'
 import { auth } from '@/lib/auth/auth'
 import { MODEL_PROVIDER_MAP } from '@/lib/constants/enums'
@@ -52,6 +52,7 @@ async function handleTutorSend(request: Request): Promise<Response> {
   let body: {
     message: string
     skillId?: string
+    skillName?: string
     history: Array<{ role: 'user' | 'model'; content: string }>
   }
   try {
@@ -90,7 +91,11 @@ async function handleTutorSend(request: Request): Promise<Response> {
       start(controller) {
         controller.enqueue(
           new TextEncoder().encode(
-            sseEvent({ error: 'rate_limited', messagesUsed: currentCount, limit: DAILY_TUTOR_LIMIT }),
+            sseEvent({
+              error: 'rate_limited',
+              messagesUsed: currentCount,
+              limit: DAILY_TUTOR_LIMIT,
+            }),
           ),
         )
         controller.close()
@@ -130,7 +135,13 @@ async function handleTutorSend(request: Request): Promise<Response> {
   ])
 
   if (!generationKey || !embeddingKey) {
-    console.error('[Tutor] Missing provider keys', { departmentId, generationProvider, embeddingProvider, hasGen: !!generationKey, hasEmb: !!embeddingKey })
+    console.error('[Tutor] Missing provider keys', {
+      departmentId,
+      generationProvider,
+      embeddingProvider,
+      hasGen: !!generationKey,
+      hasEmb: !!embeddingKey,
+    })
     const stream = new ReadableStream({
       start(controller) {
         controller.enqueue(new TextEncoder().encode(sseEvent({ error: 'ai_unavailable' })))
@@ -154,17 +165,22 @@ async function handleTutorSend(request: Request): Promise<Response> {
       const embedding = await embeddingAI.embed(body.message, embeddingModel)
 
       const [skillResults, docResults] = await Promise.all([
-        body.skillId ? searchSkillChunks(embedding, body.skillId, 3) : Promise.resolve([]),
-        searchDocumentChunks(embedding, departmentId, 5, -1),
+        body.skillId ? searchSkillChunks(embedding, body.skillId, 5) : Promise.resolve([]),
+        searchDocumentChunks(embedding, departmentId, 5, body.skillId && body.skillName ? 0.7 : -1),
       ])
 
-      console.log(`[Tutor RAG] skill=${skillResults.length} doc=${docResults.length}`, docResults.map(c => c.similarity.toFixed(3)))
+      console.log(
+        `[Tutor RAG] skill=${skillResults.length} doc=${docResults.length}`,
+        docResults.map((c) => c.similarity.toFixed(3)),
+      )
 
       const merged = mergeAndRerankChunks(skillResults, docResults, 5)
       if (merged.length > 0) {
         chunksUsed = merged.map((_, i) => `chunk_${i + 1}`)
         ragContext = merged
-          .map((c, i) => `--- Source ${i + 1} (relevance: ${c.similarity.toFixed(2)}) ---\n${c.text}`)
+          .map(
+            (c, i) => `--- Source ${i + 1} (relevance: ${c.similarity.toFixed(2)}) ---\n${c.text}`,
+          )
           .join('\n\n')
       }
     }
@@ -176,11 +192,15 @@ async function handleTutorSend(request: Request): Promise<Response> {
   const systemPrompt = [
     `You are the AI tutor for ${deptName}. Your primary source of truth is the provided documentation context below.`,
     'Use the documentation context to answer questions. If the context covers the topic, answer from it.',
-    "Only if the documentation context is completely empty or the topic is entirely absent from it, say: \"I don't have that in the provided documentation — ask your Team Lead directly.\"",
+    'Only if the documentation context is completely empty or the topic is entirely absent from it, say: "I don\'t have that in the provided documentation — ask your Team Lead directly."',
     'Do not invent specific company processes, tool names, or internal conventions that are not in the documentation.',
     'Be concise, practical, and encouraging.',
-    ragContext ? `\n## Documentation Context\n${ragContext}` : '\n## Documentation Context\nNo relevant documentation found for this query.',
-    body.skillId ? `\nThe intern is currently working on a specific skill. Focus answers in relation to this skill when relevant.` : '',
+    ragContext
+      ? `\n## Documentation Context\n${ragContext}`
+      : '\n## Documentation Context\nNo relevant documentation found for this query.',
+    body.skillId && body.skillName
+      ? `\nThe intern is currently inside the "${body.skillName}" skill. You MUST ONLY answer questions about "${body.skillName}" and its directly related concepts. If a question is clearly outside this topic, respond: "That's outside the scope of ${body.skillName} — ask your Team Lead for broader questions."`
+      : '',
   ]
     .filter(Boolean)
     .join('\n')
@@ -199,10 +219,7 @@ async function handleTutorSend(request: Request): Promise<Response> {
       try {
         const response = await genai.models.generateContentStream({
           model: generationModel,
-          contents: [
-            ...historyContents,
-            { role: 'user', parts: [{ text: body.message }] },
-          ],
+          contents: [...historyContents, { role: 'user', parts: [{ text: body.message }] }],
           config: { systemInstruction: systemPrompt },
         })
 

@@ -25,6 +25,9 @@ export const saveTutorExchangeFn = createServerFn({ method: 'POST' })
   .handler(async ({ data, context }): Promise<ApiSuccess<null>> => {
     const { departmentId, user } = context
 
+    const userTs = new Date()
+    const modelTs = new Date(userTs.getTime() + 1)
+
     await db.insert(tutorMessages).values([
       {
         internId: user.id,
@@ -34,6 +37,7 @@ export const saveTutorExchangeFn = createServerFn({ method: 'POST' })
         content: data.userMessage,
         chunksUsed: data.chunksUsed,
         tokensUsed: data.tokensUsed ?? null,
+        createdAt: userTs,
       },
       {
         internId: user.id,
@@ -43,6 +47,7 @@ export const saveTutorExchangeFn = createServerFn({ method: 'POST' })
         content: data.aiResponse,
         chunksUsed: data.chunksUsed,
         tokensUsed: data.tokensUsed ?? null,
+        createdAt: modelTs,
       },
     ])
 

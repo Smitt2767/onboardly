@@ -16,6 +16,7 @@ export interface TutorMessage {
 
 interface UseTutorChatOptions {
   skillId?: string
+  skillName?: string
   initialMessages?: TutorHistoryMessage[]
 }
 
@@ -29,7 +30,7 @@ export interface UseTutorChatReturn {
   clearMessages: () => void
 }
 
-export function useTutorChat({ skillId, initialMessages = [] }: UseTutorChatOptions): UseTutorChatReturn {
+export function useTutorChat({ skillId, skillName, initialMessages = [] }: UseTutorChatOptions): UseTutorChatReturn {
   const queryClient = useQueryClient()
   const [messages, setMessages] = useState<TutorMessage[]>(() =>
     initialMessages.map((m) => ({
@@ -85,7 +86,7 @@ export function useTutorChat({ skillId, initialMessages = [] }: UseTutorChatOpti
         const response = await fetch('/api/tutor/send', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text.trim(), skillId, history: historyWindow }),
+          body: JSON.stringify({ message: text.trim(), skillId, skillName, history: historyWindow }),
           signal: abortRef.current.signal,
         })
 

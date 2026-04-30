@@ -6,7 +6,7 @@ import { rateLimitMiddleware } from '@/middlewares/rate-limit'
 import type { ApiSuccess } from '@/types/api'
 import { ok } from '@/types/api'
 import { createServerFn } from '@tanstack/react-start'
-import { and, desc, eq } from 'drizzle-orm'
+import { and, asc, eq } from 'drizzle-orm'
 import { z } from 'zod'
 
 export type TutorHistoryMessage = {
@@ -46,15 +46,11 @@ export const getTutorHistoryFn = createServerFn({ method: 'GET' })
           eq(tutorMessages.departmentId, departmentId),
         ),
       )
-      .orderBy(desc(tutorMessages.createdAt))
+      .orderBy(asc(tutorMessages.createdAt))
       .limit(20)
 
-    const sorted = rows.sort(
-      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-    )
-
     return ok(
-      sorted.map((r) => ({
+      rows.map((r) => ({
         id: r.id,
         role: r.role as 'user' | 'model',
         content: r.content,
@@ -95,15 +91,11 @@ export const getTutorHistoryBySkillFn = createServerFn({ method: 'GET' })
           eq(tutorMessages.skillId, data.skillId),
         ),
       )
-      .orderBy(desc(tutorMessages.createdAt))
+      .orderBy(asc(tutorMessages.createdAt))
       .limit(40)
 
-    const sorted = rows.sort(
-      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-    )
-
     return ok(
-      sorted.map((r) => ({
+      rows.map((r) => ({
         id: r.id,
         role: r.role as 'user' | 'model',
         content: r.content,

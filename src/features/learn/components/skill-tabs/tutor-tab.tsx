@@ -32,6 +32,7 @@ function SkillTutorChat({
   const { data: rateLimit } = useTutorRateLimit()
   const { messages, isStreaming, isRateLimited, messagesUsed, limit, sendMessage } = useTutorChat({
     skillId,
+    skillName,
     initialMessages,
   })
 
