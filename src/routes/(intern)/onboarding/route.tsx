@@ -1,5 +1,10 @@
 import { useGSAP } from '@gsap/react'
-import { ArtificialIntelligence01Icon, Edit01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
+import {
+  ArtificialIntelligence01Icon,
+  Edit01Icon,
+  Logout01Icon,
+  Tick02Icon,
+} from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Link, Outlet, createFileRoute, redirect, useRouterState } from '@tanstack/react-router'
 import { gsap } from 'gsap'
@@ -8,6 +13,7 @@ import { useRef } from 'react'
 import Logo from '@/components/icons/logo'
 import { Badge } from '@/components/reui/badge'
 import { getCurriculumJobStatusFn } from '@/features/curriculum/functions/get-curriculum-job-status'
+import { useLogout } from '@/features/auth/hooks/use-logout'
 import { cn } from '@/lib/utils'
 
 gsap.registerPlugin(useGSAP)
@@ -46,6 +52,7 @@ function OnboardingLayout() {
   const router = useRouterState()
   const currentIndex = getStepIndex(router.location.pathname)
   const containerRef = useRef<HTMLDivElement>(null)
+  const logout = useLogout()
 
   useGSAP(
     () => {
@@ -239,6 +246,17 @@ function OnboardingLayout() {
               />
             </div>
           </div>
+
+          {/* Logout */}
+          <button
+            type="button"
+            onClick={() => logout.mutate()}
+            disabled={logout.isPending}
+            className="mt-3 flex w-full items-center gap-2.5 rounded-xl border border-white/8 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/50 transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400 disabled:pointer-events-none disabled:opacity-50"
+          >
+            <HugeiconsIcon icon={Logout01Icon} strokeWidth={2} className="size-4 shrink-0" />
+            {logout.isPending ? 'Signing out…' : 'Sign out'}
+          </button>
         </div>
       </aside>
 
