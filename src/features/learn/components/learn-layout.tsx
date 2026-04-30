@@ -144,8 +144,8 @@ export function LearnLayout() {
             {/* Logo */}
             <SidebarHeader className="border-border/50 h-14 justify-center border-b px-3">
               <Link to="/" className="flex items-center px-1 select-none" tabIndex={-1}>
-                <Logo className="text-primary h-6 w-auto group-data-[collapsible=icon]:hidden" />
-                <LogoSmall className="text-primary hidden size-7 group-data-[collapsible=icon]:block" />
+                <Logo className="h-6 w-auto text-white group-data-[collapsible=icon]:hidden" />
+                <LogoSmall className="hidden size-7 text-white group-data-[collapsible=icon]:block" />
               </Link>
             </SidebarHeader>
 

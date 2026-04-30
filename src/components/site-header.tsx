@@ -38,7 +38,7 @@ export function SiteHeader({ rightContent, className }: SiteHeaderProps) {
       )}
     >
       <Link to="/" className="text-primary select-none" aria-label="Onboardly home">
-        <Logo className="h-5 w-auto" />
+        <Logo className="h-5 w-auto text-white" />
       </Link>
 
       {rightContent && <div className="flex items-center">{rightContent}</div>}

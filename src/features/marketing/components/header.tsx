@@ -48,7 +48,7 @@ export function Header() {
           className="text-primary flex items-center select-none"
           aria-label="Onboardly home"
         >
-          <Logo className="h-6 w-auto" />
+          <Logo className="h-6 w-auto text-white" />
         </Link>
 
         {/* Desktop nav */}

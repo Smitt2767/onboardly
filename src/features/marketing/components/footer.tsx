@@ -54,7 +54,7 @@ export function Footer() {
               className="inline-flex items-center select-none"
               aria-label="Onboardly home"
             >
-              <Logo className="text-primary h-6 w-auto" />
+              <Logo className="h-6 w-auto text-white" />
             </Link>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
               AI-powered intern onboarding.
