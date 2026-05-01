@@ -1,5 +1,3 @@
-# Onboardly
-
 <img src="https://onboardly.up.railway.app/onboardly-logo.svg" alt="Onboardly" width="180" />
 
 AI-powered intern onboarding platform. Set up once. Onboard forever.
