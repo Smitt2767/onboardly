@@ -21,6 +21,7 @@ import { useRetrySkillEmbed } from '@/features/skills/hooks/use-retry-skill-embe
 import type { SkillEmbedStatus } from '@/features/skills/functions/get-skill-tree-status'
 
 import demoData from '../../../../demo/skills.json'
+import { SkillTreeGenerationPanel } from './skill-tree-generation-panel'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -747,6 +748,15 @@ export function BuildSkillTreeForm() {
 
   return (
     <div className="max-w-xl space-y-5">
+      {/* AI Generation Panel */}
+      <SkillTreeGenerationPanel
+        onGenerated={(cats) => {
+          setCategories(cats)
+          setSubmitErrors([])
+        }}
+        onClear={() => setCategories([])}
+      />
+
       {/* Info card */}
       <div className="rounded-xl border border-white/8 bg-white/4 p-4">
         <p className="mb-1 text-[10px] font-semibold tracking-wider text-white/55 uppercase">

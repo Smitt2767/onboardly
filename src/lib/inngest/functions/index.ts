@@ -3,6 +3,7 @@ import { documentProcess, documentProcessFailure } from './document-process'
 import { lessonGenerate, lessonGenerateFailure } from './lesson-generate'
 import { quizGenerate, quizGenerateFailure } from './quiz-generate'
 import { skillEmbed, skillEmbedFailure } from './skill-embed'
+import { skillTreeGenerate, skillTreeGenerateFailure } from './skill-tree-generate'
 
 export const functions = [
   documentProcess,
@@ -15,4 +16,6 @@ export const functions = [
   lessonGenerateFailure,
   quizGenerate,
   quizGenerateFailure,
+  skillTreeGenerate,
+  skillTreeGenerateFailure,
 ]

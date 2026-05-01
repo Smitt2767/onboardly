@@ -19,4 +19,8 @@ export const CacheKeys = {
   signup: {
     deptByEmail: (email: string) => generateCacheKey('signup', 'dept', email),
   },
+  skillTreeGeneration: {
+    byDepartmentId: (departmentId: string) =>
+      generateCacheKey('skill-tree-generation', departmentId),
+  },
 } as const

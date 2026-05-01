@@ -1,0 +1,22 @@
+[
+  {
+    "id": "frontend-beginner",
+    "label": "Frontend — Beginner (2 weeks)",
+    "prompt": "We're a 2-week Frontend Engineering internship. Interns learn HTML, CSS, JavaScript, and React from scratch. They have basic programming knowledge but zero web experience. We prefer code submissions for practical tasks and quizzes for concepts. We use GitHub for code review and PR-based workflows."
+  },
+  {
+    "id": "frontend-intermediate",
+    "label": "Frontend — Intermediate (3 weeks)",
+    "prompt": "We're a 3-week Frontend Engineering internship. Interns already know basic HTML and CSS but need to level up with JavaScript ES6+, React, React Router, and state management with Zustand. They should also learn Git branching and PR workflows. We assess with code submissions and written design rationale. We use GitHub and Vercel for deployment."
+  },
+  {
+    "id": "frontend-advanced",
+    "label": "Frontend — Advanced (3 weeks)",
+    "prompt": "We're a 3-week advanced Frontend Engineering internship. Interns know React fundamentals and need to learn TypeScript, performance optimisation, component testing with Vitest, accessibility best practices, and design systems. We assess mostly with code submissions and self-marked setup tasks. We follow a PR review process with mandatory code review before merge."
+  },
+  {
+    "id": "frontend-fullstack-lite",
+    "label": "Frontend + API Integration (2 weeks)",
+    "prompt": "We're a 2-week Frontend Engineering internship with an API integration focus. Interns learn React, REST API consumption with fetch and React Query, form handling, error states, and basic auth flows. They have some React experience but have never worked with real APIs. We prefer code submissions for all tasks. We use GitHub and our internal staging environment for testing."
+  }
+]

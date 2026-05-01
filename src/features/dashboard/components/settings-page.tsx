@@ -1,5 +1,5 @@
+import { AlertTriangle, Check, Copy, Eye, EyeOff, RefreshCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { AlertTriangle, Check, ChevronDown, Copy, Eye, EyeOff, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
@@ -108,7 +108,7 @@ function TabBar({
           className={cn(
             'relative flex items-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors',
             active === t.key
-              ? 'text-white after:absolute after:bottom-0 after:inset-x-0 after:h-0.5 after:bg-white'
+              ? 'text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-white'
               : 'text-white/40 hover:text-white/70',
           )}
         >
@@ -116,9 +116,7 @@ function TabBar({
           {t.key === 'department' && dirty && (
             <span className="size-1.5 rounded-full bg-orange-400" />
           )}
-          {t.key === 'danger' && (
-            <span className="size-1.5 rounded-full bg-red-500" />
-          )}
+          {t.key === 'danger' && <span className="size-1.5 rounded-full bg-red-500" />}
         </button>
       ))}
     </div>
@@ -154,7 +152,11 @@ function DepartmentTab({
 
   function handleSave() {
     save.mutate(
-      { name: form.name, type: form.type as typeof DEPARTMENT_TYPES[number], description: form.description },
+      {
+        name: form.name,
+        type: form.type as (typeof DEPARTMENT_TYPES)[number],
+        description: form.description,
+      },
       {
         onSuccess: () => {
           initial.current = { ...form }
@@ -170,7 +172,9 @@ function DepartmentTab({
     <div className="max-w-lg space-y-5 p-6">
       <div className="space-y-1">
         <h2 className="text-sm font-semibold text-white">Department Settings</h2>
-        <p className="text-xs text-white/40">Update your department's name, type, and description.</p>
+        <p className="text-xs text-white/40">
+          Update your department's name, type, and description.
+        </p>
       </div>
 
       <div className="space-y-4">
@@ -234,7 +238,13 @@ function DepartmentTab({
 
 // ─── Provider Key Card ────────────────────────────────────────────────────────
 
-function ProviderKeyCard({ provider, status }: { provider: Provider; status: { maskedKey: string; keyStatus: string; keyLastVerifiedAt: string | null } | undefined }) {
+function ProviderKeyCard({
+  provider,
+  status,
+}: {
+  provider: Provider
+  status: { maskedKey: string; keyStatus: string; keyLastVerifiedAt: string | null } | undefined
+}) {
   const [editing, setEditing] = useState(false)
   const [apiKey, setApiKey] = useState('')
   const update = useUpdateProviderKey()
@@ -263,7 +273,7 @@ function ProviderKeyCard({ provider, status }: { provider: Provider; status: { m
   }
 
   return (
-    <div className="rounded-lg border border-white/8 bg-white/[0.02] p-4 space-y-3">
+    <div className="space-y-3 rounded-lg border border-white/8 bg-white/[0.02] p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           {statusDot(keyStatus)}
@@ -281,7 +291,7 @@ function ProviderKeyCard({ provider, status }: { provider: Provider; status: { m
         )}
       </div>
 
-      <div className="text-xs text-white/40 space-y-0.5">
+      <div className="space-y-0.5 text-xs text-white/40">
         <div>{statusLabel[keyStatus] ?? keyStatus}</div>
         {status?.keyLastVerifiedAt && (
           <div>Last verified: {relativeTime(status.keyLastVerifiedAt)}</div>
@@ -295,7 +305,7 @@ function ProviderKeyCard({ provider, status }: { provider: Provider; status: { m
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
             placeholder="Enter API key"
-            className="border-white/10 bg-white/5 text-xs focus-visible:ring-white/20 h-8"
+            className="h-8 border-white/10 bg-white/5 text-xs focus-visible:ring-white/20"
           />
           <Button
             size="sm"
@@ -309,7 +319,10 @@ function ProviderKeyCard({ provider, status }: { provider: Provider; status: { m
             <Button
               size="sm"
               variant="ghost"
-              onClick={() => { setEditing(false); setApiKey('') }}
+              onClick={() => {
+                setEditing(false)
+                setApiKey('')
+              }}
               className="h-8 shrink-0 text-white/40 hover:text-white"
             >
               Cancel
@@ -332,7 +345,10 @@ function AiTab({
   generationModel: string
   embeddingModel: string
   requiredProviders: string[]
-  providerStatuses: Record<string, { maskedKey: string; keyStatus: string; keyLastVerifiedAt: string | null }>
+  providerStatuses: Record<
+    string,
+    { maskedKey: string; keyStatus: string; keyLastVerifiedAt: string | null }
+  >
 }) {
   const [genModel, setGenModel] = useState(generationModel as GenerationModel)
   const [embedModel, setEmbedModel] = useState(embeddingModel as EmbeddingModel)
@@ -369,7 +385,9 @@ function AiTab({
       <div className="max-w-lg space-y-4">
         <div className="space-y-1">
           <h2 className="text-sm font-semibold text-white">AI Models</h2>
-          <p className="text-xs text-white/40">Choose the models used for content generation and embeddings.</p>
+          <p className="text-xs text-white/40">
+            Choose the models used for content generation and embeddings.
+          </p>
         </div>
 
         <div className="space-y-3">
@@ -415,7 +433,8 @@ function AiTab({
           <div className="flex items-start gap-2 rounded-lg border border-yellow-500/20 bg-yellow-500/5 px-3 py-2.5">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-yellow-500" />
             <p className="text-xs text-yellow-400/80">
-              Changing the embedding model will not automatically re-index existing knowledge documents. You'll need to re-upload them.
+              Changing the embedding model will not automatically re-index existing knowledge
+              documents. You'll need to re-upload them.
             </p>
           </div>
         )}
@@ -507,11 +526,7 @@ function ArchiveCohortDialog({ open, onClose }: { open: boolean; onClose: () => 
           <Button variant="ghost" onClick={onClose} size="sm">
             Cancel
           </Button>
-          <Button
-            onClick={handleArchive}
-            disabled={!name.trim() || archive.isPending}
-            size="sm"
-          >
+          <Button onClick={handleArchive} disabled={!name.trim() || archive.isPending} size="sm">
             {archive.isPending ? <Spinner className="size-3.5" /> : 'Archive & Start New Cohort'}
           </Button>
         </DialogFooter>
@@ -557,9 +572,7 @@ function CohortTab({
   }
 
   function handleSaveInvite() {
-    const expiresAt = expiryDays
-      ? new Date(Date.now() + expiryDays * 24 * 60 * 60 * 1000)
-      : null
+    const expiresAt = expiryDays ? new Date(Date.now() + expiryDays * 24 * 60 * 60 * 1000) : null
     saveInvite.mutate(
       { expiresAt },
       {
@@ -625,7 +638,7 @@ function CohortTab({
         {inviteLink ? (
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <div className="flex-1 rounded-md border border-white/10 bg-white/5 px-3 py-2 font-mono text-xs text-white/60 truncate">
+              <div className="flex-1 truncate rounded-md border border-white/10 bg-white/5 px-3 py-2 font-mono text-xs text-white/60">
                 {revealed ? inviteLink.url : maskedUrl}
               </div>
               <Button
@@ -642,14 +655,16 @@ function CohortTab({
                 className="h-8 w-8 p-0 text-white/40 hover:text-white"
                 onClick={handleCopy}
               >
-                {copied ? <Check className="size-3.5 text-green-400" /> : <Copy className="size-3.5" />}
+                {copied ? (
+                  <Check className="size-3.5 text-green-400" />
+                ) : (
+                  <Copy className="size-3.5" />
+                )}
               </Button>
             </div>
 
             {inviteLink.expiresAt && (
-              <p className="text-xs text-white/40">
-                Expires {formatDate(inviteLink.expiresAt)}
-              </p>
+              <p className="text-xs text-white/40">Expires {formatDate(inviteLink.expiresAt)}</p>
             )}
 
             <div className="space-y-1.5">
@@ -709,11 +724,7 @@ function CohortTab({
         ) : (
           <div className="space-y-3">
             <p className="text-xs text-white/40">No invite link configured.</p>
-            <Button
-              size="sm"
-              onClick={handleRegenerate}
-              disabled={regenerate.isPending || !cohort}
-            >
+            <Button size="sm" onClick={handleRegenerate} disabled={regenerate.isPending || !cohort}>
               {regenerate.isPending ? <Spinner className="size-3.5" /> : 'Generate Invite Link'}
             </Button>
           </div>
@@ -763,7 +774,7 @@ function DeleteDepartmentDialog({
         <div className="space-y-3 py-2">
           <div className="space-y-1.5">
             <Label className="text-xs text-white/50">
-              Type <span className="text-white/80 font-mono">{departmentName}</span> to confirm
+              Type <span className="font-mono text-white/80">{departmentName}</span> to confirm
             </Label>
             <Input
               value={confirmName}
@@ -782,9 +793,13 @@ function DeleteDepartmentDialog({
             onClick={handleDelete}
             disabled={!matches || deleteDept.isPending}
             size="sm"
-            className="bg-red-600 hover:bg-red-700 text-white"
+            className="bg-red-600 text-white hover:bg-red-700"
           >
-            {deleteDept.isPending ? <Spinner className="size-3.5" /> : 'Permanently Delete Department'}
+            {deleteDept.isPending ? (
+              <Spinner className="size-3.5" />
+            ) : (
+              'Permanently Delete Department'
+            )}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -805,7 +820,7 @@ function DangerTab({ departmentName }: { departmentName: string }) {
         onClose={() => setDeleteOpen(false)}
       />
 
-      <div className="max-w-lg rounded-lg border border-red-500/20 bg-red-500/5 p-5 space-y-4">
+      <div className="max-w-lg space-y-4 rounded-lg border border-red-500/20 bg-red-500/5 p-5">
         <div className="space-y-1">
           <h2 className="text-sm font-semibold text-red-400">Delete Department</h2>
           <p className="text-xs text-white/50">
@@ -817,7 +832,7 @@ function DangerTab({ departmentName }: { departmentName: string }) {
 
         <Button
           size="sm"
-          className="bg-red-600 hover:bg-red-700 text-white"
+          className="bg-red-600 text-white hover:bg-red-700"
           onClick={() => setDeleteOpen(true)}
         >
           Delete Department

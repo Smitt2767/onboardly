@@ -61,6 +61,19 @@ export const curriculums = pgTable(
   (t) => [unique().on(t.internId, t.cohortId)],
 )
 
+export const skillTreeGenerationJobs = pgTable('skill_tree_generation_jobs', {
+  id,
+  departmentId: uuid()
+    .notNull()
+    .references(() => departments.id, { onDelete: 'cascade' }),
+  status: jobStatusEnum().notNull().default('pending'),
+  step: text(),
+  progress: integer().notNull().default(0),
+  prompt: text().notNull(),
+  errorMessage: text(),
+  ...timestamps,
+})
+
 export const internSkillProgress = pgTable(
   'intern_skill_progress',
   {

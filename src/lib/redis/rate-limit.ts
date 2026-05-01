@@ -47,6 +47,11 @@ export const rateLimiters = {
     limiter: Ratelimit.slidingWindow(10, '1m'),
     prefix: 'rl:saveSkillTree',
   }),
+  triggerSkillTreeGeneration: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, '1m'),
+    prefix: 'rl:triggerSkillTreeGeneration',
+  }),
   getSkillTree: new Ratelimit({
     redis,
     limiter: Ratelimit.slidingWindow(30, '1m'),
