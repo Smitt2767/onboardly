@@ -1,10 +1,7 @@
-import { TanStackDevtools } from '@tanstack/react-devtools'
-import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools'
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
-import { Toaster } from '@/components/ui/sonner'
 import { TopLoader } from '@/components/top-loader'
+import { Toaster } from '@/components/ui/sonner'
 import { seo } from '@/lib/utils/seo'
 import appCss from '../styles.css?url'
 
@@ -50,21 +47,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <TopLoader />
         {children}
         <Toaster position="bottom-right" richColors />
-        <TanStackDevtools
-          config={{
-            position: 'bottom-right',
-          }}
-          plugins={[
-            {
-              name: 'Tanstack Router',
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-            {
-              name: 'Tanstack Query',
-              render: <ReactQueryDevtoolsPanel />,
-            },
-          ]}
-        />
         <Scripts />
       </body>
     </html>
